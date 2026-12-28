@@ -6,11 +6,12 @@ import { useGame } from '../state/GameProvider';
 import { AtriumScene } from './AtriumScene';
 import { Button } from './Button';
 import { Conversation } from './Conversation';
+import { EvidenceTray } from './EvidenceTray';
 import { Figure } from './Figure';
 
 const ICONS: Record<string, typeof Monitor> = { screen: Monitor, terminal: Terminal, juno: Sprout };
 
-export function Atrium() {
+export function Atrium({ onBoard }: { onBoard: () => void }) {
   const { state, lens, dispatch } = useGame();
   const margin = useRef<HTMLDivElement>(null);
   const wasTalking = useRef(false);
@@ -42,7 +43,7 @@ export function Atrium() {
         {lens === 'harmony' && <ol className="sections"><li>§1 Alarm F-7 raised 03:09.</li><li>§2 Door 7 sealed as designed.</li><li>§4 No further action is required.</li></ol>}
         {lens === 'witnesses' && <p className="edge">Left of frame: not recorded.</p>}
       </header>
-      <div className="spread">
+      <div className="visor">
         <div className="scene">
           <AtriumScene you={state.classId} />
           {chapter1.hotspots.map((h) => {
@@ -50,16 +51,17 @@ export function Atrium() {
             return (
             <Button key={h.id} className={`hotspot hotspot-${h.id}`}
               disabled={state.lastCheck !== null}
+              aria-current={state.nodeId?.split('.').includes(h.id) || undefined}
               onClick={() => dispatch({ type: 'open', nodeId: f.account ? h.revisit : h.node })}>
               <Icon aria-hidden />{h.label}
             </Button>
             );
           })}
         </div>
-        <div className="column">
+        <div className="band">
           {state.nodeId ? <Conversation key={state.nodeId} /> : (
             <div className="margin" ref={margin} tabIndex={-1}>
-              <Figure who={state.classId} />
+              <Figure who={state.classId} size={72} />
               <p>{next}</p>
               {canOpen && <Button className="primary" onClick={() => dispatch({ type: 'open', nodeId: chapter1.account })}>Open an account</Button>}
               {f.revisited && !f['chapter1-done'] && (
@@ -70,6 +72,7 @@ export function Atrium() {
             </div>
           )}
         </div>
+        <EvidenceTray onOpen={onBoard} />
       </div>
     </div>
   );

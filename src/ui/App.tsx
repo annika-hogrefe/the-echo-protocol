@@ -31,7 +31,7 @@ function Game() {
         {view === 'cover' && <Cover canResume={canResume} onNew={() => setView('create')}
           onResume={() => { if (state || resume()) setView('atrium'); }} />}
         {view === 'create' && <CreateCharacter onStart={(n, c) => { start(n, c); setView('atrium'); }} />}
-        {view === 'atrium' && state && (done ? <ChapterEnd /> : <Atrium />)}
+        {view === 'atrium' && state && (done ? <ChapterEnd /> : <Atrium onBoard={() => setView('board')} />)}
         {view === 'board' && state && <Board onDone={() => setView('atrium')} />}
         {view === 'errata' && state && <Errata />}
       </main>

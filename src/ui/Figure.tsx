@@ -1,6 +1,6 @@
 import { CHARACTERS, SHEET, type Who } from '../art/art';
 
-/** A portrait: the character's approved drawing on a pale ground, so black ink stays legible. */
+/** A portrait: the character's approved drawing in a pale halo, so black ink stays legible. */
 export function Figure({ who, size = 138 }: { who: Who; size?: number }) {
   const { url, box } = CHARACTERS[who];
   return (
