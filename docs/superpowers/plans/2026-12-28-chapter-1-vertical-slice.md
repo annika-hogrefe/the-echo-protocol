@@ -8,7 +8,7 @@
 
 **Tech Stack:** React, TypeScript, Vite, plain CSS, Vitest, Playwright.
 
-**Spec:** `docs/GAME_DESIGN_DOCUMENT.md`
+**Spec:** `docs/GAME_DESIGN_DOCUMENT.md`; for Tasks 6–10 also `docs/superpowers/specs/2026-12-28-chapter-1-design.md`, which wins where the two plan sections below differ.
 
 ## Global Constraints
 
@@ -47,6 +47,7 @@
 | `ev.repost` | `cut-clip` | A resident's repost. Looks like a second source and isn't |
 | `ev.notice` | `echo-record` | ECHO's notice that the Outpost was empty |
 | `ev.planterTag` | `hydroponics` | Juno gives it freely: Ilen Saar, Outpost bay |
+| `ev.doorLog` | `maintenance` | Released after the first pass. Contradicts `claim.fabricated`; doesn't settle `claim.shutIn` |
 
 **Claims:** `claim.fabricated` "The footage is fabricated"; `claim.empty` "The Outpost was empty"; `claim.shutIn` "People were shut behind that door".
 
@@ -173,7 +174,7 @@ Dice are rolled outside the reducer and passed in, so the reducer stays pure.
 
 `evidenceBonus` is +1 per independent origin supporting the check's claim, up to 2.
 
-- [ ] **Step 1:** Write tests: `chapter 1 has no broken links or unreachable nodes`; `every evidence reference exists`; `every claim has evidence bearing on it`; `essential evidence does not depend on a successful check`; `before the account choice no path gives any faction more than 1 trust`; `each account choice gives 3`; `all three lenses differ for the account revisit, the transmission and each character description`; `stays between 1,500 and 2,100 words`.
+- [ ] **Step 1:** Write tests: `chapter 1 has no broken links or unreachable nodes`; `every evidence reference exists`; `every claim has evidence bearing on it`; `essential evidence does not depend on a successful check`; `every claim gains contrary or qualifying evidence after the first pass`; `before the account choice no path gives any faction more than 1 trust`; `each account choice gives 3`; `all three lenses differ for the account revisit, the transmission and each character description`; `stays between 1,500 and 2,100 words`.
 - [ ] **Step 2:** `npm test`; expect FAIL.
 - [ ] **Step 3:** Implement the validator, then write the script to the order above and the voices in spec 4–6. Each lens includes something true, something missing and its tell.
 - [ ] **Step 4:** expect PASS; commit `Add Chapter 1 script`.
