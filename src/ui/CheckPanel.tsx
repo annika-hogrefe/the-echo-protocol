@@ -44,7 +44,7 @@ export function CheckPanel({ choiceId, onCancel }: { choiceId: string; onCancel:
         {result && (
           <>
             <p className="total">{result.kept} {result.modifier < 0 ? '−' : '+'} {Math.abs(result.modifier)} = {result.total}</p>
-            <p><strong>{result.success ? 'Success' : 'Not enough'}</strong> against {spec.dc}.
+            <p><strong className={result.success ? 'won' : 'lost'}>{result.success ? 'Success' : 'Not enough'}</strong> against {spec.dc}.
               {result.dice.length > 1 && <> Dice: {result.dice.join(' and ')}.</>}</p>
             {state.lastCheck!.again && (
               <p>Second Look: the new roll was {state.lastCheck!.again.total}.{' '}
@@ -58,12 +58,12 @@ export function CheckPanel({ choiceId, onCancel }: { choiceId: string; onCancel:
       </div>
       {!result ? (
         <div className="row">
-          <Button onClick={() => dispatch({ type: 'resolveCheck', choiceId: choice.id, result: rollCheck(spec, attrs, Math.random) })}>Roll</Button>
+          <Button className="primary" onClick={() => dispatch({ type: 'resolveCheck', choiceId: choice.id, result: rollCheck(spec, attrs, Math.random) })}>Roll</Button>
           <Button className="quiet" onClick={onCancel}>Not now</Button>
         </div>
       ) : (
         <div className="row">
-          <Button onClick={() => { onCancel(); dispatch({ type: 'choose', choiceId: `${choice.id}:outcome`, effects: outcome.effects, next: outcome.next ?? null }); }}>Continue</Button>
+          <Button className="primary" onClick={() => { onCancel(); dispatch({ type: 'choose', choiceId: `${choice.id}:outcome`, effects: outcome.effects, next: outcome.next ?? null }); }}>Continue</Button>
           {!state.lastCheck!.rerolled && state.secondLooks > 0 && (
             <Button className="quiet" onClick={() => dispatch({ type: 'secondLook', result: rollCheck(result.spec, attrs, Math.random) })}>Use a Second Look</Button>
           )}

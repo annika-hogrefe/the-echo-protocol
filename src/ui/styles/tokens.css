@@ -1,0 +1,34 @@
+/* The one source of colour, type, space and shape. Nothing else declares a hex value. */
+:root {
+  --deep-space: #080e15;
+  --navy: #0c1520;
+  --panel: #111d29;
+  --elevated: #172634;
+  --border: #263b4b;
+  --muted-blue: #345267;
+  --cyan: #25c5e8;
+  --cyan-light: #a5dff0;
+  --white: #e5f0f6;
+  --muted: #8fa5b5;
+  --disabled: #536575;
+  /* Status only: never decoration. */
+  --ok: #6fbf8f;
+  --warn: #d7a85a;
+  --error: #d9797b;
+
+  --font: 'Space Grotesk', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --h1: clamp(1.9rem, 3.6vw, 2.9rem);
+  --h2: 1.3rem;
+  --h3: 1.1rem;
+  --body: 1rem;
+  --small: .875rem;
+  --track: .08em;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --radius: 4px;
+  --radius-panel: 8px;
+  --line: 1px solid var(--border);
+  --glow: 0 0 0 1px var(--cyan);
+  --speed: 160ms;
+}

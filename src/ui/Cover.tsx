@@ -17,6 +17,7 @@ export function Cover({ canResume, onResume, onNew }: { canResume: boolean; onRe
   const [confirming, setConfirming] = useState(false);
   return (
     <div className="cover">
+      <p className="readout">NOVA-9 station system</p>
       <h1>The Echo Protocol</h1>
       <p className="lede">NOVA-9, 2489. A recording of something that officially never happened is on every screen.</p>
       <p>This story involves loss of life, including children, grief and misinformation. Nothing graphic is shown.</p>
@@ -24,13 +25,13 @@ export function Cover({ canResume, onResume, onNew }: { canResume: boolean; onRe
       {confirming ? (
         <div className="row">
           <p>A new game replaces your saved one.</p>
-          <Button onClick={onNew}>Replace it</Button>
+          <Button className="primary" onClick={onNew}>Replace it</Button>
           <Button onClick={() => setConfirming(false)}>Keep my save</Button>
         </div>
       ) : (
         <div className="row">
-          {canResume && <Button onClick={onResume}>Continue</Button>}
-          <Button onClick={() => (canResume ? setConfirming(true) : onNew())}>New game</Button>
+          {canResume && <Button className="primary" onClick={onResume}>Continue</Button>}
+          <Button className={canResume ? undefined : 'primary'} onClick={() => (canResume ? setConfirming(true) : onNew())}>New game</Button>
         </div>
       )}
     </div>
@@ -54,15 +55,17 @@ export function CreateCharacter({ onStart }: { onStart: (name: string, classId: 
         <legend>How you investigate</legend>
         {(Object.keys(ABOUT) as ClassId[]).map((id) => (
           <label key={id} className={`role${classId === id ? ' selected' : ''}`}>
-            <Figure who={id} size={110} />
+            <Figure who={id} size={96} />
             <input type="radio" name="class" checked={classId === id} onChange={() => setClassId(id)} />
             <strong>{ABOUT[id][0]}</strong>
-            <span>{Object.entries(CLASSES[id]).map(([k, v]) => `${k} ${v > 0 ? `+${v}` : v < 0 ? `−${-v}` : 0}`).join(', ')}</span>
+            <span className="stats">
+              {Object.entries(CLASSES[id]).map(([k, v]) => <span key={k}>{k} <b>{v > 0 ? `+${v}` : v < 0 ? `−${-v}` : 0}</b></span>)}
+            </span>
             <span>{ABOUT[id][1]} Available from Chapter 2.</span>
           </label>
         ))}
       </fieldset>
-      <Button type="submit">Begin</Button>
+      <Button type="submit" className="primary">Begin</Button>
     </form>
   );
 }

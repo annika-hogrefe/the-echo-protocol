@@ -258,16 +258,12 @@ The debrief shows what the player's feed never showed them and which conclusions
 
 ## 12. Visual direction
 
-**An experimental digital publication, an investigative archive and a failing information network.**
+**A spacecraft operating system: minimalist, dark, precise and coherent.** (Director's change, replacing the editorial collage direction. How much character and imagery it carries is still being decided.)
 
-- Screens are composed as editorial spreads: oversized headlines, columns, marginalia, footnotes, redactions, errata.
-- Each lens is a different publication: Harmony an official bulletin, Frequency a pirate zine, Witnesses an archive finding aid.
-- The evidence board is a collage table of clippings, pins and annotations.
-- No card grids, glass panels, neon glow or game HUD.
-- Environments are isometric cutaways; characters are cut-paper silhouettes with large eyes and one accent colour.
-
-**Colour:** ink `#0D0E12`, paper `#E8E1C9`, signal red `#E5452F`, Harmony blue `#2F6BFF`, magenta `#FF3DA5`, acid `#C6F432`.
-**Type:** Syne (display), IBM Plex Mono (data), Atkinson Hyperlegible (reading).
+- One dark palette with cyan `#25C5E8` as the only accent; muted green, amber and red for status only.
+- Space Grotesk for reading and headings, IBM Plex Mono for data. One line-icon set.
+- Lenses differ by arrangement and type treatment, not by colour: Harmony centred and numbered, Frequency offset and doubled, Witnesses monochrome and referenced.
+- Values live in `src/ui/styles/tokens.css`.
 
 **Production:** interface, type, effects and simple shapes are built in code. Complex art appears as placeholders reading `PLACEHOLDER: <what it will be>`. Reference images by other artists are not used or stored in the repository. Sound is left out of the vertical slice.
 

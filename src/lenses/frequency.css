@@ -1,6 +1,8 @@
-/* A pirate zine: dark stock, acid and magenta, pieces pasted at angles. */
-[data-lens='frequency'] { --page: #1a0b22; --text: #fff; --rule: #c6f432; --head: #c6f432; --ph: #ff3da5; --shadow: -4px 0 #ff3da5; --tilt: rotate(-1.2deg); }
-[data-lens='frequency'] .card { transform: rotate(-2deg); box-shadow: 6px 6px 0 #ff3da5; }
-[data-lens='frequency'] .card:nth-child(even) { transform: rotate(2.4deg); box-shadow: 6px 6px 0 #c6f432; }
-[data-lens='frequency'] .narration { background: #e8e1c9; color: #0d0e12; padding: 14px 16px; transform: rotate(-.6deg); box-shadow: 6px 6px 0 #ff3da5; }
-.stamp { background: #c6f432; color: #0d0e12; padding: 4px 10px; justify-self: start; }
+/* Frequency: pieces out of register, offset and doubled. */
+[data-lens='frequency'] { --head-shadow: -3px 2px 0 var(--muted-blue); --rule: var(--cyan-light); }
+[data-lens='frequency'] .page-head { border-bottom-style: dashed; }
+[data-lens='frequency'] .headline, [data-lens='frequency'] .page-head h1 { letter-spacing: -.01em; }
+[data-lens='frequency'] .card:nth-child(even), [data-lens='frequency'] .choices li:nth-child(even) { margin-left: var(--s4); }
+[data-lens='frequency'] .narration { margin-left: var(--s5); border: 1px dashed var(--muted-blue); border-radius: var(--radius); padding: var(--s3) var(--s4); }
+.sheet-first .headline { letter-spacing: normal; }
+.stamp { justify-self: end; border-bottom: 1px dashed var(--muted); }

@@ -1,3 +1,5 @@
+import { BookOpenText, Disc3, Map, Network, ScanEye, Waves } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useGame } from '../state/GameProvider';
 import { Button } from './Button';
 
@@ -7,20 +9,27 @@ export function Spine({ view, go }: { view: View; go: (v: View) => void }) {
   const { state, dispatch } = useGame();
   if (!state) return null;
   const busy = state.lastCheck !== null;
-  const tab = (to: View, label: string) => (
-    <Button aria-current={view === to ? 'page' : undefined} onClick={() => go(to)}>{label}</Button>
+  const tab = (to: View, label: ReactNode, icon: ReactNode) => (
+    <Button aria-current={view === to ? 'page' : undefined} onClick={() => go(to)}>{icon}{label}</Button>
   );
   return (
-    <nav className="spine" aria-label="Sections">
-      {tab('atrium', 'The Atrium')}
-      {/* A roll on screen has to be finished before leaving it. */}
-      {!busy && state.board.collected.length > 0 && tab('board', 'Evidence board')}
-      {!busy && state.board.errata.length > 0 && tab('errata', `Errata (${state.board.errata.length})`)}
-      <span>Second Looks: {state.secondLooks}</span>
-      <Button aria-pressed={state.steady} onClick={() => dispatch({ type: 'setSteady', steady: !state.steady })}>
-        Steady signal: {state.steady ? 'on' : 'off'}
-      </Button>
-      {!busy && tab('cover', 'Cover')}
-    </nav>
+    <header className="system">
+      <span className="readout">NOVA-9 / Investigator {state.name}</span>
+      <nav className="spine" aria-label="Sections">
+        {tab('atrium', <><span className="long">The </span>Atrium</>, <Map aria-hidden />)}
+        {/* A roll on screen has to be finished before leaving it. */}
+        {!busy && state.board.collected.length > 0 && tab('board', <><span className="long">Evidence </span><span className="cap">board</span></>, <Network aria-hidden />)}
+        {!busy && state.board.errata.length > 0 && tab('errata', `Errata (${state.board.errata.length})`, <BookOpenText aria-hidden />)}
+        <span className="tokens"><ScanEye aria-hidden /><span className="label">Second Looks: </span><b>{state.secondLooks}</b></span>
+        <Button className="utility" aria-pressed={state.steady} onClick={() => dispatch({ type: 'setSteady', steady: !state.steady })}>
+          <Waves aria-hidden /><span className="label">Steady signal: {state.steady ? 'on' : 'off'}</span>
+        </Button>
+        {!busy && (
+          <Button className="utility" aria-current={view === 'cover' ? 'page' : undefined} onClick={() => go('cover')}>
+            <Disc3 aria-hidden /><span className="label">Cover</span>
+          </Button>
+        )}
+      </nav>
+    </header>
   );
 }

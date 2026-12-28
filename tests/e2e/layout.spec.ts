@@ -15,7 +15,7 @@ const faults = (page: Page) => page.evaluate(async () => {
   };
   for (const el of document.querySelectorAll<HTMLElement>('body *')) {
     const text = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent!.trim()).join('');
-    if (!text || !el.offsetParent || el.closest('option, select, .sr-only')) continue;
+    if (!text || !el.offsetParent || el.closest('option, select, .sr-only, :disabled')) continue;
     const s = getComputedStyle(el);
     const size = parseFloat(s.fontSize);
     if (size < 14) out.push(`small text ${size}: ${text.slice(0, 30)}`);

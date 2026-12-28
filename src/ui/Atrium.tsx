@@ -1,3 +1,4 @@
+import { Monitor, Sprout, Terminal } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { chapter1 } from '../content/chapter1';
 import { view } from '../engine/lens';
@@ -6,6 +7,8 @@ import { Button } from './Button';
 import { Conversation } from './Conversation';
 import { Figure } from './Figure';
 import { Placeholder } from './Placeholder';
+
+const ICONS: Record<string, typeof Monitor> = { screen: Monitor, terminal: Terminal, juno: Sprout };
 
 export function Atrium() {
   const { state, lens, dispatch } = useGame();
@@ -41,23 +44,26 @@ export function Atrium() {
       </header>
       <div className="spread">
         <div className="scene">
-          <Placeholder label="isometric cutaway of the Atrium: viewscreen, planter, ECHO terminal" className="cutaway" />
-          {chapter1.hotspots.map((h) => (
+          <Placeholder label="Atrium cutaway art, shown as a plain deck grid" className="cutaway" />
+          {chapter1.hotspots.map((h) => {
+            const Icon = ICONS[h.id];
+            return (
             <Button key={h.id} className={`hotspot hotspot-${h.id}`}
               disabled={state.lastCheck !== null}
               onClick={() => dispatch({ type: 'open', nodeId: f.account ? h.revisit : h.node })}>
-              {h.label}
+              <Icon aria-hidden />{h.label}
             </Button>
-          ))}
+            );
+          })}
         </div>
         <div className="column">
           {state.nodeId ? <Conversation key={state.nodeId} /> : (
             <div className="margin" ref={margin} tabIndex={-1}>
               <Figure who={state.classId} />
               <p>{next}</p>
-              {canOpen && <Button onClick={() => dispatch({ type: 'open', nodeId: chapter1.account })}>Open an account</Button>}
+              {canOpen && <Button className="primary" onClick={() => dispatch({ type: 'open', nodeId: chapter1.account })}>Open an account</Button>}
               {f.revisited && !f['chapter1-done'] && (
-                <Button onClick={() => dispatch({ type: 'choose', choiceId: 'end', effects: [{ type: 'flag', flag: 'chapter1-done' }], next: null })}>
+                <Button className="primary" onClick={() => dispatch({ type: 'choose', choiceId: 'end', effects: [{ type: 'flag', flag: 'chapter1-done' }], next: null })}>
                   See your two front pages
                 </Button>
               )}

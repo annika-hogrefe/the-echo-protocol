@@ -1,9 +1,9 @@
-/* An archive finding aid: monochrome, ruled, framed. */
-[data-lens='witnesses'] { --page: #d6d6d2; --text: #111; --rule: #111; --head: #111; --ph: #b9b9b5; }
-[data-lens='witnesses'] h1 { font-size: clamp(1.7rem, 3vw, 2.6rem); max-width: 28ch; }
-[data-lens='witnesses'] .page-head { border-bottom: 2px solid #111; padding-bottom: 12px; }
-[data-lens='witnesses'] .still-frame { clip-path: none; border: 14px solid #111; }
-[data-lens='witnesses'] .card { transform: none; box-shadow: none; border: 1px solid #111; background: #eee; }
-[data-lens='witnesses'] .narration { border-block: 1px solid #111; padding-block: 12px; font: 15px/1.7 'IBM Plex Mono', monospace; }
-[data-lens='witnesses'].sheet { transform: none; border-width: 10px; }
-.edge { font: 14px 'IBM Plex Mono', monospace; }
+/* Witnesses: monochrome, ruled, referenced. No accent in the record itself. */
+[data-lens='witnesses'] { --rule: var(--white); --mark: var(--white); }
+[data-lens='witnesses'] h1 { font-family: var(--mono); font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 2.1rem); max-width: 34ch; }
+[data-lens='witnesses'] .sheet-second .headline { font-family: var(--mono); font-weight: 400; }
+[data-lens='witnesses'] .page-head { border-bottom: 3px double var(--muted); }
+[data-lens='witnesses'] .still-frame { border: 4px solid var(--muted); border-radius: 0; }
+[data-lens='witnesses'] .narration { border-block: var(--line); padding-block: var(--s3); font-family: var(--mono); font-size: var(--small); line-height: 1.8; }
+[data-lens='witnesses'] .says { border-left-color: var(--muted); }
+.sheet-first h1, .sheet-first .headline { font-family: var(--font); font-weight: 700; }

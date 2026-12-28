@@ -14,9 +14,9 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@fontsource/atkinson-hyperlegible": "^6.0.0",
     "@fontsource/ibm-plex-mono": "^6.0.1",
-    "@fontsource/syne": "^6.0.0",
+    "@fontsource/space-grotesk": "^6.0.1",
+    "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

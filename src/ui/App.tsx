@@ -26,6 +26,7 @@ function Game() {
   return (
     <div className="root" data-lens={view === 'cover' || view === 'create' ? 'mixed' : lens} data-steady={state?.steady ?? false}>
       {saveFailed && <p className="notice" role="alert">Progress is not being saved in this browser. You can still play.</p>}
+      {view !== 'cover' && view !== 'create' && <Spine view={view} go={setView} />}
       <main key={lens} ref={main} tabIndex={-1}>
         {view === 'cover' && <Cover canResume={canResume} onNew={() => setView('create')}
           onResume={() => { if (state || resume()) setView('atrium'); }} />}
@@ -34,7 +35,6 @@ function Game() {
         {view === 'board' && state && <Board onDone={() => setView('atrium')} />}
         {view === 'errata' && state && <Errata />}
       </main>
-      {view !== 'cover' && view !== 'create' && <Spine view={view} go={setView} />}
     </div>
   );
 }

@@ -1,7 +1,8 @@
-import '@fontsource/syne/800.css';
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/600.css';
+import '@fontsource/space-grotesk/700.css';
 import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/atkinson-hyperlegible/400.css';
-import '@fontsource/atkinson-hyperlegible/700.css';
 import './ui/styles/base.css';
 import './lenses/harmony.css';
 import './lenses/frequency.css';

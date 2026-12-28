@@ -74,14 +74,12 @@ test('two front pages show both headlines without marking either correct', async
   await tap(page, 'The Atrium');
 });
 
-test('the first front page keeps its own look after the lens changes', async ({ page }) => {
+test('the first front page keeps its own layout after the lens changes', async ({ page }) => {
   await loadDice(page, 15);
   await toAccount(page);
-  await chooseAccount(page, 'frequency');
+  await chooseAccount(page, 'harmony');
   await finish(page);
-  const look = (selector: string) => page.locator(`.sheet-first ${selector}`).evaluate((e) => {
-    const s = getComputedStyle(e); return [s.backgroundColor, s.textShadow];
-  });
-  expect((await look('.sheet-still'))[0]).toBe('rgb(216, 210, 188)');
-  expect((await look('.headline'))[1]).toContain('229, 69, 47');
+  const align = (sheet: string) => page.locator(`${sheet} .headline`).evaluate((e) => getComputedStyle(e).textAlign);
+  expect(await align('.sheet-second')).toBe('center');
+  expect(['left', 'start']).toContain(await align('.sheet-first'));
 });

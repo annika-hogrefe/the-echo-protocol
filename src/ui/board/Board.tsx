@@ -115,7 +115,7 @@ export function Board({ onDone }: { onDone: () => void }) {
       )}
 
       {ready && (
-        <Button className="done" onClick={() => {
+        <Button className="done primary" onClick={() => {
           dispatch({ type: 'choose', choiceId: 'board.done', effects: [{ type: 'flag', flag: 'first-pass' }], next: null });
           onDone();
         }}>Done for now</Button>
