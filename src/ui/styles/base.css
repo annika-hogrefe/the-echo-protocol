@@ -103,7 +103,7 @@ summary { cursor: pointer; color: var(--muted); }
 .hotspot { position: absolute; border-color: var(--muted-blue); }
 .hotspot svg { color: var(--accent); }
 .hotspot:disabled svg { color: var(--disabled); }
-.hotspot-screen { top: 2%; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.hotspot-screen { top: 63%; left: 47%; transform: translateX(-50%); white-space: nowrap; }
 .hotspot-juno { bottom: 3%; left: 8%; }
 .hotspot-terminal { bottom: 3%; right: 6%; }
 .column { min-width: 0; }

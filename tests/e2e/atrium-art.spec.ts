@@ -77,3 +77,12 @@ test('eyes watch from the dark, and open and close slowly enough never to flash'
   const seconds = await eyes.evaluateAll((all) => all.map((e) => parseFloat(getComputedStyle(e).animationDuration)));
   for (const s of seconds) expect(s).toBeGreaterThanOrEqual(6);
 });
+
+test('on a laptop, the viewscreen label sits under the recording, not on it', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await start(page);
+  const art = (await page.locator('.scene-art').boundingBox())!;
+  const label = (await page.locator('.hotspot-screen').boundingBox())!;
+  // the recording plays inside the eclipse, which ends 552 of 900 units down the drawing
+  expect(label.y).toBeGreaterThan(art.y + art.height * (552 / 900));
+});
