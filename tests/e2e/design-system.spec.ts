@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { chooseAccount, finish, firstPass, gatherThree, loadDice, newItems, rate, start, tap, toAccount, type Account } from './helpers';
 
 /** The interface colours, taken from the Atrium art. Status colours are the last three. */
-const PALETTE = ['#060d15', '#0a1620', '#0e1c27', '#17303f', '#274a58', '#4a8588', '#a8e6d4', '#ddebdd',
+const PALETTE = ['#02050a', '#050b12', '#08111a', '#10222e', '#1e3b49', '#3a6a74', '#a8e6d4', '#ddebdd',
   '#e8f1ea', '#9dbdb6', '#5d7a7c', '#8fd1a0', '#e0b46a', '#f2735b']
   .map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(','));
 

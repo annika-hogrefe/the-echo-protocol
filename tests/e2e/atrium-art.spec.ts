@@ -69,3 +69,11 @@ test('the cover opens on the station', async ({ page }) => {
   await expect(page.locator('.cover-art image')).toHaveCount(2);
   expect(await loads(page, '.cover-art image')).not.toContain(false);
 });
+
+test('eyes watch from the dark, and open and close slowly enough never to flash', async ({ page }) => {
+  await start(page);
+  const eyes = page.locator('.scene-art .watcher');
+  await expect(eyes).not.toHaveCount(0);
+  const seconds = await eyes.evaluateAll((all) => all.map((e) => parseFloat(getComputedStyle(e).animationDuration)));
+  for (const s of seconds) expect(s).toBeGreaterThanOrEqual(6);
+});

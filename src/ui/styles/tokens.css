@@ -1,11 +1,11 @@
 /* The one source of colour, type, space and shape. Nothing else declares a hex value. */
 :root {
-  --deep-space: #060d15;
-  --navy: #0a1620;
-  --panel: #0e1c27;
-  --elevated: #17303f;
-  --border: #274a58;
-  --muted-blue: #4a8588;
+  --deep-space: #02050a;
+  --navy: #050b12;
+  --panel: #08111a;
+  --elevated: #10222e;
+  --border: #1e3b49;
+  --muted-blue: #3a6a74;
   --accent: #a8e6d4;
   --accent-light: #ddebdd;
   --white: #e8f1ea;
@@ -26,8 +26,8 @@
   --track: .08em;
 
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
-  --radius: 4px;
-  --radius-panel: 8px;
+  --radius: 2px;
+  --radius-panel: 2px;
   --line: 1px solid var(--border);
   --glow: 0 0 0 1px var(--accent);
   --speed: 160ms;

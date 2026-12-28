@@ -6,7 +6,13 @@ import type { ClassId } from '../engine/types';
 const GROUND = 786;
 
 /** Low banks of mist: [x, y, width, height, seconds per drift]. They sit behind the characters so black shapes stay clear. */
-const MIST = [[360, 760, 520, 120, 26], [1080, 780, 600, 140, 34], [800, 700, 420, 90, 22]];
+const MIST = [[360, 800, 520, 80, 26], [1080, 810, 600, 90, 34], [800, 770, 420, 60, 22]];
+
+/** Cold light pooled behind each character, so black shapes stay readable in the dark: [x, y, width, height]. */
+const POOLS = [[320, 670, 210, 190], [1040, 690, 150, 160], [1300, 620, 230, 240]];
+
+/** Pairs of eyes in the dark: [x, y, size, seconds to open and close]. Slow on purpose; nothing flashes. */
+const WATCHERS = [[105, 250, 1.7, 11], [240, 468, 1.1, 14], [1500, 330, 1.9, 9], [1372, 520, 1, 16], [455, 118, 1, 13], [1185, 100, 1.3, 12]];
 /** Spores of light: [x, y, radius, seconds per rise]. */
 const MOTES = [[210, 640, 3, 17], [330, 420, 2, 23], [460, 700, 4, 19], [590, 520, 2, 29], [690, 660, 3, 15], [905, 610, 2, 21],
   [985, 380, 3, 27], [1105, 690, 2, 18], [1200, 470, 4, 24], [1340, 650, 2, 16], [1430, 360, 3, 31], [760, 180, 2, 25]];
@@ -24,27 +30,38 @@ function Standing({ who, x, scale }: { who: Who; x: number; scale: number }) {
 export function AtriumScene({ you }: { you: ClassId }) {
   return (
     <svg className="scene-art" viewBox="0 0 1600 900" role="img"
-      aria-label={`The Atrium. The viewscreen shows a door marked 7. A small antlered figure stands by a planter, ECHO’s many eyes watch from the right, and you, the ${you}, stand between them.`}>
+      aria-label={`The Atrium. The viewscreen shows a door marked 7. A small antlered figure stands by a planter, ECHO’s many eyes watch from the right, and you, the ${you}, stand between them. Behind the screen hangs an eclipse, and pale eyes watch from the dark.`}>
       <filter id="rim" x="-20%" y="-20%" width="140%" height="140%">
         <feDropShadow dx="3" dy="-2.5" stdDeviation=".8" className="rim-light" />
       </filter>
       <defs>
         <radialGradient id="mist-fill">
-          <stop offset="0" className="mist-light" stopOpacity=".55" />
+          <stop offset="0" className="mist-light" stopOpacity=".4" />
           <stop offset="1" className="mist-light" stopOpacity="0" />
         </radialGradient>
         <radialGradient id="shade-fill" r=".7">
           <stop offset=".5" className="shade-dark" stopOpacity="0" />
           <stop offset="1" className="shade-dark" stopOpacity=".85" />
         </radialGradient>
+        <pattern id="scan" width="6" height="7" patternUnits="userSpaceOnUse">
+          <rect className="scan-line" width="6" height="2" />
+        </pattern>
       </defs>
       <image href={back} width="1600" height="900" />
       {MIST.map(([cx, cy, rx, ry, s]) => <ellipse key={cx} className="mist" cx={cx} cy={cy} rx={rx} ry={ry} style={{ animationDuration: `${s}s` }} />)}
+      {POOLS.map(([cx, cy, rx, ry]) => <ellipse key={cx} className="pool" cx={cx} cy={cy} rx={rx} ry={ry} />)}
       <Standing who="juno" x={320} scale={0.6} />
       <Standing who={you} x={1040} scale={0.5} />
       <Standing who="echo" x={1300} scale={0.52} />
       <image href={front} width="1600" height="900" />
       <rect className="shade" width="1600" height="900" />
+      <rect className="scan" width="1600" height="900" />
+      {WATCHERS.map(([x, y, k, s]) => (
+        <g key={x} transform={`translate(${x} ${y}) scale(${k})`}>
+          <path className="watcher" style={{ animationDuration: `${s}s`, animationDelay: `-${s / 3}s` }}
+            d="M-26 0Q-15-9-4 2Q-16 6-26 0ZM26 0Q15-9 4 2Q16 6 26 0Z" />
+        </g>
+      ))}
       {MOTES.map(([cx, cy, r, s]) => <circle key={cx} className="mote" cx={cx} cy={cy} r={r} style={{ animationDuration: `${s}s`, animationDelay: `-${s / 2}s` }} />)}
     </svg>
   );
