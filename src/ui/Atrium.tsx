@@ -7,6 +7,7 @@ import { AtriumScene } from './AtriumScene';
 import { Button } from './Button';
 import { Conversation } from './Conversation';
 import { EvidenceTray } from './EvidenceTray';
+import { Footage } from './Footage';
 import { Figure } from './Figure';
 
 const ICONS: Record<string, typeof Monitor> = { screen: Monitor, terminal: Terminal, juno: Sprout };
@@ -46,7 +47,7 @@ export function Atrium({ onBoard }: { onBoard: () => void }) {
       <div className="visor">
         <div className="scene">
           <div className="stage">
-          <AtriumScene you={state.classId} />
+          <AtriumScene you={state.classId} node={state.nodeId} />
           {chapter1.hotspots.map((h) => {
             const Icon = ICONS[h.id];
             return (
@@ -60,6 +61,10 @@ export function Atrium({ onBoard }: { onBoard: () => void }) {
           })}
           </div>
         </div>
+        {state.nodeId && chapter1.nodes[state.nodeId].still && (
+          <Footage key={state.nodeId} lens={lens}
+            variant={state.nodeId === 'screen.reposted' ? 'reposted' : state.nodeId === 'screen.jump' ? 'jump' : 'plain'} />
+        )}
         <div className="band">
           {state.nodeId ? <Conversation key={state.nodeId} /> : (
             <div className="margin" ref={margin} tabIndex={-1}>

@@ -6,7 +6,6 @@ import { Button } from './Button';
 import { CheckPanel, checkOf } from './CheckPanel';
 import { Figure } from './Figure';
 import { Letters } from './Letters';
-import { Still } from './Still';
 import { Typed } from './Typed';
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
@@ -18,7 +17,8 @@ export function Conversation() {
   const top = useRef<HTMLDivElement>(null);
   const node = state?.nodeId ? chapter1.nodes[state.nodeId] : null;
 
-  useEffect(() => { if (!state?.lastCheck) top.current?.focus(); }, []);
+  // The recording scrolls itself into view, so focus must not pull the page away from it.
+  useEffect(() => { if (!state?.lastCheck) top.current?.focus({ preventScroll: node?.still }); }, []);
   if (!state || !node) return null;
 
   const checking = state.lastCheck?.choiceId ?? pending;
@@ -57,7 +57,6 @@ export function Conversation() {
             <div><h2 aria-label={person.name}><Letters text={person.name} /></h2><p>{view(person.description, lens)}</p></div>
           </header>
         )}
-        {node.still && <Still lens={lens} still={state.steady} />}
         {lens === 'frequency' && node.id === 'revisit.screen' && <p className="stamp">relay 03:12:04 / relay 03:12:04</p>}
         {passage.said
           ? <blockquote className="says"><Typed key={at} text={passage.text} /></blockquote>

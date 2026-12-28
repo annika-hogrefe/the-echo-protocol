@@ -10,6 +10,7 @@
 | V1 | New visual direction: Atrium scene and chosen cast | Built and tested; awaiting director review |
 | V2 | Visor interface: full-window art, passages typed one over the last, numbered replies, evidence slots, round portraits | Built and tested; awaiting director review |
 | V3 | Sound (music and effects made in code, with a switch) and slow motion for lamps, figures and title letters | Built and tested; awaiting director review |
+| V4 | Animated recording (per-lens crop, shared caption, timecode leap) in place of placeholders; walking to people and objects; die, ECHO, water and evidence animations. Three story sentences the pictures now show were cut | Built and tested; awaiting director review |
 | M4–M6 | Chapters 2–4, hearing, endings | Not started |
 | M7–M8 | Art, polish, playtesting | Not started |
 

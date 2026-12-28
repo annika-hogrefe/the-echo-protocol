@@ -51,7 +51,7 @@ test('success reads differently from failure', async ({ page }) => {
   await loadDice(page, 18);
   await start(page);
   await tap(page, 'The viewscreen', 'Keep a copy of the transmission', 'Look again', /frame by frame/, 'Roll', 'Continue');
-  await expect(page.getByText('the timecode runs cleanly', { exact: false })).toBeVisible();
+  await expect(page.getByText('the timecode leaps', { exact: false })).toBeVisible();
 });
 
 test('a double click on a choice does not choose twice', async ({ page }) => {

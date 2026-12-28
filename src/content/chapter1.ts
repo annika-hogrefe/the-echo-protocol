@@ -5,7 +5,7 @@ const nodes: Node[] = [
   {
     id: 'screen', speaker: 'narrator', still: true,
     narration: {
-      mixed: 'The Atrium viewscreen is meant to show arrivals. Instead it plays the same silent footage, over and over. A heavy door, marked 7, begins to close. On the far side, two figures. One of them raises a hand. The picture ends before the door does. Around you, people have stopped walking. Nobody seems to be looking at quite the same thing.',
+      mixed: 'The Atrium viewscreen is meant to show arrivals. Instead it plays the same silent footage, over and over. Around you, people have stopped walking. Nobody seems to be looking at quite the same thing.',
     },
     choices: [
       { id: 'screen.keep', label: { mixed: 'Keep a copy of the transmission' }, next: 'screen.kept', unless: 'has-clip',
@@ -30,7 +30,7 @@ const nodes: Node[] = [
   },
   {
     id: 'screen.jump', speaker: 'narrator', still: true,
-    narration: { mixed: 'Frame by frame, the timecode runs cleanly, then leaps. Something is not where it should be. A gap does not tell you what was in it, or who took it out, or why. It tells you this copy is not the whole of what a camera saw.' },
+    narration: { mixed: 'Frame by frame, the timecode leaps. A gap does not tell you what was in it, or who took it out, or why. It tells you this copy is not the whole of what a camera saw.' },
     choices: [{ id: 'screen.jump.back', label: { mixed: 'Step back' }, next: 'screen' }],
   },
   {
@@ -40,7 +40,7 @@ const nodes: Node[] = [
   },
   {
     id: 'screen.reposted', speaker: 'narrator', still: true,
-    narration: { mixed: 'A resident flicks it across to you. It is the same pictures with a caption on top: THEY KNEW. It has been shared four thousand times since breakfast. Four thousand people have seen it. That is not four thousand people who were there.' },
+    narration: { mixed: 'A resident flicks it across to you. It has been shared four thousand times since breakfast. Four thousand people have seen it. That is not four thousand people who were there.' },
     choices: [{ id: 'screen.reposted.back', label: { mixed: 'Back to the screen' }, next: 'screen' }],
   },
 

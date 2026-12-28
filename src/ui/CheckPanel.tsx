@@ -40,6 +40,17 @@ export function CheckPanel({ choiceId, onCancel }: { choiceId: string; onCancel:
         {spec.evidenceBonus > 0 && <>, +{spec.evidenceBonus} from your board</>}
         {spec.advantage && <>. Advantage: two independent origins, roll twice and keep the higher.</>}
       </p>
+      {/* The die only shows what was already rolled; the words below say the same at once. */}
+      {result && (
+        <div className="dice-row" aria-hidden="true">
+          {result.dice.map((n, i) => (
+            <svg key={`${result.total}-${i}-${state.lastCheck!.rerolled}`} className={`die${n === result.kept ? ' kept' : ''}`} viewBox="-30 -30 60 60">
+              <path d="M0-28L24-14V14L0 28L-24 14V-14ZM0-28L-19 9H19ZM-19 9L0 28L19 9M-24-14L-19 9M24-14L19 9" />
+              <text y="4">{n}</text>
+            </svg>
+          ))}
+        </div>
+      )}
       <div role="status">
         {result && (
           <>
