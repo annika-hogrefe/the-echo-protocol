@@ -52,6 +52,10 @@
 
 **Order:** collect the first three → check 1 (Signal, 12) → rate a first claim → Juno gives the tag → chance to revise (first erratum) → check 2 (Empathy, 12: Juno talks about Ilen; advantage if `claim.shutIn` is corroborated) → "Whose account do you open first?" → the Atrium again through the new lens.
 
+**Design decisions**
+- **A. Advantage:** a support link counts towards advantage only if the story agrees with it. The board never says a link is wrong, but a wrong one gives no advantage later.
+- **B. Class abilities:** they arrive in Chapter 2. In Chapter 1, classes differ by their attributes.
+
 ---
 
 ### Task 1: Project skeleton (M1)
