@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { GameProvider, useGame } from '../state/GameProvider';
 import { Atrium } from './Atrium';
 import { Board } from './board/Board';
 import { Errata } from './board/Errata';
+import { Guard } from './Guard';
 import { ChapterEnd } from './ChapterEnd';
 import { Cover, CreateCharacter } from './Cover';
 import { Spine, type View } from './Spine';
@@ -13,14 +14,21 @@ function Game() {
   const done = state?.flags['chapter1-done'] === true;
   const canResume = state !== null || saved.status === 'ok';
 
-  useEffect(() => { window.scrollTo(0, 0); }, [view, done]);
+  const main = useRef<HTMLElement>(null);
+  const first = useRef(true);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    // A new screen takes focus, but not the very first paint.
+    if (first.current) first.current = false;
+    else main.current?.focus();
+  }, [view, done]);
 
   return (
     <div className="root" data-lens={view === 'cover' || view === 'create' ? 'mixed' : lens} data-steady={state?.steady ?? false}>
       {saveFailed && <p className="notice" role="alert">Progress is not being saved in this browser. You can still play.</p>}
-      <main key={lens}>
+      <main key={lens} ref={main} tabIndex={-1}>
         {view === 'cover' && <Cover canResume={canResume} onNew={() => setView('create')}
-          onResume={() => { if (!state) resume(); setView('atrium'); }} />}
+          onResume={() => { if (state || resume()) setView('atrium'); }} />}
         {view === 'create' && <CreateCharacter onStart={(n, c) => { start(n, c); setView('atrium'); }} />}
         {view === 'atrium' && state && (done ? <ChapterEnd /> : <Atrium />)}
         {view === 'board' && state && <Board onDone={() => setView('atrium')} />}
@@ -32,5 +40,5 @@ function Game() {
 }
 
 export function App() {
-  return <GameProvider><Game /></GameProvider>;
+  return <Guard><GameProvider><Game /></GameProvider></Guard>;
 }

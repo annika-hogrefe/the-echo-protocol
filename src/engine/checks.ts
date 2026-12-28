@@ -38,8 +38,7 @@ export function rollCheck(spec: CheckSpec, attrs: Attributes, rng: () => number)
   return { spec, dice, kept, modifier, total, success: total >= spec.dc, natural };
 }
 
-/** Reroll and keep whichever result is better. */
-export function secondLook(prev: CheckResult, attrs: Attributes, rng: () => number): CheckResult {
-  const next = rollCheck(prev.spec, attrs, rng);
-  return next.total > prev.total ? next : prev;
+/** A Second Look keeps the higher total. Returns [kept, set aside]. */
+export function better(first: CheckResult, second: CheckResult): [CheckResult, CheckResult] {
+  return second.total > first.total ? [second, first] : [first, second];
 }

@@ -6,7 +6,7 @@
 |---|---|---|
 | M1 | Project skeleton, browser test, deploy workflow | Approved (workflow not yet run) |
 | M2 | Dice, lens, evidence board and save rules | Approved |
-| M3 | Chapter 1 vertical slice | Not started |
+| M3 | Chapter 1 vertical slice | Built and tested; awaiting director review and playtest |
 | M4–M6 | Chapters 2–4, hearing, endings | Not started |
 | M7–M8 | Art, polish, playtesting | Not started |
 
@@ -14,4 +14,11 @@
 
 | # | Steps to reproduce | Expected | Actual | Status |
 |---|---|---|---|---|
-| | None recorded | | | |
+| 1 | Link a source as "supports", open a check | No hint whether the link was right | A bonus appears only for correct links, and "Not now" is free | Open: director's call |
+| 2 | Spend a Second Look, return to the board | Slip reflects it | Slip still says "Second Look earned" | Open, minor |
+| 3 | Retreat after two new items | Slip names the one that mattered | Names the first in story order | Open, minor |
+| 4 | Link or connect by mistake | Can remove it | Links can be changed, not removed; connections stay | Open, minor |
+| 5 | Turn on Steady signal, start a new game | Setting remembered; also offered on cover | Resets; not on cover | Open, minor |
+| 6 | Press New game, change your mind | A way back | Only reload | Open, minor |
+| 7 | Succeed at the frame-by-frame check | The time gap appears on the board | Only mentioned in the conversation | Open, minor |
+| 8 | Narrow or 200% zoomed screen | Bottom bar stays small | Takes up to 150px | Open, minor |

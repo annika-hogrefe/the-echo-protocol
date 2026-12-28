@@ -47,6 +47,10 @@ describe('chapter 1', () => {
     expect(screen.frequency).toContain('Ilen Saar');
     expect(screen.witnesses).toContain('40 seconds');
   });
+  it('natural rolls add colour without adding story facts', () => {
+    const text = choices.flatMap((ch) => (ch.check ? [ch.check.twenty, ch.check.one] : [])).join(' ');
+    expect(text).not.toMatch(/drawing|TOVI|reflection|someone/i);
+  });
   it('is between 1,500 and 2,100 words', () => {
     expect(wordCount(c)).toBeGreaterThanOrEqual(1500);
     expect(wordCount(c)).toBeLessThanOrEqual(2100);

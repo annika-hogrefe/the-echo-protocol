@@ -24,7 +24,7 @@ function Sheet({ page, lens, when, crop }: { page: FrontPage; lens: Lens; when: 
 }
 
 export function ChapterEnd() {
-  const { state, lens } = useGame();
+  const { state, lens, saveFailed } = useGame();
   if (!state) return null;
   const first = chapter1.frontPages.mixed;
   const second = view(chapter1.frontPages, lens);
@@ -43,10 +43,10 @@ export function ChapterEnd() {
         <p>You opened {opened} first. Your first page did not have what it brought. {second.has}</p>
         {errata.length > 0
           ? errata.map((e) => <ErratumSlip key={e.claimId} erratum={e} earned={false} />)
-          : <p>You revised nothing on your board this chapter. Your positions are still yours to reconsider.</p>}
+          : <p>No erratum was printed this chapter. Your positions are still yours to reconsider.</p>}
         <h2>Where you stand</h2>
         <ul>{chapter1.claims.map((c) => <li key={c.id}>{c.text}: {ratingName(ratings[c.id]?.rating ?? 'unproven')}</li>)}</ul>
-        <p>Chapter 2, in the Undercurrent, is still being made. Your progress is saved.</p>
+        <p>Chapter 2, in the Undercurrent, is still being made. {!saveFailed && 'Your progress is saved.'}</p>
       </section>
     </div>
   );

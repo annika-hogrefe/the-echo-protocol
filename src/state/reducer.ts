@@ -1,6 +1,6 @@
 import * as boardRules from '../engine/board';
 import type { Board, EvidenceFacts, PersonRole, Rating, Relation } from '../engine/board';
-import type { CheckResult } from '../engine/checks';
+import { better, type CheckResult } from '../engine/checks';
 import { clampReputation } from '../engine/lens';
 import type { ClassId, Effect, Faction } from '../engine/types';
 
@@ -17,7 +17,14 @@ export interface GameState {
   inventory: string[];
   board: Board;
   /** The roll the player is still looking at. Cleared once they move on. */
-  lastCheck: { choiceId: string; result: CheckResult; rerolled: boolean } | null;
+  lastCheck: {
+    choiceId: string;
+    result: CheckResult;
+    rerolled: boolean;
+    /** After a Second Look: the new roll, shown even when it is not the one kept. */
+    again?: CheckResult;
+    first?: CheckResult;
+  } | null;
   usedChoices: Record<string, true>;
   steady: boolean;
 }
@@ -85,7 +92,7 @@ export function reducer(state: GameState, action: Action, facts: EvidenceFacts[]
       return {
         ...state,
         secondLooks: state.secondLooks - 1,
-        lastCheck: { ...state.lastCheck, result: action.result, rerolled: true },
+        lastCheck: { ...state.lastCheck, result: better(state.lastCheck.result, action.result)[0], first: state.lastCheck.result, again: action.result, rerolled: true },
       };
     case 'open':
       return { ...state, nodeId: action.nodeId };

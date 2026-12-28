@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { chapter1 } from '../../content/chapter1';
 import { view } from '../../engine/lens';
 import { useGame } from '../../state/GameProvider';
@@ -10,11 +10,20 @@ import { Threads } from './Threads';
 export function Board({ onDone }: { onDone: () => void }) {
   const { state, lens, dispatch } = useGame();
   const [selected, setSelected] = useState<string | null>(null);
-  const [personId, setPersonId] = useState(chapter1.people[0].id);
-  const area = useRef<HTMLDivElement>(null);
+  const [picked, setPersonId] = useState('');
+  const [area, setArea] = useState<HTMLDivElement | null>(null);
+  const slip = useRef<HTMLDivElement>(null);
+  const count = state?.board.errata.length ?? 0;
+  const before = useRef(count);
+  useEffect(() => {
+    if (count > before.current) slip.current?.scrollIntoView({ block: 'center' });
+    before.current = count;
+  }, [count]);
   if (!state) return null;
   const { board, flags } = state;
   const collected = chapter1.evidence.filter((e) => board.collected.includes(e.id));
+  const known = chapter1.people.filter((p) => !p.knownWith || flags[p.knownWith]);
+  const personId = known.some((p) => p.id === picked) ? picked : known[0].id;
   const chosen = collected.find((e) => e.id === selected);
   const title = (id: string) => view(chapter1.evidence.find((e) => e.id === id)!.title, lens);
   const latest = board.errata.at(-1);
@@ -26,8 +35,8 @@ export function Board({ onDone }: { onDone: () => void }) {
         <h1>Evidence board</h1>
         <p>Open an item to examine it. You can change your mind later. Changing it for a good reason counts.</p>
       </header>
-      {latest && <ErratumSlip erratum={latest} />}
-      <div className="board-area" ref={area}>
+      <div role="status" ref={slip}>{latest && <ErratumSlip erratum={latest} />}</div>
+      <div className="board-area" ref={setArea}>
         <Threads area={area} links={board.links} layout={selected ?? ''} />
         <section aria-label="Evidence" className="cards">
           {collected.map((e) => {
@@ -96,7 +105,7 @@ export function Board({ onDone }: { onDone: () => void }) {
           <h2>Connect a person to “{view(chosen.title, lens)}”</h2>
           <label>Person{' '}
             <select aria-label="Person" value={personId} onChange={(e) => setPersonId(e.target.value)}>
-              {chapter1.people.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+              {known.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
           </label>
           {ROLES.map(([role, label]) => (

@@ -2,7 +2,7 @@
 
 An experimental, browser-based science-fiction RPG about misinformation and perception. University Digital Media project.
 
-**Status:** early development. The game is not playable yet.
+**Status:** Chapter 1 is playable as a prototype. Most illustrations are labelled placeholders.
 
 ## Run it
 

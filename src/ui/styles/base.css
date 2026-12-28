@@ -27,7 +27,9 @@ button { cursor: pointer; font-weight: 700; text-align: left; box-shadow: 3px 3p
 button:hover { background: var(--white); }
 button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
 button:disabled { cursor: default; background: #d8d2bc; }
-:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+/* Two tones, so the ring shows on every lens. */
+:focus-visible { outline: 3px solid var(--white); outline-offset: 1px; box-shadow: 0 0 0 7px var(--ink); }
+main:focus, .margin:focus, .talk > div:focus { outline: none; box-shadow: none; }
 button.quiet { font-weight: 400; }
 .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .dice { background: var(--white); color: var(--ink); border: 3px solid var(--ink); padding: 18px; display: grid; gap: 10px; box-shadow: 8px 8px 0 var(--red); }

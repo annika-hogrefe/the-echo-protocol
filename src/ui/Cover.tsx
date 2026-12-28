@@ -18,7 +18,7 @@ export function Cover({ canResume, onResume, onNew }: { canResume: boolean; onRe
   return (
     <div className="cover">
       <h1>The Echo Protocol</h1>
-      <p className="lede">NOVA-9, 2489. A recording of something that never happened is on every screen.</p>
+      <p className="lede">NOVA-9, 2489. A recording of something that officially never happened is on every screen.</p>
       <p>This story involves loss of life, including children, grief and misinformation. Nothing graphic is shown.</p>
       {saved.status === 'corrupt' && !canResume && <p role="alert">Your saved game can’t be read. Starting a new game will replace it.</p>}
       {confirming ? (

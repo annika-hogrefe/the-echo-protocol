@@ -228,6 +228,8 @@ Branches split and rejoin, using flags, trust and reputation.
 
 **Side quests:** *The Thirty-One* (recover names), *Dead Air* (trace the transmission), *Quiet Hours* (Oru, who has been told that Ilen and Tovi were never there). Dead Air is the first to cut if time is short.
 
+Chapter 1 ends by setting two front pages side by side: the unsorted draft and the edition the player's first account produced. Each shows its headline, what it had and what it left out, followed by the player's errata and current positions. Neither page is marked correct.
+
 ## 10. The hearing
 
 A turn-based confrontation with ARIA, at most 5 rounds. **Credibility** (yours, 0–10, starts at 6) and **Certainty** (ARIA's, 0–10, starts at 8).

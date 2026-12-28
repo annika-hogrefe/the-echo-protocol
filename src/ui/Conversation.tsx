@@ -15,7 +15,7 @@ export function Conversation() {
   const top = useRef<HTMLDivElement>(null);
   const node = state?.nodeId ? chapter1.nodes[state.nodeId] : null;
 
-  useEffect(() => { top.current?.focus(); }, [state?.nodeId]);
+  useEffect(() => { if (!state?.lastCheck) top.current?.focus(); }, []);
   if (!state || !node) return null;
 
   const checking = state.lastCheck?.choiceId ?? pending;
@@ -27,7 +27,7 @@ export function Conversation() {
 
   return (
     <section className="talk" aria-label="Conversation">
-      <div ref={top} tabIndex={-1} key={node.id}>
+      <div ref={top} tabIndex={-1}>
         {person && (
           <header className="speaker">
             {(person.id === 'juno' || person.id === 'echo') && <Figure who={person.id} size={96} />}
@@ -40,7 +40,7 @@ export function Conversation() {
         {node.says && <blockquote className="says">{node.says}</blockquote>}
       </div>
       {checking && checkOf(checking) ? (
-        <CheckPanel choiceId={checking} onCancel={() => setPending(null)} />
+        <CheckPanel choiceId={checking} onCancel={() => { setPending(null); top.current?.focus(); }} />
       ) : (
         <ul className="choices">
           {open.map((c) => (

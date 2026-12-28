@@ -98,7 +98,7 @@ test('linking, connecting a person and advantage from two origins', async ({ pag
   await expect(page.getByTestId('dice')).toContainText('+2 from your board');
 });
 
-test('speech and dice are the same in every lens; the page is not', async ({ page }) => {
+test('speech and controls are the same in every lens; the page is not', async ({ page }) => {
   const seen: { says: string; dice: string; heading: string }[] = [];
   for (const account of ['harmony', 'frequency', 'witnesses'] as Account[]) {
     await page.goto('./');

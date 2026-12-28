@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { askIlen, chooseAccount, finish, gatherThree, firstPass, loadDice, newItems, start, tap, toAccount, type Account } from './helpers';
+import { askIlen, chooseAccount, finish, gatherThree, firstPass, loadDice, newItems, start, tap, toAccount, useKeyboard, type Account } from './helpers';
 
 const errorsOf = (page: import('@playwright/test').Page) => {
   const errors: string[] = [];
@@ -22,6 +22,15 @@ for (const cls of ['Auditor', 'Mediator', 'Splicer', 'Drifter']) {
   }
 }
 
+for (const account of ['harmony', 'frequency', 'witnesses'] as Account[]) {
+  test(`opening ${account} can be finished by keyboard alone`, async ({ page }) => {
+    useKeyboard(page);
+    await toAccount(page, 'Auditor');
+    await chooseAccount(page, account);
+    await finish(page);
+  });
+}
+
 test('an untouched board still finishes the chapter', async ({ page }) => {
   await start(page);
   await gatherThree(page);
@@ -30,7 +39,7 @@ test('an untouched board still finishes the chapter', async ({ page }) => {
   await askIlen(page);
   await chooseAccount(page, 'witnesses');
   await finish(page);
-  await expect(page.getByText('You revised nothing')).toBeVisible();
+  await expect(page.getByText('No erratum was printed')).toBeVisible();
 });
 
 test('plays by keyboard alone', async ({ page }) => {

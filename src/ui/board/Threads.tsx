@@ -1,14 +1,14 @@
-import { useLayoutEffect, useState, type RefObject } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import type { Relation } from '../../engine/board';
 
 interface Line { key: string; d: string; relation: Relation }
 
 /** Drawn threads between cards and claims. The same links are also listed as text under each claim. */
-export function Threads({ area, links, layout }: { area: RefObject<HTMLDivElement | null>; links: Record<string, Relation>; layout: string }) {
+export function Threads({ area, links, layout }: { area: HTMLDivElement | null; links: Record<string, Relation>; layout: string }) {
   const [lines, setLines] = useState<Line[]>([]);
 
   useLayoutEffect(() => {
-    const root = area.current;
+    const root = area;
     if (!root) return;
     const draw = () => {
       const base = root.getBoundingClientRect();

@@ -15,7 +15,7 @@ const nodes: Node[] = [
           attribute: 'signal', dc: 12,
           onSuccess: { next: 'screen.jump', effects: [{ type: 'examine', evidenceId: 'ev.transmission' }, { type: 'flag', flag: 'found-jump' }] },
           onFailure: { next: 'screen.nojump', effects: [] },
-          twenty: 'In the corner of one frame you catch a reflection: someone on this side of the door, standing very still.',
+          twenty: 'You see exactly where the leap falls: between the raised hand and the door meeting the floor.',
           one: 'You jog the controls too hard. Your query is logged against your name.',
         } },
       { id: 'screen.repost', label: { mixed: 'Save the copy a resident is passing around' }, next: 'screen.reposted', requires: ['has-clip'], unless: 'has-repost',
@@ -51,9 +51,9 @@ const nodes: Node[] = [
     says: 'Welcome to NOVA-9. You have arrived during an unusual morning. I can help you keep it in proportion.',
     choices: [
       { id: 'terminal.notice', label: { mixed: 'Ask what happened in the Outpost' }, next: 'terminal.noticed', unless: 'has-notice',
-        effects: [{ type: 'collect', evidenceId: 'ev.notice' }, { type: 'flag', flag: 'has-notice' }, { type: 'trust', faction: 'harmony', amount: 1 }] },
+        effects: [{ type: 'collect', evidenceId: 'ev.notice' }, { type: 'examine', evidenceId: 'ev.notice' }, { type: 'flag', flag: 'has-notice' }, { type: 'trust', faction: 'harmony', amount: 1 }] },
       { id: 'terminal.log', label: { mixed: 'Request the maintenance record for Door 7' }, next: 'terminal.logged', requires: ['first-pass'], unless: 'got-log',
-        effects: [{ type: 'collect', evidenceId: 'ev.doorLog' }, { type: 'flag', flag: 'got-log' }] },
+        effects: [{ type: 'collect', evidenceId: 'ev.doorLog' }, { type: 'examine', evidenceId: 'ev.doorLog' }, { type: 'flag', flag: 'got-log' }] },
       { id: 'terminal.leave', label: { mixed: 'Leave the terminal' }, next: null },
     ],
   },
@@ -78,13 +78,13 @@ const nodes: Node[] = [
     choices: [
       { id: 'juno.saw', label: { mixed: 'Ask whether they have watched it' }, next: 'juno.watched', unless: 'first-pass' },
       { id: 'juno.tag', label: { mixed: 'Ask who the plants belong to' }, next: 'juno.tagged', requires: ['first-pass'], unless: 'got-tag',
-        effects: [{ type: 'collect', evidenceId: 'ev.planterTag' }, { type: 'flag', flag: 'got-tag' }, { type: 'item', itemId: 'planter-tag' }, { type: 'trust', faction: 'witnesses', amount: 1 }] },
+        effects: [{ type: 'collect', evidenceId: 'ev.planterTag' }, { type: 'examine', evidenceId: 'ev.planterTag' }, { type: 'flag', flag: 'got-tag' }, { type: 'item', itemId: 'planter-tag' }, { type: 'trust', faction: 'witnesses', amount: 1 }] },
       { id: 'juno.ilen', label: { mixed: 'Ask them to tell you about Ilen' }, next: null, requires: ['got-tag'],
         check: {
           attribute: 'empathy', dc: 12, claimId: 'claim.shutIn',
           onSuccess: { next: 'juno.opens', effects: [{ type: 'flag', flag: 'asked-ilen' }, { type: 'reputation', faction: 'witnesses', amount: 1 }] },
           onFailure: { next: 'juno.closes', effects: [{ type: 'flag', flag: 'asked-ilen' }, { type: 'reputation', faction: 'witnesses', amount: -1 }] },
-          twenty: 'Juno also shows you a child’s drawing of the planter, signed in large careful letters: TOVI.',
+          twenty: 'Juno goes on longer than they meant to, and seems glad of it.',
           one: 'You say “was” where Juno says “is”. They notice.',
         } },
       { id: 'juno.leave', label: { mixed: 'Leave them to it' }, next: null },
@@ -187,12 +187,12 @@ export const chapter1: Chapter = {
     { id: 'claim.fabricated', text: 'The footage is fabricated' },
   ],
   people: [
-    { id: 'juno', name: 'Juno Marr', description: {
+    { id: 'juno', name: 'Juno Marr', knownWith: 'got-tag', description: {
       mixed: 'A neighbour who waters a planter beneath the viewscreen.',
       harmony: 'A resident affected by unverified material.',
       frequency: 'The neighbour who would not forget.',
       witnesses: 'Marr, J. Holder of one tag.' } },
-    { id: 'ilen', name: 'Ilen Saar', description: {
+    { id: 'ilen', name: 'Ilen Saar', knownWith: 'got-tag', description: {
       mixed: 'The name on a planter tag.',
       harmony: 'No current record of employment in the Outpost.',
       frequency: 'Grew food for half the deck. Where is Ilen?',
@@ -239,7 +239,7 @@ export const chapter1: Chapter = {
       has: 'An alarm at 03:09, three minutes before the door closed.', omits: 'Who was there, and anyone who disagrees.' },
     frequency: { masthead: 'RELAY // unsigned', headline: 'THEY SHUT THE DOOR ON THEM',
       standfirst: 'Ilen Saar was in there. Ask the neighbour. You already know who benefits.',
-      has: 'A name: Ilen Saar.', omits: 'Who is saying this, how they know, and when.' },
+      has: 'A claim that Ilen Saar was behind the door.', omits: 'Who is saying this, how they know, and when.' },
     witnesses: { masthead: 'Witness Archive, box NV-9', headline: 'Item 7.1: recording, Door 7',
       standfirst: 'Supplied file is 40 seconds shorter than its own header states.',
       has: 'A gap of 40 seconds in the recording.', omits: 'Motive, memory and anything outside the frame.' },

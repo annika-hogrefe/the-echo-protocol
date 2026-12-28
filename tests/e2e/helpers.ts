@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 export type Account = 'harmony' | 'frequency' | 'witnesses';
 export const accounts: Record<Account, string> = {
@@ -9,8 +9,15 @@ export const accounts: Record<Account, string> = {
 
 export const btn = (page: Page, name: string | RegExp) =>
   page.getByRole('button', { name, exact: typeof name === 'string' });
+const byKeyboard = new WeakSet<Page>();
+export const useKeyboard = (page: Page) => byKeyboard.add(page);
+export async function activate(page: Page, target: Locator) {
+  if (!byKeyboard.has(page)) return target.click();
+  await target.focus();
+  await page.keyboard.press('Enter');
+}
 export const tap = (page: Page, ...names: (string | RegExp)[]) =>
-  names.reduce<Promise<void>>((p, n) => p.then(() => btn(page, n).click()), Promise.resolve());
+  names.reduce<Promise<void>>((p, n) => p.then(() => activate(page, btn(page, n))), Promise.resolve());
 
 /** Every d20 shows the same face. */
 export const loadDice = (page: Page, face: number) =>
@@ -31,7 +38,7 @@ export async function gatherThree(page: Page) {
 }
 
 export const rate = (page: Page, claim: string, rating: string) =>
-  page.getByRole('group', { name: claim, exact: true }).getByRole('button', { name: rating, exact: true }).click();
+  activate(page, page.getByRole('group', { name: claim, exact: true }).getByRole('button', { name: rating, exact: true }));
 
 export async function firstPass(page: Page, rating?: [string, string]) {
   await tap(page, 'Evidence board');

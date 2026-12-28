@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CLASSES, rollCheck, secondLook } from '../../src/engine/checks';
+import { CLASSES, better, rollCheck } from '../../src/engine/checks';
 import type { CheckSpec } from '../../src/engine/checks';
 
 const attrs = { logic: 3, empathy: 0, signal: 1, presence: -1, resolve: 2 };
@@ -26,10 +26,11 @@ describe('D20 checks', () => {
     const hard = rollCheck({ ...spec, dc: 18, attribute: 'presence' }, attrs, faces(1));
     expect([hard.natural, hard.success]).toEqual(['one', false]);
   });
-  it('second look never lowers the total', () => {
+  it('a second look keeps the better of the two', () => {
     const first = rollCheck(spec, attrs, faces(12));
-    expect(secondLook(first, attrs, faces(3))).toEqual(first);
-    expect(secondLook(first, attrs, faces(18)).total).toBe(21);
+    const worse = rollCheck(spec, attrs, faces(3));
+    expect(better(first, worse)).toEqual([first, worse]);
+    expect(better(worse, first)).toEqual([first, worse]);
   });
   it('maps the random range onto 1 to 20', () => {
     expect(rollCheck(spec, attrs, () => 0).kept).toBe(1);
