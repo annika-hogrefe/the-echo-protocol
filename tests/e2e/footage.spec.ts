@@ -76,3 +76,17 @@ test('the door-seal crop leaves the people out of frame', async ({ page }) => {
   expect(y + h).toBeLessThanOrEqual(200); // the taller figure's head starts at 202
   expect(x + w / 2).toBe(200);
 });
+
+test('the recording is lit and layered like the room, and copies don’t share paint', async ({ page }) => {
+  await start(page);
+  await tap(page, 'The viewscreen');
+  const svg = footage(page).locator('svg');
+  for (const part of ['radialGradient', 'linearGradient', 'filter', 'pattern']) expect(await svg.locator(part).count(), part).toBeGreaterThan(0);
+  expect(await running(page, '.atrium .footage .haze')).toBeGreaterThan(0);
+  // Every paint it asks for is its own, so two copies on one page stay independent.
+  expect(await svg.evaluate((s) => [...s.querySelectorAll<SVGElement>('[style], [filter]')].every((el) =>
+    [el.style.fill, el.getAttribute('filter') ?? ''].every((v) => {
+      const id = /#([^")]+)/.exec(v)?.[1];
+      return !id || (s.querySelector(`[id="${id}"]`) !== null && document.querySelectorAll(`[id="${id}"]`).length === 1);
+    })))).toBe(true);
+});

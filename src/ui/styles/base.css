@@ -247,17 +247,39 @@ main { animation: enter 240ms ease-out; }
 .footage svg { display: block; width: 100%; height: 100%; }
 .footage svg, .footage svg * { fill: none; stroke: none; }
 .footage .dark { fill: var(--deep-space); }
-.footage .frame { stroke: var(--muted-blue); stroke-width: 4; }
-.footage .corridor { fill: var(--accent); }
-.footage .floor { stroke: var(--muted-blue); stroke-width: 2; }
+.footage .s-void { stop-color: var(--deep-space); }
+.footage .s-navy { stop-color: var(--navy); }
+.footage .s-metal { stop-color: var(--border); }
+.footage .s-teal { stop-color: var(--muted-blue); }
+.footage .s-pale { stop-color: var(--accent); }
+.footage .s-white { stop-color: var(--white); }
+.footage .s-coral { stop-color: var(--error); }
+.footage .rim { flood-color: var(--accent); }
+.footage .line { fill: var(--deep-space); opacity: .32; }
+.footage .strut { stroke: var(--deep-space); stroke-width: 12; }
+.footage .pipe { stroke: var(--elevated); stroke-width: 7; }
+.footage .lens-cap { fill: var(--error); }
+.footage .frame-back { fill: var(--deep-space); stroke: var(--border); stroke-width: 2; }
+.footage .frame { fill: var(--panel); stroke: var(--muted-blue); stroke-width: 3; }
+.footage .lip { stroke: var(--accent); stroke-width: 1.5; opacity: .7; }
+.footage .ring { stroke: var(--navy); stroke-width: 9; }
+.footage .floor { stroke: var(--accent); stroke-width: 1; opacity: .45; }
+.footage .shadow { fill: var(--deep-space); opacity: .6; }
 .footage .body { fill: var(--deep-space); }
-.footage .limb { stroke: var(--deep-space); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
-.footage .fingers { stroke: var(--deep-space); stroke-width: 4; stroke-linecap: round; }
-.footage .slab { fill: var(--elevated); }
-.footage .rib { stroke: var(--border); stroke-width: 6; }
-.footage .seven { fill: var(--white); font: 700 56px var(--sans, 'Space Grotesk'); text-anchor: middle; }
+.footage .trim { stroke: var(--muted); stroke-width: 1.3; stroke-linecap: round; opacity: .7; }
+.footage .rib { stroke: var(--deep-space); stroke-width: 6; }
+.footage .rib-light { stroke: var(--muted-blue); stroke-width: 1; }
+.footage .panel { stroke: var(--muted-blue); stroke-width: 1.5; opacity: .6; }
+.footage .rivet { fill: var(--muted); }
+.footage .plate { fill: var(--navy); stroke: var(--muted-blue); stroke-width: 2; }
+.footage .seven { fill: var(--white); font: 700 40px 'Space Grotesk'; text-anchor: middle; }
+.footage .band-back { fill: var(--deep-space); }
 .footage .teeth { fill: var(--error); }
-.footage .edge-light { stroke: var(--white); stroke-width: 4; }
+.footage .edge-light { stroke: var(--white); stroke-width: 3; }
+.footage .haze { opacity: .35; animation: haze 9s ease-in-out infinite alternate; }
+.footage .haze.near { opacity: .22; animation-duration: 13s; }
+.footage .beacon { animation: glow 5s ease-in-out infinite alternate; }
+@keyframes haze { from { transform: translateX(-22px); } to { transform: translateX(22px); } }
 .footage .marks { stroke: var(--white); stroke-width: 5; }
 .footage .ends { opacity: 0; }
 .footage .ends text { fill: var(--muted); font: 400 22px 'IBM Plex Mono'; text-anchor: middle; letter-spacing: .2em; }
