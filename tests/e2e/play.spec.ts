@@ -112,7 +112,7 @@ test('speech and controls are the same in every lens; the page is not', async ({
     const spine = await page.getByRole('navigation').evaluate((e) => {
       const s = getComputedStyle(e); return `${s.backgroundColor} ${s.color}`;
     });
-    await tap(page, 'The planter');
+    await tap(page, 'The planter', 'Go on');
     seen.push({ says: await page.locator('.says').innerText(), dice: spine, heading: await page.locator('h1').innerText() });
   }
   expect(new Set(seen.map((s) => s.says)).size).toBe(1);

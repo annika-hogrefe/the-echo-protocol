@@ -16,8 +16,14 @@ export async function activate(page: Page, target: Locator) {
   await target.focus();
   await page.keyboard.press('Enter');
 }
+/** Presses each button in turn, first reading on through the conversation if it isn't up yet. */
 export const tap = (page: Page, ...names: (string | RegExp)[]) =>
-  names.reduce<Promise<void>>((p, n) => p.then(() => activate(page, btn(page, n))), Promise.resolve());
+  names.reduce<Promise<void>>((p, n) => p.then(async () => {
+    const target = btn(page, n);
+    const on = btn(page, 'Go on');
+    while (n !== 'Go on' && !(await target.isVisible()) && await on.isVisible()) await activate(page, on);
+    await activate(page, target);
+  }), Promise.resolve());
 
 /** Every d20 shows the same face. */
 export const loadDice = (page: Page, face: number) =>

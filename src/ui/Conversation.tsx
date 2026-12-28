@@ -6,12 +6,14 @@ import { Button } from './Button';
 import { CheckPanel, checkOf } from './CheckPanel';
 import { Figure } from './Figure';
 import { Still } from './Still';
+import { Typed } from './Typed';
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 export function Conversation() {
   const { state, lens, dispatch } = useGame();
   const [pending, setPending] = useState<string | null>(null);
+  const [step, setStep] = useState(0);
   const top = useRef<HTMLDivElement>(null);
   const node = state?.nodeId ? chapter1.nodes[state.nodeId] : null;
 
@@ -25,12 +27,22 @@ export function Conversation() {
     !(c.unless && state.flags[c.unless]) &&
     !(c.check && state.usedChoices[c.id]));
 
+  // One passage at a time, each written over the last: the scene first, then what is said.
+  const passages = [
+    { text: view(node.narration, lens), said: false },
+    ...(node.says ? [{ text: node.says, said: true }] : []),
+  ];
+  const at = checking ? passages.length - 1 : Math.min(step, passages.length - 1);
+  const more = at < passages.length - 1;
+  const passage = passages[at];
+  const goOn = () => { setStep(at + 1); top.current?.focus(); };
+
   const choose = (c: (typeof open)[number]) =>
     c.check ? setPending(c.id) : dispatch({ type: 'choose', choiceId: c.id, effects: c.effects ?? [], next: c.next });
   // Number keys work only while focus is in the conversation, so they never catch typing or menu use.
   const byNumber = (e: KeyboardEvent) => {
     const c = open[Number(e.key) - 1];
-    if (!c || checking || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (!c || more || checking || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
     e.preventDefault();
     choose(c);
   };
@@ -40,16 +52,19 @@ export function Conversation() {
       <div ref={top} tabIndex={-1}>
         {person && (
           <header className="speaker">
-            {(person.id === 'juno' || person.id === 'echo') && <Figure who={person.id} size={72} />}
+            {(person.id === 'juno' || person.id === 'echo') && <Figure who={person.id} size={56} />}
             <div><h2>{person.name}</h2><p>{view(person.description, lens)}</p></div>
           </header>
         )}
         {node.still && <Still lens={lens} still={state.steady} />}
         {lens === 'frequency' && node.id === 'revisit.screen' && <p className="stamp">relay 03:12:04 / relay 03:12:04</p>}
-        <p className="narration">{view(node.narration, lens)}</p>
-        {node.says && <blockquote className="says">{node.says}</blockquote>}
+        {passage.said
+          ? <blockquote className="says"><Typed key={at} text={passage.text} /></blockquote>
+          : <p className="narration"><Typed key={at} text={passage.text} /></p>}
       </div>
-      {checking && checkOf(checking) ? (
+      {more ? (
+        <Button className="quiet" onClick={goOn}>Go on</Button>
+      ) : checking && checkOf(checking) ? (
         <CheckPanel choiceId={checking} onCancel={() => { setPending(null); top.current?.focus(); }} />
       ) : (
         <ul className="choices">
