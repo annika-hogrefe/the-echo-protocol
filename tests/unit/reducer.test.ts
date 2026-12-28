@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest';
+import { rollCheck } from '../../src/engine/checks';
+import type { EvidenceFacts } from '../../src/engine/board';
+import { newGame, reducer } from '../../src/state/reducer';
+import type { Action, GameState } from '../../src/state/reducer';
+
+const facts: EvidenceFacts[] = [{ id: 'tag', origin: 'hydroponics', bearsOn: { empty: 'contradicts' } }];
+const run = (s: GameState, ...actions: Action[]) => actions.reduce((acc, a) => reducer(acc, a, facts), s);
+const start = () => newGame('Rin', 'auditor');
+const spec = { attribute: 'logic', dc: 12, evidenceBonus: 0, advantage: false } as const;
+const roll = (face: number) => rollCheck(spec, { logic: 3, empathy: 0, signal: 1, presence: -1, resolve: 2 }, () => (face - 1) / 20);
+const choose: Action = {
+  type: 'choose', choiceId: 'c1', next: 'n2',
+  effects: [{ type: 'trust', faction: 'harmony', amount: 1 }, { type: 'reputation', faction: 'witnesses', amount: 9 }],
+};
+
+describe('game state', () => {
+  it('applies a choice and its effects', () => {
+    const s = run(start(), choose);
+    expect([s.trust.harmony, s.reputation.witnesses, s.nodeId]).toEqual([1, 3, 'n2']);
+  });
+  it('gives nothing for repeating a used choice, but still moves', () => {
+    const s = run(start(), choose, { type: 'open', nodeId: 'n1' }, choose);
+    expect([s.trust.harmony, s.nodeId]).toEqual([1, 'n2']);
+  });
+  it('collects, examines, sets flags and items', () => {
+    const s = run(start(), { type: 'choose', choiceId: 'c2', next: null, effects: [
+      { type: 'collect', evidenceId: 'tag' }, { type: 'examine', evidenceId: 'tag' },
+      { type: 'flag', flag: 'met-juno' }, { type: 'item', itemId: 'chip' }, { type: 'item', itemId: 'chip' },
+    ] });
+    expect(s.board.collected).toEqual(['tag']);
+    expect('tag' in s.board.examined).toBe(true);
+    expect([s.flags['met-juno'], s.inventory]).toEqual([true, ['chip']]);
+  });
+  it('cannot resolve a check twice', () => {
+    const s = run(start(), { type: 'resolveCheck', choiceId: 'k', result: roll(2) });
+    expect(run(s, { type: 'resolveCheck', choiceId: 'k', result: roll(20) })).toBe(s);
+    const later = run(s, choose);
+    expect(run(later, { type: 'resolveCheck', choiceId: 'k', result: roll(20) })).toBe(later);
+  });
+  it('spends one token on a second look, once per check', () => {
+    let s: GameState = { ...start(), secondLooks: 2 };
+    s = run(s, { type: 'resolveCheck', choiceId: 'k', result: roll(2) }, { type: 'secondLook', result: roll(18) });
+    expect([s.secondLooks, s.lastCheck?.result.kept, s.lastCheck?.rerolled]).toEqual([1, 18, true]);
+    expect(run(s, { type: 'secondLook', result: roll(20) })).toBe(s);
+  });
+  it('refuses a second look with no token or after moving on', () => {
+    const none = run(start(), { type: 'resolveCheck', choiceId: 'k', result: roll(2) });
+    expect(run(none, { type: 'secondLook', result: roll(18) })).toBe(none);
+    const moved = run({ ...none, secondLooks: 1 }, choose);
+    expect(run(moved, { type: 'secondLook', result: roll(18) })).toBe(moved);
+  });
+  it('adds a token for an erratum, capped at 3', () => {
+    const revise: Action[] = [
+      { type: 'choose', choiceId: 'g', next: null, effects: [{ type: 'collect', evidenceId: 'tag' }] },
+      { type: 'board/rate', claimId: 'empty', rating: 'established' },
+      { type: 'board/examine', evidenceId: 'tag' },
+      { type: 'board/rate', claimId: 'empty', rating: 'unproven' },
+    ];
+    expect(run(start(), ...revise).secondLooks).toBe(1);
+    expect(run({ ...start(), secondLooks: 3 }, ...revise).secondLooks).toBe(3);
+  });
+});

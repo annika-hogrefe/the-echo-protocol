@@ -1,0 +1,59 @@
+import { CLASSES } from '../engine/checks';
+import type { GameState } from './reducer';
+
+export const SAVE_KEY = 'echo-protocol/save';
+
+type Store = Pick<Storage, 'getItem' | 'setItem'>;
+export type LoadResult = { status: 'ok'; state: GameState } | { status: 'none' } | { status: 'corrupt' };
+
+const isObject = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
+const isFactions = (v: unknown) =>
+  isObject(v) && ['harmony', 'frequency', 'witnesses'].every((f) => typeof v[f] === 'number');
+const isBoard = (v: unknown) =>
+  isObject(v) && Array.isArray(v.collected) && Array.isArray(v.people) && Array.isArray(v.errata) &&
+  isObject(v.examined) && isObject(v.links) && isObject(v.ratings) && typeof v.seq === 'number';
+const isLastCheck = (v: unknown) =>
+  v === null || (isObject(v) && typeof v.choiceId === 'string' && typeof v.rerolled === 'boolean' &&
+    isObject(v.result) && isObject(v.result.spec) && Array.isArray(v.result.dice));
+
+function isGameState(v: unknown): v is GameState {
+  return isObject(v) && v.version === 1 &&
+    typeof v.name === 'string' &&
+    typeof v.classId === 'string' && Object.hasOwn(CLASSES, v.classId) &&
+    (v.nodeId === null || typeof v.nodeId === 'string') &&
+    typeof v.place === 'string' &&
+    isObject(v.flags) && isObject(v.usedChoices) &&
+    isFactions(v.trust) && isFactions(v.reputation) &&
+    typeof v.secondLooks === 'number' &&
+    Array.isArray(v.inventory) &&
+    isBoard(v.board) &&
+    isLastCheck(v.lastCheck) &&
+    typeof v.steady === 'boolean';
+}
+
+export function loadGame(storage: Store): LoadResult {
+  let raw: string | null;
+  try {
+    raw = storage.getItem(SAVE_KEY);
+  } catch {
+    return { status: 'none' };
+  }
+  if (raw === null) return { status: 'none' };
+  try {
+    const state: unknown = JSON.parse(raw);
+    return isGameState(state) ? { status: 'ok', state } : { status: 'corrupt' };
+  } catch {
+    return { status: 'corrupt' };
+  }
+}
+
+/** False when the browser will not store it, so the game can say so. */
+export function saveGame(storage: Store, state: GameState): boolean {
+  try {
+    storage.setItem(SAVE_KEY, JSON.stringify(state));
+    return true;
+  } catch {
+    return false;
+  }
+}

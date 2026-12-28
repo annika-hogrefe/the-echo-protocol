@@ -1,0 +1,108 @@
+import * as boardRules from '../engine/board';
+import type { Board, EvidenceFacts, PersonRole, Rating, Relation } from '../engine/board';
+import type { CheckResult } from '../engine/checks';
+import { clampReputation } from '../engine/lens';
+import type { ClassId, Effect, Faction } from '../engine/types';
+
+export interface GameState {
+  version: 1;
+  name: string;
+  classId: ClassId;
+  nodeId: string | null;
+  place: string;
+  flags: Record<string, true>;
+  trust: Record<Faction, number>;
+  reputation: Record<Faction, number>;
+  secondLooks: number;
+  inventory: string[];
+  board: Board;
+  /** The roll the player is still looking at. Cleared once they move on. */
+  lastCheck: { choiceId: string; result: CheckResult; rerolled: boolean } | null;
+  usedChoices: Record<string, true>;
+  steady: boolean;
+}
+
+export type Action =
+  | { type: 'choose'; choiceId: string; effects: Effect[]; next: string | null }
+  | { type: 'resolveCheck'; choiceId: string; result: CheckResult }
+  | { type: 'secondLook'; result: CheckResult }
+  | { type: 'open'; nodeId: string | null }
+  | { type: 'travel'; place: string }
+  | { type: 'board/examine'; evidenceId: string }
+  | { type: 'board/link'; evidenceId: string; claimId: string; relation: Relation }
+  | { type: 'board/connect'; personId: string; evidenceId: string; role: PersonRole }
+  | { type: 'board/rate'; claimId: string; rating: Rating }
+  | { type: 'setSteady'; steady: boolean };
+
+const MAX_SECOND_LOOKS = 3;
+const noFactions = () => ({ harmony: 0, frequency: 0, witnesses: 0 });
+
+export function newGame(name: string, classId: ClassId): GameState {
+  return {
+    version: 1, name, classId, nodeId: null, place: 'atrium', flags: {},
+    trust: noFactions(), reputation: noFactions(), secondLooks: 0, inventory: [],
+    board: boardRules.emptyBoard(), lastCheck: null, usedChoices: {}, steady: false,
+  };
+}
+
+function applyEffect(s: GameState, e: Effect): GameState {
+  switch (e.type) {
+    case 'trust':
+      return { ...s, trust: { ...s.trust, [e.faction]: s.trust[e.faction] + e.amount } };
+    case 'reputation':
+      return { ...s, reputation: { ...s.reputation, [e.faction]: clampReputation(s.reputation[e.faction] + e.amount) } };
+    case 'flag':
+      return { ...s, flags: { ...s.flags, [e.flag]: true } };
+    case 'collect':
+      return { ...s, board: boardRules.collect(s.board, e.evidenceId) };
+    case 'examine':
+      return { ...s, board: boardRules.examine(s.board, e.evidenceId) };
+    case 'item':
+      return s.inventory.includes(e.itemId) ? s : { ...s, inventory: [...s.inventory, e.itemId] };
+  }
+}
+
+export function reducer(state: GameState, action: Action, facts: EvidenceFacts[]): GameState {
+  switch (action.type) {
+    case 'choose': {
+      // A choice pays out once; choosing it again only moves the player.
+      const used = state.usedChoices[action.choiceId];
+      const next = used ? state : action.effects.reduce(applyEffect, state);
+      return {
+        ...next, nodeId: action.next, lastCheck: null,
+        usedChoices: { ...next.usedChoices, [action.choiceId]: true },
+      };
+    }
+    case 'resolveCheck':
+      if (state.usedChoices[action.choiceId]) return state;
+      return {
+        ...state,
+        lastCheck: { choiceId: action.choiceId, result: action.result, rerolled: false },
+        usedChoices: { ...state.usedChoices, [action.choiceId]: true },
+      };
+    case 'secondLook':
+      if (!state.lastCheck || state.lastCheck.rerolled || state.secondLooks < 1) return state;
+      return {
+        ...state,
+        secondLooks: state.secondLooks - 1,
+        lastCheck: { ...state.lastCheck, result: action.result, rerolled: true },
+      };
+    case 'open':
+      return { ...state, nodeId: action.nodeId };
+    case 'travel':
+      return { ...state, place: action.place, nodeId: null };
+    case 'board/examine':
+      return { ...state, board: boardRules.examine(state.board, action.evidenceId) };
+    case 'board/link':
+      return { ...state, board: boardRules.link(state.board, action.evidenceId, action.claimId, action.relation) };
+    case 'board/connect':
+      return { ...state, board: boardRules.connect(state.board, action.personId, action.evidenceId, action.role) };
+    case 'board/rate': {
+      const { board, erratum } = boardRules.rate(state.board, action.claimId, action.rating, facts);
+      const secondLooks = erratum ? Math.min(MAX_SECOND_LOOKS, state.secondLooks + 1) : state.secondLooks;
+      return { ...state, board, secondLooks };
+    }
+    case 'setSteady':
+      return { ...state, steady: action.steady };
+  }
+}
