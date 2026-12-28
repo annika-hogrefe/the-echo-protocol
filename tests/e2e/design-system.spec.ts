@@ -2,13 +2,15 @@ import { expect, test, type Page } from '@playwright/test';
 import { chooseAccount, finish, firstPass, gatherThree, loadDice, newItems, rate, start, tap, toAccount, type Account } from './helpers';
 
 /** The interface colours, taken from the Atrium art. Status colours are the last three. */
-const PALETTE = ['#0a171c', '#0e1f26', '#12272f', '#1b3d45', '#2f5a62', '#4a8588', '#a8e6d4', '#ddebdd',
+const PALETTE = ['#060d15', '#0a1620', '#0e1c27', '#17303f', '#274a58', '#4a8588', '#a8e6d4', '#ddebdd',
   '#e8f1ea', '#9dbdb6', '#5d7a7c', '#8fd1a0', '#e0b46a', '#f2735b']
   .map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(','));
 
 const strays = (page: Page) => page.evaluate(async (palette) => {
   // A hover transition can be cancelled partway and replaced, so wait until none are left.
-  while (document.getAnimations().length) await Promise.allSettled(document.getAnimations().map((a) => a.finished));
+  // The ambient drift never ends, so it is left out.
+  const ending = () => document.getAnimations().filter((a) => a.effect!.getTiming().iterations !== Infinity);
+  while (ending().length) await Promise.allSettled(ending().map((a) => a.finished));
   const out = new Set<string>();
   const check = (value: string, where: string) => {
     for (const m of value.matchAll(/rgba?\(([^)]+)\)/g)) {

@@ -1,10 +1,10 @@
 /* The one source of colour, type, space and shape. Nothing else declares a hex value. */
 :root {
-  --deep-space: #0a171c;
-  --navy: #0e1f26;
-  --panel: #12272f;
-  --elevated: #1b3d45;
-  --border: #2f5a62;
+  --deep-space: #060d15;
+  --navy: #0a1620;
+  --panel: #0e1c27;
+  --elevated: #17303f;
+  --border: #274a58;
   --muted-blue: #4a8588;
   --accent: #a8e6d4;
   --accent-light: #ddebdd;

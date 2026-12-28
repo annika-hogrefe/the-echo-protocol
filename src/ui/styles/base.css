@@ -2,8 +2,8 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { color-scheme: dark; }
-body { background: var(--deep-space); color: var(--white); font: var(--body)/1.55 var(--font); }
-h1, h2, h3, legend { font-weight: 700; line-height: 1.15; }
+body { background: var(--deep-space) radial-gradient(ellipse 90% 60% at 50% 0%, var(--elevated), transparent 70%) no-repeat; color: var(--white); font: var(--body)/1.55 var(--font); }
+h1, h2, h3, legend { font-weight: 500; letter-spacing: .015em; line-height: 1.15; }
 h1 { font-size: var(--h1); max-width: 24ch; overflow-wrap: break-word; }
 h2, legend { font-size: var(--h2); font-weight: 600; }
 h3 { font-size: var(--h3); font-weight: 500; }
@@ -18,7 +18,7 @@ svg.lucide { flex: none; width: 18px; height: 18px; stroke-width: 1.5; }
 }
 
 /* A lens changes arrangement and emphasis, never the palette or the controls. */
-[data-lens] { --head: var(--white); --rule: var(--muted-blue); --mark: var(--accent); --head-align: left; --head-shadow: none; background: var(--deep-space); color: var(--white); }
+[data-lens] { --head: var(--white); --rule: var(--muted-blue); --mark: var(--accent); --head-align: left; --head-shadow: 0 0 28px var(--muted-blue); color: var(--white); }
 .root { min-height: 100vh; padding: var(--s5) clamp(var(--s4), 3.5vw, var(--s7)) var(--s7); }
 h1, .headline { color: var(--head); text-shadow: var(--head-shadow); }
 .page-head { display: grid; gap: var(--s2); margin-bottom: var(--s5); padding-bottom: var(--s4); border-bottom: var(--line); text-align: var(--head-align); justify-items: start; }
@@ -61,7 +61,11 @@ summary { cursor: pointer; color: var(--muted); }
 .spine > span b { color: var(--accent); font-weight: 400; }
 
 /* Cover and character record */
-.cover { min-height: 72vh; display: grid; gap: var(--s4); align-content: center; max-width: 720px; margin-inline: auto; }
+.cover { min-height: 86vh; display: grid; gap: var(--s4); align-content: end; justify-items: center; text-align: center; }
+.cover > * { position: relative; }
+.cover > .cover-art { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; }
+/* dusk rising from the floor, so the words sit on solid dark */
+.cover::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(transparent 18%, var(--deep-space) 62%); }
 .cover h1 { font-size: clamp(2.2rem, 7vw, 4.4rem); }
 .lede { font-size: var(--h2); }
 .create { display: grid; gap: var(--s5); justify-items: start; max-width: 1200px; margin-inline: auto; }
@@ -72,14 +76,22 @@ summary { cursor: pointer; color: var(--muted); }
 .role.selected { border-color: var(--accent); }
 .role .stats { display: grid; grid-template-columns: repeat(2, auto); gap: 0 var(--s4); font-family: var(--mono); font-size: var(--small); color: var(--muted); }
 .role .stats b { color: var(--accent); font-weight: 400; }
-.figure, .figure image, .scene-art, .scene-art * { fill: none; stroke: none; }
+.figure, .figure image, .scene-art, .scene-art *, .cover-art, .cover-art * { fill: none; stroke: none; }
 .figure { display: block; flex: none; padding: var(--s2); background: var(--muted-blue); border-radius: var(--radius); }
 
 /* Atrium: the drawn room, with the three places marked on it */
 .spread { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
 .scene { position: relative; }
 .scene-art { display: block; width: 100%; height: auto; border-radius: var(--radius-panel); }
+.scene-art { box-shadow: 0 0 60px var(--elevated); }
 .rim-light { flood-color: var(--accent); }
+.mist-light { stop-color: var(--accent); }
+.shade-dark { stop-color: var(--deep-space); }
+.scene-art .mist { fill: url(#mist-fill); animation: mist 26s ease-in-out infinite alternate; }
+.scene-art .shade { fill: url(#shade-fill); }
+.scene-art .mote { fill: var(--accent-light); opacity: .5; animation: mote 20s ease-in-out infinite alternate; }
+@keyframes mist { from { transform: translateX(-60px); } to { transform: translateX(60px); } }
+@keyframes mote { from { transform: translate(0, 24px); opacity: .15; } to { transform: translate(14px, -46px); opacity: .85; } }
 .placeholder { display: grid; place-items: center; text-align: center; padding: var(--s4); font-family: var(--mono); font-size: var(--small); color: var(--muted); border: 1px dashed var(--muted-blue); border-radius: var(--radius-panel); background-color: var(--navy);
   background-image: linear-gradient(var(--panel) 1px, transparent 1px), linear-gradient(90deg, var(--panel) 1px, transparent 1px); background-size: 32px 32px; }
 .placeholder span { background: var(--navy); padding: var(--s1) var(--s2); }

@@ -5,7 +5,7 @@ const sizes = [{ width: 1280, height: 720 }, { width: 1366, height: 768 }, { wid
 
 /** Visible faults: sideways scroll, small text, low contrast, overlapping evidence. */
 const faults = (page: Page) => page.evaluate(async () => {
-  await Promise.all(document.getAnimations().map((a) => a.finished));
+  await Promise.allSettled(document.getAnimations().filter((a) => a.effect!.getTiming().iterations !== Infinity).map((a) => a.finished));
   const out: string[] = [];
   if (document.documentElement.scrollWidth > window.innerWidth) out.push(`sideways scroll ${document.documentElement.scrollWidth}`);
   const rgb = (c: string) => (c.match(/[\d.]+/g) ?? []).map(Number);

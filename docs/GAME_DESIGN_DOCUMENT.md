@@ -261,6 +261,7 @@ The debrief shows what the player's feed never showed them and which conclusions
 **A layered teal station framed in ragged black, inhabited by black hand-drawn surreal creatures.** (Director's change, replacing the cyan operating-system direction.)
 
 - The Atrium is a place: dome, sky, hydroponic trunks and the viewscreen, drawn in layers from pale to black.
+- The mood is nocturnal and uncanny: midnight sky, a ringed moon behind the viewscreen, falling light, low mist and drifting motes. The drift stops under Steady Signal and reduced motion.
 - Characters are black silhouettes with off-white details, not all human. The chosen designs are listed in `docs/art/characters/README.md`.
 - The interface uses the same teal palette, with pale mint as the only accent; green, amber and coral for status only.
 - Space Grotesk for reading and headings, IBM Plex Mono for data. One line-icon set.

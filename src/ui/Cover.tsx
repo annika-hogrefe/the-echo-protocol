@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from 'react';
+import back from '../art/atrium-back.svg';
+import front from '../art/atrium-front.svg';
 import { CLASSES } from '../engine/checks';
 import type { ClassId } from '../engine/types';
 import { useGame } from '../state/GameProvider';
@@ -17,6 +19,10 @@ export function Cover({ canResume, onResume, onNew }: { canResume: boolean; onRe
   const [confirming, setConfirming] = useState(false);
   return (
     <div className="cover">
+      <svg className="cover-art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <image href={back} width="1600" height="900" />
+        <image href={front} width="1600" height="900" />
+      </svg>
       <p className="readout">NOVA-9 station system</p>
       <h1>The Echo Protocol</h1>
       <p className="lede">NOVA-9, 2489. A recording of something that officially never happened is on every screen.</p>

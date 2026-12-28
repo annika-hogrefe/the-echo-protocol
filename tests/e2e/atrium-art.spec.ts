@@ -43,3 +43,29 @@ for (const size of [{ width: 1280, height: 720 }, { width: 390, height: 844 }]) 
     }
   });
 }
+
+/** Names of the ambient animations running in the scene. */
+const drifting = (page: Page) => page.evaluate(() => document.getAnimations()
+  .filter((a) => (a.effect as KeyframeEffect).target?.closest('.scene-art') && a.playState === 'running')
+  .map((a) => (a as CSSAnimation).animationName));
+
+test('mist and motes drift, and Steady signal stops them', async ({ page }) => {
+  await start(page);
+  await expect(page.locator('.scene-art .mist')).not.toHaveCount(0);
+  await expect(page.locator('.scene-art .mote')).not.toHaveCount(0);
+  expect(await drifting(page)).toEqual(expect.arrayContaining(['mist', 'mote']));
+  await tap(page, 'Steady signal: off');
+  expect(await drifting(page)).toEqual([]);
+});
+
+test('reduced motion keeps the Atrium still', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await start(page);
+  expect(await drifting(page)).toEqual([]);
+});
+
+test('the cover opens on the station', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('.cover-art image')).toHaveCount(2);
+  expect(await loads(page, '.cover-art image')).not.toContain(false);
+});
