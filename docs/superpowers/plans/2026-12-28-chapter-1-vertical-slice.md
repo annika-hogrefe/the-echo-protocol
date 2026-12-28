@@ -130,10 +130,10 @@
 
 **Rules to implement**
 - A support counts only if the player linked it as *supports* and the content agrees. (See design decision A below.)
-- An erratum needs a changed rating, plus an evidence item bearing on that claim first examined after the earlier rating. One per claim.
+- An erratum needs a held position (not `unproven`), a retreat to less certainty, and new contrary or qualifying evidence examined since the position was taken. One per claim (spec 7.4).
 - Strained means rated `established` while an examined item contradicts it.
 
-- [ ] **Step 1:** Write tests: `same origin counts once`; `two origins give advantage`; `a wrong support link adds nothing`; `raising a rating after new evidence prints an erratum`; `lowering one does too`; `no erratum without newer evidence`; `flip-flop earns only one`; `first rating is not an erratum`; `linking unknown or uncollected evidence changes nothing`; `established against examined contrary evidence is strained`; `open rating is never strained`.
+- [ ] **Step 1:** Write tests: `same origin counts once`; `two origins give advantage`; `a wrong support link adds nothing`; `unproven to likely or established earns nothing`; `a retreat after contrary or qualifying evidence prints an erratum`; `no erratum without newer evidence`; `flip-flop earns only one`; `first rating is not an erratum`; `linking unknown or uncollected evidence changes nothing`; `established against examined contrary evidence is strained`; `open rating is never strained`.
 - [ ] **Step 2:** `npm test`; expect FAIL. **Step 3:** Implement. **Step 4:** expect PASS; commit `Add evidence board rules`.
 
 ### Task 5: Game state and saving (completes M2)

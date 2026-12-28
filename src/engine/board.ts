@@ -54,6 +54,26 @@ export function connect(b: Board, personId: string, evidenceId: string, role: Pe
   return { ...b, people: [...b.people, { personId, evidenceId, role }] };
 }
 
+const DEGREE = { unproven: 0, likely: 1, established: 2 } as const;
+
+/** True when the new rating claims less certainty than a position the player had actually taken. */
+function retreats(from: Rating, to: Rating): boolean {
+  if (from === 'unproven') return false;
+  if (from === 'open') return to === 'unproven';
+  return to === 'open' || DEGREE[to] < DEGREE[from];
+}
+
+/** Contrary or qualifying evidence first examined since the position was taken, from a new source. */
+function newDoubt(b: Board, claimId: string, since: number, facts: EvidenceFacts[]) {
+  return facts.find((f) => {
+    const relation = f.bearsOn[claimId];
+    if (relation !== 'contradicts' && relation !== 'unsettled') return false;
+    if ((b.examined[f.id] ?? 0) <= since) return false;
+    return !facts.some(
+      (old) => old.origin === f.origin && old.bearsOn[claimId] === relation && (b.examined[old.id] ?? Infinity) < since);
+  });
+}
+
 export function rate(
   b: Board, claimId: string, rating: Rating, facts: EvidenceFacts[],
 ): { board: Board; erratum: Erratum | null } {
@@ -61,18 +81,20 @@ export function rate(
   if (prev?.rating === rating) return { board: b, erratum: null };
 
   let erratum: Erratum | null = null;
-  if (prev && !b.errata.some((e) => e.claimId === claimId)) {
-    const prompt = facts.find((f) => claimId in f.bearsOn && (b.examined[f.id] ?? 0) > prev.at);
+  if (prev && retreats(prev.rating, rating) && !b.errata.some((e) => e.claimId === claimId)) {
+    const prompt = newDoubt(b, claimId, prev.at, facts);
     if (prompt) erratum = { claimId, from: prev.rating, to: rating, promptedBy: prompt.id };
   }
 
   const seq = b.seq + 1;
+  // Moving between positions without a retreat keeps the date the position was taken.
+  const held = prev && prev.rating !== 'unproven' && rating !== 'unproven' && !erratum;
   return {
     erratum,
     board: {
       ...b,
       seq,
-      ratings: { ...b.ratings, [claimId]: { rating, at: seq } },
+      ratings: { ...b.ratings, [claimId]: { rating, at: held ? prev.at : seq } },
       errata: erratum ? [...b.errata, erratum] : b.errata,
     },
   };

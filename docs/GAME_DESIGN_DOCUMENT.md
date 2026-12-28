@@ -161,7 +161,7 @@ Every item records its **origin**. Two items from the same origin are not indepe
 Revising a conclusion is one of the best things a player can do.
 
 - The board never marks an answer right or wrong on the spot. It accepts what the player concludes.
-- Later evidence can put a claim under strain. The player may lower, raise or replace it, which prints an **erratum**: what they believed, what changed it and what they believe now.
+- Later evidence can put a claim under strain. The player may lower, raise or replace it. Retreating from a position in the light of that evidence prints an **erratum**: what they believed, what changed it and what they believe now.
 - Errata are kept as a visible publication of their own, styled as honest corrections and never as a list of mistakes.
 
 **What an erratum earns**
@@ -173,7 +173,13 @@ Revising a conclusion is one of the best things a player can do.
 | **Concede** (hearing) | Presenting an erratum restores Credibility and lowers ARIA's Certainty: admitting an error is persuasive |
 | **Debrief** | The errata are shown as part of what the investigator did well |
 
-**Fair use:** an erratum counts when something examined *after* the earlier rating prompted the change, once per claim. Flipping a rating back and forth earns nothing. A claim that was sound from the start still earns advantage through corroboration, so there is no reason to guess wrongly on purpose.
+**What earns an erratum** (all must be true):
+- The player held a position: *likely*, *established* or *open question*. *Unproven* is not a position.
+- They then examined **new** evidence that contradicts or qualifies the claim. Another copy from an origin already seen is not new.
+- They now claim less certainty: *established* to *likely* or lower, *likely* to *unproven*, either to *open question*, or *open question* to *unproven*.
+- The claim has not earned an erratum before.
+
+Each chapter gives every starting claim a later piece of contrary or qualifying evidence, so careful players who took a modest position still have real revisions to make.
 
 **What is not punished:** holding a belief that the player had no means to doubt. Only insisting on *established* after examining contrary evidence has a cost.
 
