@@ -1,6 +1,6 @@
 # The Echo Protocol: Game Design Document
 
-**Status:** Draft 1, awaiting creative director approval. **Contains full story spoilers.**
+**Status:** Draft 2. Narrative direction approved; full document awaiting creative director review. **Contains full story spoilers.**
 
 ---
 
@@ -34,6 +34,7 @@ Multiplayer, free movement, physical combat, voice acting, AI-generated text at 
 3. No single source, lens or recording is the whole truth.
 4. Essential evidence is never locked behind a roll, class or lens.
 5. Collecting is not understanding.
+6. Changing your mind in the light of evidence is rewarded. Being wrong is not punished.
 
 ## 2. Setting and premise
 
@@ -51,6 +52,8 @@ Multiplayer, free movement, physical combat, voice acting, AI-generated text at 
 
 **Deliberately unresolved:** whether the door could safely have stayed open longer. A pressure log suggests a 90-second margin, but that sensor had a recorded fault. No evidence settles it.
 
+The player can investigate the margin through the pressure log, the sensor's fault report and a technician's account. Each adds something and none closes the question. The writers have no hidden answer, and no dialogue, ending or debrief supplies one.
+
 **What the full recording does not show:** what ARIA knew when they gave the order, anything outside the camera's frame, or audio from inside the section.
 
 ## 4. Characters
@@ -63,6 +66,27 @@ Each is presented differently by each lens. The person stays the same; the frami
 | **KAI**, hacker | Justice for a sibling | Cut the footage | A destabiliser | A truth-teller | An editor of records |
 | **SOL**, archivist | A record nobody can rewrite | Stayed silent | An unreliable hoarder | A coward or a secret ally | A careful custodian |
 | **ECHO**, central AI | To prevent misunderstanding | Rewrote and personalised the record | A calm guide | A censor | A process log |
+
+### 4.1 The thirty-one
+
+Thirty-one people died: 22 Vesh and 9 others. The Vesh are a people, not a single voice: these people and their families disagree with one another, including about what should be made public.
+
+All 31 have a name, an age and one personal detail. Six have stories the player can follow:
+
+| Person | Who they were | How the player meets them | Left behind |
+|---|---|---|---|
+| **Ilen Saar** (Vesh) | Hydroponics grower who traded seedlings for gossip | Plants in the Atrium that a neighbour still waters | A partner, Oru, who was told Ilen never worked there |
+| **Tovi Saar** (Vesh) | Ilen and Oru's child, 9, visiting on a school rest day | A drawing kept in Oru's quarters | Oru |
+| **Mirat Ossel** (Vesh) | Door technician, proud and careless with paperwork | The sensor fault report carries Mirat's unfinished note | A sibling who thinks release would blame Mirat |
+| **Hesh Dural** (Vesh) | Retired translator who helped negotiate the peace | Old recordings in the Archive | A daughter who wants silence, to protect that peace |
+| **Ines** (human) | Cook, and KAI's sibling | A voice message KAI has never finished playing | KAI |
+| **Bram Teller** (human) | Night-shift medic who was off duty and went in to help | A shift roster that does not list Bram | A friend who has been called a liar for saying Bram was there |
+
+Writing rules for them:
+- A person is introduced through their life before their death.
+- Their words and belongings are not only clues. Some can simply be read or heard.
+- Final private messages are released only as the family wishes, or at a cost the game shows.
+- Every ending says what happens to these people's names and families.
 
 ## 5. Factions
 
@@ -128,18 +152,33 @@ The central investigative mechanic.
 1. **Examine** evidence to uncover properties (origin, time, gaps). Unexamined evidence can be linked, but weakly.
 2. **Link** evidence to claims as *supports*, *contradicts* or *doesn't settle it*.
 3. **Connect** people to evidence as *made*, *altered*, *held* or *appears in*.
-4. **Rate** each claim: *unproven*, *likely* or *established*.
+4. **Rate** each claim: *unproven*, *likely*, *established* or *open question* (the evidence cannot settle it).
 
 ### 7.3 Corroboration
 Every item records its **origin**. Two items from the same origin are not independent: three reposts of the cut clip count once. A claim with two independent supporting origins gives **advantage** on rolls that use it.
 
-### 7.4 Being wrong
+### 7.4 The erratum
+Revising a conclusion is one of the best things a player can do.
+
 - The board never marks an answer right or wrong on the spot. It accepts what the player concludes.
-- Later evidence can put a claim under strain. The player may revise it, which prints an **erratum** recording what they used to believe.
-- Unrevised weak claims can be attacked in the hearing.
+- Later evidence can put a claim under strain. The player may lower, raise or replace it, which prints an **erratum**: what they believed, what changed it and what they believe now.
+- Errata are kept as a visible publication of their own, styled as honest corrections and never as a list of mistakes.
+
+**What an erratum earns**
+
+| Reward | Effect |
+|---|---|
+| **Second Look** | One token to reroll any check, keeping the better result. Hold up to 3. |
+| **A new angle** | Unlocks a line of dialogue or a detail in evidence already examined |
+| **Concede** (hearing) | Presenting an erratum restores Credibility and lowers ARIA's Certainty: admitting an error is persuasive |
+| **Debrief** | The errata are shown as part of what the investigator did well |
+
+**Fair use:** an erratum counts when something examined *after* the earlier rating prompted the change, once per claim. Flipping a rating back and forth earns nothing. A claim that was sound from the start still earns advantage through corroboration, so there is no reason to guess wrongly on purpose.
+
+**What is not punished:** holding a belief that the player had no means to doubt. Only insisting on *established* after examining contrary evidence has a cost.
 
 Built-in reversals:
-| Early conclusion | Overturned by |
+| Early conclusion | Challenged by |
 |---|---|
 | "The door was closed for no reason" | The 40 missing seconds |
 | "The footage is a fake" | Metadata: real footage, cut |
@@ -177,11 +216,11 @@ Items (access chip, data shard, SOL's token) are kept apart from evidence. Items
 | 4. Protocol | Outpost | Reconstruction, hearing, broadcast | 10 | 2,200 |
 | Endings | | Outcome and feed debrief | 2 | 600 |
 
-Word counts include lens variants, which are written only for about 25 key moments. The total is 9,400.
+Word counts include lens variants, which are written only for about 25 key moments. The stories of the thirty-one add about 500, for a total of about 9,900.
 
 Branches split and rejoin, using flags, trust and reputation.
 
-**Side quests:** *The Thirty-One* (recover names), *Dead Air* (trace the transmission), *Quiet Hours* (a family who believes a different version). Quiet Hours is the first to cut if time is short.
+**Side quests:** *The Thirty-One* (recover names), *Dead Air* (trace the transmission), *Quiet Hours* (Oru, who has been told that Ilen and Tovi were never there). Dead Air is the first to cut if time is short.
 
 ## 10. The hearing
 
@@ -189,8 +228,9 @@ A turn-based confrontation with ARIA, at most 5 rounds. **Credibility** (yours, 
 
 | Action | Roll | Effect |
 |---|---|---|
-| Present a claim from your board | Logic | Lowers Certainty if supported; weak or strained claims cost Credibility |
+| Present a claim from your board | Logic | Lowers Certainty if supported. An unsupported claim has no effect; one insisted on against examined evidence costs Credibility |
 | Question | Empathy | Uncovers ARIA's reasoning |
+| Concede an erratum | None | Restores Credibility and lowers Certainty |
 | Listen | None | Restores Credibility; ARIA may offer something |
 | Appeal | Presence | Lowers Certainty, depending on reputation |
 
@@ -204,9 +244,9 @@ ARIA's counter-arguments call for Resolve checks, and some of them are correct. 
 | **The Open Signal** | Release everything raw | None | Nothing is hidden | Rumour and reprisals outrun context |
 | **The Third Frequency** | Publish the accounts side by side with sources and open questions | All of the below | People can check for themselves | Agreement is slow; some refuse to take part |
 
-Third Frequency requires: the full recording examined; at least one item from each faction; the filtered feed discovered; no unsupported claim rated *established*; and at least two factions at reputation −1 or higher.
+Third Frequency requires: the full recording examined; at least one item from each faction; the filtered feed discovered; no claim still rated *established* against evidence the player has examined (they can review the board before the hearing); and at least two factions at reputation −1 or higher.
 
-The debrief shows what the player's feed never showed them and which conclusions they revised. It does not rank the endings.
+The debrief shows what the player's feed never showed them and which conclusions they revised, presented as part of good investigating. It reports the door margin as unresolved. It does not rank the endings.
 
 ## 12. Visual direction
 
@@ -250,6 +290,7 @@ docs/
 4. Gather three pieces of evidence, two of which share an origin.
 5. Make and rate a first claim on the board.
 6. At least two D20 checks, one able to use advantage.
+   One new detail then challenges the first claim, so the player can print a first erratum and earn a Second Look. Ilen Saar is introduced through the Atrium plants.
 7. Choose whose account to open first. This gives a lead of at least 2, so the lens changes.
 8. Revisit the Atrium and the transmission and see them framed differently.
 9. Save and continue.
@@ -262,7 +303,7 @@ To guarantee step 7, earlier Chapter 1 choices give each faction at most 1 point
 
 | # | Milestone | Done when |
 |---|---|---|
-| M0 | This document | Approved |
+| M0 | This document, then an implementation plan | Both approved; no code before that |
 | M1 | Skeleton and build | Runs locally; deploy workflow ready |
 | M2 | Rules engine | Checks, trust, lens and board tested |
 | M3 | Chapter 1 slice | Section 14 met |
@@ -290,7 +331,7 @@ Nothing is pushed to GitHub without explicit approval.
 | The board feels like homework | Few objects per chapter; consequences shown through story |
 | Players never notice the distortion | Tells, cross-checks, Chapter 1 playtest |
 | Final art is beyond a solo developer | Placeholders must remain presentable; decide after M3 |
-| Sensitive themes | Fictional peoples, no gore, content note at start |
+| Sensitive themes | Fictional peoples with no real-world parallels, individual lives, a child's death handled without depiction, no gore, content note at start |
 
 ## 18. Builder's discretion
 Exact layouts, component breakdown, dialogue wording within the beats above, difficulty tuning and animation timing. Changes to story, factions, endings or design rules need approval.
