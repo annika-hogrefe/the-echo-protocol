@@ -1,6 +1,6 @@
 # The Echo Protocol: Game Design Document
 
-**Status:** Draft 2. Narrative direction approved; full document awaiting creative director review. **Contains full story spoilers.**
+**Status:** Approved by the creative director (draft 2). **Contains full story spoilers.**
 
 ---
 
