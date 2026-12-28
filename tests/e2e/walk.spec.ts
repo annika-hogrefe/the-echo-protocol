@@ -28,3 +28,18 @@ test('it is a walk, not a jump, unless Steady signal is on', async ({ page }) =>
   await tap(page, 'Leave them to it', 'Steady signal: off', 'The ECHO terminal');
   expect(await at(page, 'auditor')).toBeGreaterThan(0.65);
 });
+
+for (const [w, h] of [[1280, 720], [1600, 900]]) {
+  test(`at ${w}x${h} the planter and terminal labels sit just above their characters`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await start(page);
+    const art = (await page.locator('.scene-art').boundingBox())!;
+    // Heights in the drawing where Juno's antlers and ECHO's eyestalks begin.
+    for (const [label, head] of [['.hotspot-juno', 0.6], ['.hotspot-terminal', 0.55]] as const) {
+      const box = (await page.locator(label).boundingBox())!;
+      const gap = head - (box.y + box.height - art.y) / art.height;
+      expect(gap, label).toBeGreaterThan(0.005);
+      expect(gap, label).toBeLessThan(0.05);
+    }
+  });
+}

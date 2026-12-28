@@ -211,8 +211,8 @@ main { animation: enter 240ms ease-out; }
   .stage .scene-art { height: 100%; box-shadow: none; border-radius: 0; }
   .hotspot { transform: translateX(-50%); white-space: nowrap; min-height: 0; padding: var(--s2) var(--s3); font-size: var(--small); }
   .hotspot-screen { top: 63%; left: 50%; bottom: auto; }
-  .hotspot-juno { top: 41%; left: 20%; bottom: auto; }
-  .hotspot-terminal { top: 37%; left: 81%; right: auto; bottom: auto; }
+  .hotspot-juno { top: 52%; left: 20%; bottom: auto; }
+  .hotspot-terminal { top: 47%; left: 81%; right: auto; bottom: auto; }
 
   .atrium .page-head { position: fixed; z-index: 2; top: 76px; right: var(--s4); width: auto; max-width: 280px; margin: 0; padding: var(--s2) var(--s3); border: 0; background: var(--panel); border-radius: var(--radius); text-align: right; justify-items: end; gap: var(--s1); }
   .atrium .page-head h1 { font-size: var(--small); }
