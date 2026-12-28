@@ -270,7 +270,7 @@ The debrief shows what the player's feed never showed them and which conclusions
 
 **Built so far:** the Atrium scene and the character portraits. Conversations, the evidence board and the front pages have the new colours but not yet the new art direction.
 
-**Production:** all art is drawn in code for this project. Art still to come reads `PLACEHOLDER: <what it will be>`. Reference images by other artists are not used or stored in the repository. Sound is left out of the vertical slice.
+**Production:** all art is drawn in code for this project. Art still to come reads `PLACEHOLDER: <what it will be>`. Reference images by other artists are not used or stored in the repository. Sound (director's addition): a low drone with distant bells, and short effects for clicks, typing, dice and new evidence, all made in code. It starts only after the player's first click, has an on/off switch on the cover and in the menu, and never carries information on its own. Lamps, figures and the title letters drift slowly; Steady signal and reduced motion still them.
 
 ## 13. Technical architecture
 

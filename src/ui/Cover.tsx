@@ -6,6 +6,9 @@ import type { ClassId } from '../engine/types';
 import { useGame } from '../state/GameProvider';
 import { Button } from './Button';
 import { Figure } from './Figure';
+import { Letters } from './Letters';
+import { Lights } from './Lights';
+import { SoundButton } from './SoundButton';
 
 const ABOUT: Record<ClassId, [string, string]> = {
   auditor: ['Auditor', 'Chain of Custody: reveal who altered an item.'],
@@ -22,9 +25,10 @@ export function Cover({ canResume, onResume, onNew }: { canResume: boolean; onRe
       <svg className="cover-art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
         <image href={back} width="1600" height="900" />
         <image href={front} width="1600" height="900" />
+        <Lights />
       </svg>
       <p className="readout">NOVA-9 station system</p>
-      <h1>The Echo Protocol</h1>
+      <h1 aria-label="The Echo Protocol"><Letters text="The Echo Protocol" /></h1>
       <p className="lede">NOVA-9, 2489. A recording of something that officially never happened is on every screen.</p>
       <p>This story involves loss of life, including children, grief and misinformation. Nothing graphic is shown.</p>
       {saved.status === 'corrupt' && !canResume && <p role="alert">Your saved game can’t be read. Starting a new game will replace it.</p>}
@@ -40,6 +44,7 @@ export function Cover({ canResume, onResume, onNew }: { canResume: boolean; onRe
           <Button className={canResume ? undefined : 'primary'} onClick={() => (canResume ? setConfirming(true) : onNew())}>New game</Button>
         </div>
       )}
+      <SoundButton />
     </div>
   );
 }

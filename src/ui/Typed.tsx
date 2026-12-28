@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useGame } from '../state/GameProvider';
+import { play } from './sound';
 
 /**
  * Text that writes itself in. The whole passage is on the page from the start (the part not yet
@@ -13,7 +14,7 @@ export function Typed({ text }: { text: string }) {
 
   useEffect(() => {
     if (shown >= text.length) return;
-    const timer = setTimeout(() => setAt((n) => n + 2), 30);
+    const timer = setTimeout(() => { setAt((n) => n + 2); if (shown % 6 === 0) play('type'); }, 30);
     return () => clearTimeout(timer);
   }, [shown, text]);
 

@@ -6,6 +6,7 @@ import { Errata } from './board/Errata';
 import { Guard } from './Guard';
 import { ChapterEnd } from './ChapterEnd';
 import { Cover, CreateCharacter } from './Cover';
+import { listenForSound, play } from './sound';
 import { Spine, type View } from './Spine';
 
 function Game() {
@@ -13,6 +14,15 @@ function Game() {
   const [view, setView] = useState<View>('cover');
   const done = state?.flags['chapter1-done'] === true;
   const canResume = state !== null || saved.status === 'ok';
+
+  useEffect(listenForSound, []);
+  // A short chime when something new is added to the evidence, though the tray shows it too.
+  const held = state?.board.collected.length ?? 0;
+  const before = useRef(held);
+  useEffect(() => {
+    if (held > before.current) play('collect');
+    before.current = held;
+  }, [held]);
 
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);

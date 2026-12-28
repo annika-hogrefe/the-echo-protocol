@@ -58,14 +58,14 @@ export function CheckPanel({ choiceId, onCancel }: { choiceId: string; onCancel:
       </div>
       {!result ? (
         <div className="row">
-          <Button className="primary" onClick={() => dispatch({ type: 'resolveCheck', choiceId: choice.id, result: rollCheck(spec, attrs, Math.random) })}>Roll</Button>
+          <Button className="primary" data-sound="roll" onClick={() => dispatch({ type: 'resolveCheck', choiceId: choice.id, result: rollCheck(spec, attrs, Math.random) })}>Roll</Button>
           <Button className="quiet" onClick={onCancel}>Not now</Button>
         </div>
       ) : (
         <div className="row">
           <Button className="primary" onClick={() => { onCancel(); dispatch({ type: 'choose', choiceId: `${choice.id}:outcome`, effects: outcome.effects, next: outcome.next ?? null }); }}>Continue</Button>
           {!state.lastCheck!.rerolled && state.secondLooks > 0 && (
-            <Button className="quiet" onClick={() => dispatch({ type: 'secondLook', result: rollCheck(result.spec, attrs, Math.random) })}>Use a Second Look</Button>
+            <Button className="quiet" data-sound="roll" onClick={() => dispatch({ type: 'secondLook', result: rollCheck(result.spec, attrs, Math.random) })}>Use a Second Look</Button>
           )}
         </div>
       )}

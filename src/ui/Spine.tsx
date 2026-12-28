@@ -2,6 +2,7 @@ import { BookOpenText, Disc3, Map, Network, ScanEye, Waves } from 'lucide-react'
 import type { ReactNode } from 'react';
 import { useGame } from '../state/GameProvider';
 import { Button } from './Button';
+import { SoundButton } from './SoundButton';
 
 export type View = 'cover' | 'create' | 'atrium' | 'board' | 'errata';
 
@@ -24,6 +25,7 @@ export function Spine({ view, go }: { view: View; go: (v: View) => void }) {
         <Button className="utility" aria-pressed={state.steady} onClick={() => dispatch({ type: 'setSteady', steady: !state.steady })}>
           <Waves aria-hidden /><span className="label">Steady signal: {state.steady ? 'on' : 'off'}</span>
         </Button>
+        <SoundButton />
         {!busy && (
           <Button className="utility" aria-current={view === 'cover' ? 'page' : undefined} onClick={() => go('cover')}>
             <Disc3 aria-hidden /><span className="label">Cover</span>

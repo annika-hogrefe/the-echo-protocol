@@ -102,6 +102,23 @@ summary { cursor: pointer; color: var(--muted); }
 .scene-art .mote { fill: var(--accent-light); opacity: .5; animation: mote 20s ease-in-out infinite alternate; }
 @keyframes mist { from { transform: translateX(-60px); } to { transform: translateX(60px); } }
 @keyframes mote { from { transform: translate(0, 24px); opacity: .15; } to { transform: translate(14px, -46px); opacity: .85; } }
+/* Lights, figures and letters that are never quite still. All slow: nothing flashes. */
+.lamp-light { stop-color: var(--error); }
+.door-light { stop-color: var(--accent-light); }
+.scene-art .lamp, .cover-art .lamp { fill: url(#lamp-fill); animation: glow 5s ease-in-out infinite alternate; }
+.scene-art .corona, .cover-art .corona { fill: none; stroke: var(--accent-light); stroke-width: 10; animation-duration: 9s !important; filter: blur(9px); }
+.scene-art .doorway, .cover-art .doorway { fill: url(#door-fill); animation-duration: 7s !important; }
+@keyframes glow { from { opacity: .15; } to { opacity: .75; } }
+.scene-art .sway { animation: sway 6s ease-in-out infinite alternate; }
+.scene-art .breathe { animation: breathe 4s ease-in-out infinite alternate; }
+.scene-art .hover { animation: hover 5s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+@keyframes breathe { from { transform: scale(1, 1); } to { transform: scale(.985, 1.035) rotate(1.5deg); } }
+@keyframes hover { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(-18px) rotate(1.5deg); } }
+.letters > span { display: inline-block; white-space: pre; }
+.letters span span { display: inline-block; animation: drift 5s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translateY(-.05em); } to { transform: translateY(.07em); } }
+
 .placeholder { display: grid; place-items: center; text-align: center; padding: var(--s4); font-family: var(--mono); font-size: var(--small); color: var(--muted); border: 1px dashed var(--muted-blue); border-radius: var(--radius-panel); background-color: var(--navy);
   background-image: linear-gradient(var(--panel) 1px, transparent 1px), linear-gradient(90deg, var(--panel) 1px, transparent 1px); background-size: 32px 32px; }
 .placeholder span { background: var(--navy); padding: var(--s1) var(--s2); }
@@ -235,6 +252,8 @@ main { animation: enter 240ms ease-out; }
   .system .readout { display: none; }
   .spine { width: 100%; font-size: var(--small); gap: 0; }
   .spine button { padding: var(--s2); }
+  .spine button.utility { padding-inline: var(--s1); min-width: 36px; }
+  .spine > .tokens { padding: 0 var(--s1); }
   .spine button:not(.utility) svg { display: none; }
   .spine .long, .spine .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .spine .cap { display: inline-block; }

@@ -2,6 +2,7 @@ import { CHARACTERS, SHEET, type Who } from '../art/art';
 import back from '../art/atrium-back.svg';
 import front from '../art/atrium-front.svg';
 import type { ClassId } from '../engine/types';
+import { Lights } from './Lights';
 
 const GROUND = 786;
 
@@ -18,11 +19,13 @@ const MOTES = [[210, 640, 3, 17], [330, 420, 2, 23], [460, 700, 4, 19], [590, 52
   [985, 380, 3, 27], [1105, 690, 2, 18], [1200, 470, 4, 24], [1340, 650, 2, 16], [1430, 360, 3, 31], [760, 180, 2, 25]];
 
 /** Feet at (x, ground), drawn at a fraction of the sheet. */
-function Standing({ who, x, scale }: { who: Who; x: number; scale: number }) {
+function Standing({ who, x, scale, move }: { who: Who; x: number; scale: number; move: 'sway' | 'breathe' | 'hover' }) {
   return (
+    <g className={`alive ${move}`} style={{ transformOrigin: `${x}px ${GROUND}px` }}>
     <g data-who={who} filter="url(#rim)">
       <image href={CHARACTERS[who].url} x={x + SHEET.x * scale} y={GROUND + SHEET.y * scale}
         width={SHEET.width * scale} height={SHEET.height * scale} />
+    </g>
     </g>
   );
 }
@@ -50,11 +53,12 @@ export function AtriumScene({ you }: { you: ClassId }) {
       <image href={back} width="1600" height="900" />
       {MIST.map(([cx, cy, rx, ry, s]) => <ellipse key={cx} className="mist" cx={cx} cy={cy} rx={rx} ry={ry} style={{ animationDuration: `${s}s` }} />)}
       {POOLS.map(([cx, cy, rx, ry]) => <ellipse key={cx} className="pool" cx={cx} cy={cy} rx={rx} ry={ry} />)}
-      <Standing who="juno" x={320} scale={0.6} />
-      <Standing who={you} x={1040} scale={0.5} />
-      <Standing who="echo" x={1300} scale={0.52} />
+      <Standing who="juno" x={320} scale={0.6} move="sway" />
+      <Standing who={you} x={1040} scale={0.5} move="breathe" />
+      <Standing who="echo" x={1300} scale={0.52} move="hover" />
       <image href={front} width="1600" height="900" />
       <rect className="shade" width="1600" height="900" />
+      <Lights />
       <rect className="scan" width="1600" height="900" />
       {WATCHERS.map(([x, y, k, s]) => (
         <g key={x} transform={`translate(${x} ${y}) scale(${k})`}>

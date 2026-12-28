@@ -5,6 +5,7 @@ import { useGame } from '../state/GameProvider';
 import { Button } from './Button';
 import { CheckPanel, checkOf } from './CheckPanel';
 import { Figure } from './Figure';
+import { Letters } from './Letters';
 import { Still } from './Still';
 import { Typed } from './Typed';
 
@@ -53,7 +54,7 @@ export function Conversation() {
         {person && (
           <header className="speaker">
             {(person.id === 'juno' || person.id === 'echo') && <Figure who={person.id} size={56} />}
-            <div><h2>{person.name}</h2><p>{view(person.description, lens)}</p></div>
+            <div><h2 aria-label={person.name}><Letters text={person.name} /></h2><p>{view(person.description, lens)}</p></div>
           </header>
         )}
         {node.still && <Still lens={lens} still={state.steady} />}
