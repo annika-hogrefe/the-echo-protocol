@@ -1,8 +1,6 @@
 # Approved character designs
 
-Chosen by the creative director. Not yet used in the game.
-
-Each character is one SVG (black `#0E0D10`, off-white `#ECEAE4`, a filter that roughens the line). The two PNGs show the whole cast.
+Chosen by the creative director. The drawings the game uses are in `src/art/characters/`, one SVG per character. The two PNGs here show the whole cast as approved.
 
 | File | Design chosen |
 |---|---|
@@ -10,7 +8,7 @@ Each character is one SVG (black `#0E0D10`, off-white `#ECEAE4`, a filter that r
 | `mediator.svg` | Open hands joined by a thread, curled ears |
 | `splicer.svg` | Beetle |
 | `drifter.svg` | Empty coat |
-| `juno.svg` | Antenna creature |
+| `juno.svg` | Antenna creature (lines thickened slightly so it reads on the dark background) |
 | `kai.svg` | Missing slice |
 | `sol.svg` | Tangled record |
 | `aria.svg` | Broken authority |

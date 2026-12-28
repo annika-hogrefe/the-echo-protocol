@@ -7,6 +7,7 @@
 | M1 | Project skeleton, browser test, deploy workflow | Approved (workflow not yet run) |
 | M2 | Dice, lens, evidence board and save rules | Approved |
 | M3 | Chapter 1 vertical slice | Built and tested; awaiting director review and playtest |
+| V1 | New visual direction: Atrium scene and chosen cast | Built and tested; awaiting director review |
 | M4–M6 | Chapters 2–4, hearing, endings | Not started |
 | M7–M8 | Art, polish, playtesting | Not started |
 

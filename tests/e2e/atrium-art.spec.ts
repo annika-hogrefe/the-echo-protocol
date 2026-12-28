@@ -1,0 +1,45 @@
+import { expect, test, type Page } from '@playwright/test';
+import { start, tap } from './helpers';
+
+/** Every drawing inside `selector` points at a file that really loads. */
+const loads = (page: Page, selector: string) => page.locator(selector).evaluateAll(async (images) =>
+  Promise.all(images.map(async (i) => (await fetch(i.getAttribute('href')!)).ok)));
+
+const scene = (page: Page) => page.getByRole('img', { name: /^The Atrium/ });
+
+for (const cls of ['Auditor', 'Mediator', 'Splicer', 'Drifter']) {
+  test(`the Atrium is drawn, with the ${cls} standing in it`, async ({ page }) => {
+    await start(page, cls);
+    await expect(scene(page)).toBeVisible();
+    await expect(page.getByText(/PLACEHOLDER: Atrium/)).toHaveCount(0);
+    for (const who of [cls.toLowerCase(), 'juno', 'echo'])
+      await expect(page.locator(`.scene [data-who="${who}"]`)).toHaveCount(1);
+    const results = await loads(page, '.scene image');
+    expect(results).toHaveLength(5); // backdrop, frame and three characters
+    expect(results).not.toContain(false);
+  });
+}
+
+test('each way of investigating has its own portrait', async ({ page }) => {
+  await page.goto('./');
+  await tap(page, 'New game');
+  const hrefs = await page.locator('.role .figure image').evaluateAll((images) => images.map((i) => i.getAttribute('href')));
+  expect(new Set(hrefs).size).toBe(4);
+  expect(await loads(page, '.role .figure image')).not.toContain(false);
+});
+
+for (const size of [{ width: 1280, height: 720 }, { width: 390, height: 844 }]) {
+  test(`the three places stay apart and on screen at ${size.width}`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await start(page);
+    const spots = page.locator('.hotspot');
+    await expect(spots).toHaveCount(3);
+    const boxes = await Promise.all((await spots.all()).map(async (s) => (await s.boundingBox())!));
+    for (const [i, a] of boxes.entries()) {
+      expect(a.x).toBeGreaterThanOrEqual(0);
+      expect(a.x + a.width).toBeLessThanOrEqual(size.width);
+      for (const b of boxes.slice(i + 1))
+        expect(a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height).toBe(false);
+    }
+  });
+}

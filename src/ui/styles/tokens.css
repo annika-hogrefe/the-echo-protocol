@@ -1,20 +1,20 @@
 /* The one source of colour, type, space and shape. Nothing else declares a hex value. */
 :root {
-  --deep-space: #080e15;
-  --navy: #0c1520;
-  --panel: #111d29;
-  --elevated: #172634;
-  --border: #263b4b;
-  --muted-blue: #345267;
-  --cyan: #25c5e8;
-  --cyan-light: #a5dff0;
-  --white: #e5f0f6;
-  --muted: #8fa5b5;
-  --disabled: #536575;
+  --deep-space: #0a171c;
+  --navy: #0e1f26;
+  --panel: #12272f;
+  --elevated: #1b3d45;
+  --border: #2f5a62;
+  --muted-blue: #4a8588;
+  --accent: #a8e6d4;
+  --accent-light: #ddebdd;
+  --white: #e8f1ea;
+  --muted: #9dbdb6;
+  --disabled: #5d7a7c;
   /* Status only: never decoration. */
-  --ok: #6fbf8f;
-  --warn: #d7a85a;
-  --error: #d9797b;
+  --ok: #8fd1a0;
+  --warn: #e0b46a;
+  --error: #f2735b;
 
   --font: 'Space Grotesk', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -29,6 +29,6 @@
   --radius: 4px;
   --radius-panel: 8px;
   --line: 1px solid var(--border);
-  --glow: 0 0 0 1px var(--cyan);
+  --glow: 0 0 0 1px var(--accent);
   --speed: 160ms;
 }

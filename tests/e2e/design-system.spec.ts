@@ -1,13 +1,14 @@
 import { expect, test, type Page } from '@playwright/test';
 import { chooseAccount, finish, firstPass, gatherThree, loadDice, newItems, rate, start, tap, toAccount, type Account } from './helpers';
 
-/** The whole palette, as agreed. Status colours are the last three. */
-const PALETTE = ['#080e15', '#0c1520', '#111d29', '#172634', '#263b4b', '#345267', '#25c5e8', '#a5dff0',
-  '#e5f0f6', '#8fa5b5', '#536575', '#6fbf8f', '#d7a85a', '#d9797b']
+/** The interface colours, taken from the Atrium art. Status colours are the last three. */
+const PALETTE = ['#0a171c', '#0e1f26', '#12272f', '#1b3d45', '#2f5a62', '#4a8588', '#a8e6d4', '#ddebdd',
+  '#e8f1ea', '#9dbdb6', '#5d7a7c', '#8fd1a0', '#e0b46a', '#f2735b']
   .map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(','));
 
 const strays = (page: Page) => page.evaluate(async (palette) => {
-  await Promise.all(document.getAnimations().map((a) => a.finished));
+  // A hover transition can be cancelled partway and replaced, so wait until none are left.
+  while (document.getAnimations().length) await Promise.allSettled(document.getAnimations().map((a) => a.finished));
   const out = new Set<string>();
   const check = (value: string, where: string) => {
     for (const m of value.matchAll(/rgba?\(([^)]+)\)/g)) {
@@ -52,12 +53,12 @@ for (const account of ['harmony', 'frequency', 'witnesses'] as Account[]) {
   });
 }
 
-test('the main action is cyan and others are not', async ({ page }) => {
+test('the main action is the accent colour and others are not', async ({ page }) => {
   await start(page);
   await tap(page, 'The viewscreen', 'Keep a copy of the transmission', 'Look again', /frame by frame/);
   const bg = (name: string) => page.getByRole('button', { name, exact: true }).evaluate((e) => getComputedStyle(e).backgroundColor);
-  expect(await bg('Roll')).toBe('rgb(37, 197, 232)');
-  expect(await bg('Not now')).not.toBe('rgb(37, 197, 232)');
+  expect(await bg('Roll')).toBe('rgb(168, 230, 212)');
+  expect(await bg('Not now')).not.toBe('rgb(168, 230, 212)');
 });
 
 test('navigation is one compact row on a phone', async ({ page }) => {

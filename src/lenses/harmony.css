@@ -1,6 +1,6 @@
 /* Harmony: centred, symmetrical, numbered. Section 3 is missing. */
-[data-lens='harmony'] { --head-align: center; --rule: var(--cyan); }
-[data-lens='harmony'] .page-head { justify-items: center; border-top: 2px solid var(--cyan); padding-top: var(--s4); }
+[data-lens='harmony'] { --head-align: center; --rule: var(--accent); }
+[data-lens='harmony'] .page-head { justify-items: center; border-top: 2px solid var(--accent); padding-top: var(--s4); }
 [data-lens='harmony'] .sheet-second { text-align: center; justify-items: center; }
 .sections { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); text-align: left; font-family: var(--mono); font-size: var(--small); color: var(--muted); }
-.sections li { border-top: 1px solid var(--cyan); padding-top: var(--s2); width: 220px; }
+.sections li { border-top: 1px solid var(--accent); padding-top: var(--s2); width: 220px; }

@@ -258,14 +258,18 @@ The debrief shows what the player's feed never showed them and which conclusions
 
 ## 12. Visual direction
 
-**A spacecraft operating system: minimalist, dark, precise and coherent.** (Director's change, replacing the editorial collage direction. How much character and imagery it carries is still being decided.)
+**A layered teal station framed in ragged black, inhabited by black hand-drawn surreal creatures.** (Director's change, replacing the cyan operating-system direction.)
 
-- One dark palette with cyan `#25C5E8` as the only accent; muted green, amber and red for status only.
+- The Atrium is a place: dome, sky, hydroponic trunks and the viewscreen, drawn in layers from pale to black.
+- Characters are black silhouettes with off-white details, not all human. The chosen designs are listed in `docs/art/characters/README.md`.
+- The interface uses the same teal palette, with pale mint as the only accent; green, amber and coral for status only.
 - Space Grotesk for reading and headings, IBM Plex Mono for data. One line-icon set.
 - Lenses differ by arrangement and type treatment, not by colour: Harmony centred and numbered, Frequency offset and doubled, Witnesses monochrome and referenced.
-- Values live in `src/ui/styles/tokens.css`.
+- Colour values live in `src/ui/styles/tokens.css`; the art is SVG in `src/art/`.
 
-**Production:** interface, type, effects and simple shapes are built in code. Complex art appears as placeholders reading `PLACEHOLDER: <what it will be>`. Reference images by other artists are not used or stored in the repository. Sound is left out of the vertical slice.
+**Built so far:** the Atrium scene and the character portraits. Conversations, the evidence board and the front pages have the new colours but not yet the new art direction.
+
+**Production:** all art is drawn in code for this project. Art still to come reads `PLACEHOLDER: <what it will be>`. Reference images by other artists are not used or stored in the repository. Sound is left out of the vertical slice.
 
 ## 13. Technical architecture
 

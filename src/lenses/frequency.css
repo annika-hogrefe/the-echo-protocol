@@ -1,5 +1,5 @@
 /* Frequency: pieces out of register, offset and doubled. */
-[data-lens='frequency'] { --head-shadow: -3px 2px 0 var(--muted-blue); --rule: var(--cyan-light); }
+[data-lens='frequency'] { --head-shadow: -3px 2px 0 var(--muted-blue); --rule: var(--accent-light); }
 [data-lens='frequency'] .page-head { border-bottom-style: dashed; }
 [data-lens='frequency'] .headline, [data-lens='frequency'] .page-head h1 { letter-spacing: -.01em; }
 [data-lens='frequency'] .card:nth-child(even), [data-lens='frequency'] .choices li:nth-child(even) { margin-left: var(--s4); }

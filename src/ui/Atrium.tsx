@@ -3,10 +3,10 @@ import { useEffect, useRef } from 'react';
 import { chapter1 } from '../content/chapter1';
 import { view } from '../engine/lens';
 import { useGame } from '../state/GameProvider';
+import { AtriumScene } from './AtriumScene';
 import { Button } from './Button';
 import { Conversation } from './Conversation';
 import { Figure } from './Figure';
-import { Placeholder } from './Placeholder';
 
 const ICONS: Record<string, typeof Monitor> = { screen: Monitor, terminal: Terminal, juno: Sprout };
 
@@ -44,7 +44,7 @@ export function Atrium() {
       </header>
       <div className="spread">
         <div className="scene">
-          <Placeholder label="Atrium cutaway art, shown as a plain deck grid" className="cutaway" />
+          <AtriumScene you={state.classId} />
           {chapter1.hotspots.map((h) => {
             const Icon = ICONS[h.id];
             return (
