@@ -1,8 +1,7 @@
 /* An archive finding aid: monochrome, ruled, framed. */
-[data-lens='witnesses'] { --page: #d6d6d2; --text: #111; --rule: #111; --head: #111; }
+[data-lens='witnesses'] { --page: #d6d6d2; --text: #111; --rule: #111; --head: #111; --ph: #b9b9b5; }
 [data-lens='witnesses'] h1 { font-size: clamp(1.7rem, 3vw, 2.6rem); max-width: 28ch; }
 [data-lens='witnesses'] .page-head { border-bottom: 2px solid #111; padding-bottom: 12px; }
-[data-lens='witnesses'] .placeholder, [data-lens='witnesses'] .placeholder span { background-color: #b9b9b5; }
 [data-lens='witnesses'] .still-frame { clip-path: none; border: 14px solid #111; }
 [data-lens='witnesses'] .card { transform: none; box-shadow: none; border: 1px solid #111; background: #eee; }
 [data-lens='witnesses'] .narration { border-block: 1px solid #111; padding-block: 12px; font: 15px/1.7 'IBM Plex Mono', monospace; }

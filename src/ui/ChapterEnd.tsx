@@ -40,7 +40,7 @@ export function ChapterEnd() {
       </div>
       <section className="changed">
         <h2>What changed your reading</h2>
-        <p>You opened {opened} first. It brought this with it: {second.has}</p>
+        <p>You opened {opened} first. Your first page did not have what it brought. {second.has}</p>
         {errata.length > 0
           ? errata.map((e) => <ErratumSlip key={e.claimId} erratum={e} earned={false} />)
           : <p>You revised nothing on your board this chapter. Your positions are still yours to reconsider.</p>}

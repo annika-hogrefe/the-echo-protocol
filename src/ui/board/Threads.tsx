@@ -4,7 +4,7 @@ import type { Relation } from '../../engine/board';
 interface Line { key: string; d: string; relation: Relation }
 
 /** Drawn threads between cards and claims. The same links are also listed as text under each claim. */
-export function Threads({ area, links }: { area: RefObject<HTMLDivElement | null>; links: Record<string, Relation> }) {
+export function Threads({ area, links, layout }: { area: RefObject<HTMLDivElement | null>; links: Record<string, Relation>; layout: string }) {
   const [lines, setLines] = useState<Line[]>([]);
 
   useLayoutEffect(() => {
@@ -29,7 +29,7 @@ export function Threads({ area, links }: { area: RefObject<HTMLDivElement | null
     const watch = new ResizeObserver(draw);
     watch.observe(root);
     return () => watch.disconnect();
-  }, [area, links]);
+  }, [area, links, layout]);
 
   return (
     <svg className="threads" aria-hidden="true">

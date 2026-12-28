@@ -64,3 +64,15 @@ test('two front pages show both headlines without marking either correct', async
   await expect(page.locator('main')).not.toContainText(/\b(correct|incorrect|wrong|true version|false)\b/i);
   await tap(page, 'The Atrium');
 });
+
+test('the first front page keeps its own look after the lens changes', async ({ page }) => {
+  await loadDice(page, 15);
+  await toAccount(page);
+  await chooseAccount(page, 'frequency');
+  await finish(page);
+  const look = (selector: string) => page.locator(`.sheet-first ${selector}`).evaluate((e) => {
+    const s = getComputedStyle(e); return [s.backgroundColor, s.textShadow];
+  });
+  expect((await look('.sheet-still'))[0]).toBe('rgb(216, 210, 188)');
+  expect((await look('.headline'))[1]).toContain('229, 69, 47');
+});

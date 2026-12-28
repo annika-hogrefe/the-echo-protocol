@@ -88,3 +88,17 @@ for (const account of ['harmony', 'frequency', 'witnesses'] as Account[]) {
     });
   }
 }
+
+test('on a laptop, hotspots stay clear of the placeholder label and an open card stays wide', async ({ page }) => {
+  await page.setViewportSize(sizes[0]);
+  await start(page);
+  const label = (await page.locator('.cutaway span').boundingBox())!;
+  for (const spot of await page.locator('.hotspot').all()) {
+    const b = (await spot.boundingBox())!;
+    const hit = b.x < label.x + label.width && label.x < b.x + b.width && b.y < label.y + label.height && label.y < b.y + b.height;
+    expect(hit, await spot.innerText()).toBe(false);
+  }
+  await gatherThree(page);
+  await tap(page, 'Evidence board', 'The transmission');
+  expect((await page.locator('.card.selected').boundingBox())!.width).toBeGreaterThan(420);
+});

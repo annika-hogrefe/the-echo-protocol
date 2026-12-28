@@ -28,7 +28,7 @@ export function Board({ onDone }: { onDone: () => void }) {
       </header>
       {latest && <ErratumSlip erratum={latest} />}
       <div className="board-area" ref={area}>
-        <Threads area={area} links={board.links} />
+        <Threads area={area} links={board.links} layout={selected ?? ''} />
         <section aria-label="Evidence" className="cards">
           {collected.map((e) => {
             const seen = e.id in board.examined;
