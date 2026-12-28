@@ -30,16 +30,23 @@ test('it is a walk, not a jump, unless Steady signal is on', async ({ page }) =>
 });
 
 for (const [w, h] of [[1280, 720], [1600, 900]]) {
-  test(`at ${w}x${h} the planter and terminal labels sit just above their characters`, async ({ page }) => {
+  test(`at ${w}x${h} brackets frame the characters themselves, named just outside`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h });
     await start(page);
     const art = (await page.locator('.scene-art').boundingBox())!;
-    // Heights in the drawing where Juno's antlers and ECHO's eyestalks begin.
-    for (const [label, head] of [['.hotspot-juno', 0.6], ['.hotspot-terminal', 0.55]] as const) {
-      const box = (await page.locator(label).boundingBox())!;
-      const gap = head - (box.y + box.height - art.y) / art.height;
-      expect(gap, label).toBeGreaterThan(0.005);
-      expect(gap, label).toBeLessThan(0.05);
+    const share = async (selector: string) => {
+      const b = (await page.locator(selector).boundingBox())!;
+      return { left: (b.x - art.x) / art.width, right: (b.x + b.width - art.x) / art.width, top: (b.y - art.y) / art.height, bottom: (b.y + b.height - art.y) / art.height };
+    };
+    // Where each character is drawn, as shares of the room.
+    for (const [id, l, r, t, b] of [['juno', 0.13, 0.29, 0.6, 0.86], ['terminal', 0.73, 0.89, 0.55, 0.86]] as const) {
+      const box = await share(`.hotspot-${id}`);
+      expect(box.left, id).toBeLessThanOrEqual(l);
+      expect(box.right, id).toBeGreaterThanOrEqual(r);
+      expect(box.top, id).toBeLessThanOrEqual(t);
+      expect(box.top, id).toBeGreaterThan(t - 0.09);
+      expect(box.bottom, id).toBeGreaterThanOrEqual(b);
+      expect((await share(`.hotspot-${id} .name`)).bottom, id).toBeLessThanOrEqual(box.top + 0.005);
     }
   });
 }

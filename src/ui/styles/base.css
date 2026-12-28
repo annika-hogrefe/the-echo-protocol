@@ -122,13 +122,18 @@ summary { cursor: pointer; color: var(--muted); }
 .placeholder { display: grid; place-items: center; text-align: center; padding: var(--s4); font-family: var(--mono); font-size: var(--small); color: var(--muted); border: 1px dashed var(--muted-blue); border-radius: var(--radius-panel); background-color: var(--navy);
   background-image: linear-gradient(var(--panel) 1px, transparent 1px), linear-gradient(90deg, var(--panel) 1px, transparent 1px); background-size: 32px 32px; }
 .placeholder span { background: var(--navy); padding: var(--s1) var(--s2); }
-.hotspot { position: absolute; border-color: var(--muted-blue); }
+.hotspot { position: absolute; --mark: var(--muted); border-color: transparent; background-color: transparent;
+  background-image: linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)),
+    linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark));
+  background-repeat: no-repeat; background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+  background-size: 22px 2px, 2px 22px, 22px 2px, 2px 22px, 22px 2px, 2px 22px, 22px 2px, 2px 22px; }
+.hotspot:hover:not(:disabled), .hotspot:focus-visible, .hotspot[aria-current='true'] { --mark: var(--accent); background-color: transparent; filter: drop-shadow(0 0 7px var(--accent)); }
+.hotspot:disabled { --mark: var(--disabled); }
 .hotspot svg { color: var(--accent); }
 .hotspot:disabled svg { color: var(--disabled); }
 .hotspot-screen { top: 63%; left: 47%; transform: translateX(-50%); white-space: nowrap; }
 .hotspot-juno { bottom: 3%; left: 8%; }
 .hotspot-terminal { bottom: 3%; right: 6%; }
-.hotspot[aria-current='true'] { border-color: var(--accent); outline: 1px solid var(--accent); outline-offset: 4px; color: var(--accent-light); }
 .band { width: min(100%, 900px); }
 .margin { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s4); text-align: center; }
 .margin p { max-width: 48ch; font-size: var(--h3); }
@@ -209,10 +214,14 @@ main { animation: enter 240ms ease-out; }
   /* The stage keeps the art's shape while covering the window, so labels stay with what they name. */
   .stage { position: absolute; left: 50%; top: -10vh; width: max(100vw, 100vh * 16 / 9); aspect-ratio: 16 / 9; transform: translateX(-50%); }
   .stage .scene-art { height: 100%; box-shadow: none; border-radius: 0; }
-  .hotspot { transform: translateX(-50%); white-space: nowrap; min-height: 0; padding: var(--s2) var(--s3); font-size: var(--small); }
-  .hotspot-screen { top: 63%; left: 50%; bottom: auto; }
-  .hotspot-juno { top: 52%; left: 20%; bottom: auto; }
-  .hotspot-terminal { top: 47%; left: 81%; right: auto; bottom: auto; }
+  .hotspot { transform: translateX(-50%); min-height: 0; padding: 0; }
+  .hotspot svg { display: none; }
+  .hotspot .name { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 2px var(--s2); background: var(--panel); font-size: var(--small); }
+  .hotspot-juno { left: 20.8%; top: 58.5%; width: 19%; height: 30%; right: auto; bottom: auto; }
+  .hotspot-terminal { left: 81.4%; top: 52%; width: 19%; height: 36.5%; right: auto; bottom: auto; }
+  .hotspot-screen { left: 50%; top: 17.8%; width: 20.6%; height: 43.8%; }
+  .hotspot-juno .name, .hotspot-terminal .name { bottom: calc(100% + 2px); }
+  .hotspot-screen .name { top: calc(100% + 2px); }
 
   .atrium .page-head { position: fixed; z-index: 2; top: 76px; right: var(--s4); width: auto; max-width: 280px; margin: 0; padding: var(--s2) var(--s3); border: 0; background: var(--panel); border-radius: var(--radius); text-align: right; justify-items: end; gap: var(--s1); }
   .atrium .page-head h1 { font-size: var(--small); }
@@ -226,6 +235,9 @@ main { animation: enter 240ms ease-out; }
 
   .band { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; width: auto; max-height: 62vh; overflow-y: auto; padding: 56px max(var(--s4), 50% - 450px) var(--s4); background: linear-gradient(transparent, var(--deep-space) 60px); }
   /* The recording plays where the room already shows it: inside the eclipse. */
+  /* Only what is written or pressed takes clicks, so a label behind the band's empty space still works. */
+  .band, .band .talk, .band .talk > div:first-child { pointer-events: none; }
+  .band :is(header, p, blockquote, button, summary, .dice, .margin) { pointer-events: auto; }
   .visor > .footage { --w: max(100vw, 100vh * 16 / 9); position: absolute; z-index: 1; margin: 0; width: calc(var(--w) * .295); left: calc(50% - var(--w) * .1475); top: calc(var(--w) * .04 - 10vh); clip-path: circle(50%); }
   .visor > .footage figcaption { bottom: 7%; }
   .visor > .footage { background: var(--deep-space); }
@@ -266,6 +278,8 @@ main { animation: enter 240ms ease-out; }
 .footage .floor { stroke: var(--accent); stroke-width: 1; opacity: .45; }
 .footage .shadow { fill: var(--deep-space); opacity: .6; }
 .footage .body { fill: var(--deep-space); }
+.footage .limb { stroke: var(--deep-space); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.footage .fingers { stroke: var(--deep-space); stroke-width: 3; stroke-linecap: round; }
 .footage .trim { stroke: var(--muted); stroke-width: 1.3; stroke-linecap: round; opacity: .7; }
 .footage .rib { stroke: var(--deep-space); stroke-width: 6; }
 .footage .rib-light { stroke: var(--muted-blue); stroke-width: 1; }
@@ -286,11 +300,11 @@ main { animation: enter 240ms ease-out; }
 .footage .cell { fill: var(--deep-space); stroke: var(--white); stroke-width: 2; }
 .footage .leap { stroke: var(--error); stroke-width: 4; }
 .footage .shutter { animation: shutter 10s ease-in-out infinite; }
-.footage .arm { transform-origin: 246px 242px; animation: raise 10s ease-in-out infinite; }
+.footage .arm { transform-origin: 245px 233px; animation: raise 10s ease-in-out infinite; }
 .footage .ends { animation: ends 10s ease-in-out infinite; }
 /* The door comes down and stops short: what happens next is not on the recording. */
 @keyframes shutter { 0%, 8% { transform: translateY(-78px); } 68%, 100% { transform: translateY(12px); } }
-@keyframes raise { 0%, 30% { transform: rotate(95deg); } 52%, 100% { transform: rotate(0); } }
+@keyframes raise { 0%, 30% { transform: rotate(130deg); } 52%, 100% { transform: rotate(0); } }
 @keyframes ends { 0%, 72% { opacity: 0; } 80%, 92% { opacity: 1; } 100% { opacity: 0; } }
 .footage.frozen svg * { animation: none; }
 .footage.paused svg * { animation-play-state: paused; }

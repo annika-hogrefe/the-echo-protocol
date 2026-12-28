@@ -55,7 +55,7 @@ export function Atrium({ onBoard }: { onBoard: () => void }) {
               disabled={state.lastCheck !== null}
               aria-current={state.nodeId?.split('.').includes(h.id) || undefined}
               onClick={() => dispatch({ type: 'open', nodeId: f.account ? h.revisit : h.node })}>
-              <Icon aria-hidden />{h.label}
+              <Icon aria-hidden /><span className="name">{h.label}</span>
             </Button>
             );
           })}

@@ -74,14 +74,23 @@ export function Footage({ lens, variant = 'plain', frozen = false }: { lens: Len
           <ellipse className="haze far" cx="200" cy="262" rx="120" ry="34" style={paint('glow')} />
           <ellipse className="shadow" cx="166" cy="342" rx="30" ry="7" /><ellipse className="shadow" cx="232" cy="342" rx="34" ry="8" />
 
+          {/* Two adults, one a little shorter: heads about a seventh of their height, legs nearly half */}
           <g filter={use('ink')}>
-            {/* Hooded, smaller, half turned away */}
-            <path className="body" d="M166 209C178 209 182 219 180 229L176 238C186 243 190 254 189 268L185 292L181 291L180 268L178 296L184 343H172L167 304L162 343H150L155 296L152 268L150 290L144 289L146 262C147 250 151 242 157 238L153 229C151 218 156 209 166 209Z" />
-            <path className="trim" d="M158 240Q166 247 176 240M166 250V292" />
+            <ellipse className="body" cx="168" cy="223" rx="8" ry="9.5" />
+            <path className="body" d="M164 231H172V236C180 238 186 241 186 248L181 274L183 286H153L155 274L150 248C150 241 156 238 164 236Z" />
+            <path className="body" d="M153 283H167L165 314L164 342H154L157 314ZM169 283H183L179 314L182 342H172L171 314Z" />
+            <path className="limb" d="M153 244L149 265L150 289M183 244L187 265L186 289" />
+            <path className="trim" d="M162 238Q168 243 174 238M168 244V278" />
             <g className="figure-right">
-              <path className="body" d="M232 202C241 202 246 209 246 218C246 225 243 229 240 232C250 235 254 242 253 252L248 284L256 318L246 312L252 343H239L232 304L226 343H213L218 312L208 320L216 284L211 270L206 296L200 294L205 254C207 242 214 235 224 232C220 229 218 225 218 218C218 209 223 202 232 202Z" />
-              <path className="trim" d="M219 238L246 276M224 236Q232 243 240 236" />
-              <g className="arm"><path className="body" d="M240 236C248 236 254 240 260 236L260 212L256 196L250 181L255 180L260 193L258 176L263 175L266 192L268 175L273 177L271 194L277 184L281 187L272 204L271 214L272 240C268 250 256 256 244 254Z" /></g>
+              <ellipse className="body" cx="230" cy="209" rx="8.5" ry="10.5" />
+              <path className="body" d="M226 218H234V224C242 226 249 229 249 236L244 268L247 280H213L216 268L211 236C211 229 218 226 226 224Z" />
+              <path className="body" d="M213 277H229L227 312L226 342H215L218 312ZM231 277H247L242 312L245 342H234L233 312Z" />
+              <path className="limb" d="M214 233L208 259L209 285" />
+              <path className="trim" d="M223 227Q230 233 237 227M216 235L242 266" />
+              <g className="arm">
+                <path className="limb" d="M245 233L262 239L264 210" />
+                <path className="fingers" d="M264 210L264 201M263 202L256 190M264 200L261 186M265 200L267 186M266 203L272 191" />
+              </g>
             </g>
           </g>
           <ellipse className="haze near" cx="200" cy="330" rx="130" ry="26" style={paint('glow')} />

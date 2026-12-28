@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { start, tap } from './helpers';
 
@@ -82,7 +83,19 @@ test('on a laptop, the viewscreen label sits under the recording, not on it', as
   await page.setViewportSize({ width: 1280, height: 800 });
   await start(page);
   const art = (await page.locator('.scene-art').boundingBox())!;
-  const label = (await page.locator('.hotspot-screen').boundingBox())!;
+  const label = (await page.locator('.hotspot-screen .name').boundingBox())!;
   // the recording plays inside the eclipse, which ends 552 of 900 units down the drawing
   expect(label.y).toBeGreaterThan(art.y + art.height * (552 / 900));
+});
+
+test('every drawing is a file the browser can actually read', async ({ page }) => {
+  const dir = 'src/art';
+  const files = [...readdirSync(dir), ...readdirSync(`${dir}/characters`).map((f) => `characters/${f}`)].filter((f) => f.endsWith('.svg'));
+  expect(files.length).toBeGreaterThan(8);
+  await page.goto('./');
+  for (const file of files) {
+    const error = await page.evaluate((source) => new DOMParser().parseFromString(source, 'image/svg+xml').querySelector('parsererror')?.textContent ?? null,
+      readFileSync(`${dir}/${file}`, 'utf8'));
+    expect(error, file).toBeNull();
+  }
 });

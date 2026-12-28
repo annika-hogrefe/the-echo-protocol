@@ -29,7 +29,7 @@ test('on a laptop it plays inside the eclipse; on a phone it is large and on scr
   await tap(page, 'The viewscreen');
   const wide = (await footage(page).boundingBox())!;
   expect(Math.abs(wide.x + wide.width / 2 - 640)).toBeLessThan(3);
-  const label = (await page.locator('.hotspot-screen').boundingBox())!;
+  const label = (await page.locator('.hotspot-screen .name').boundingBox())!;
   expect(wide.y + wide.height).toBeLessThanOrEqual(label.y);
   await page.setViewportSize({ width: 390, height: 844 });
   await tap(page, 'Step away from the screen', 'The viewscreen');
@@ -73,7 +73,7 @@ test('the door-seal crop leaves the people out of frame', async ({ page }) => {
   await chooseAccount(page, 'harmony');
   await tap(page, 'The viewscreen');
   const [x, y, w, h] = (await footage(page).locator('svg').getAttribute('viewBox'))!.split(' ').map(Number);
-  expect(y + h).toBeLessThanOrEqual(200); // the taller figure's head starts at 202
+  expect(y + h).toBeLessThanOrEqual(198); // the taller figure's head starts at 198.5
   expect(x + w / 2).toBe(200);
 });
 

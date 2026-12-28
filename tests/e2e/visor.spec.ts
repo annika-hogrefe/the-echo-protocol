@@ -118,7 +118,7 @@ test('scene labels stay clear of each other and of the words', async ({ page }) 
   await start(page);
   await tap(page, 'The ECHO terminal', 'Go on');
   const band = (await page.locator('.band').boundingBox())!;
-  const boxes = await page.locator('.hotspot, .tray, .atrium .page-head, .system button').evaluateAll((all) => all.map((e) => e.getBoundingClientRect().toJSON()));
+  const boxes = await page.locator('.hotspot .name, .tray, .atrium .page-head, .system button').evaluateAll((all) => all.map((e) => e.getBoundingClientRect().toJSON()));
   for (const a of boxes) expect(a.bottom).toBeLessThanOrEqual(band.y + 40);
   for (const [i, a] of boxes.entries()) for (const b of boxes.slice(i + 1))
     expect(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top).toBe(true);
