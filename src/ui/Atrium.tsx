@@ -45,6 +45,7 @@ export function Atrium({ onBoard }: { onBoard: () => void }) {
       </header>
       <div className="visor">
         <div className="scene">
+          <div className="stage">
           <AtriumScene you={state.classId} />
           {chapter1.hotspots.map((h) => {
             const Icon = ICONS[h.id];
@@ -57,6 +58,7 @@ export function Atrium({ onBoard }: { onBoard: () => void }) {
             </Button>
             );
           })}
+          </div>
         </div>
         <div className="band">
           {state.nodeId ? <Conversation key={state.nodeId} /> : (

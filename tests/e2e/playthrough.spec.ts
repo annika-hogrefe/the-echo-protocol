@@ -47,6 +47,8 @@ test('plays by keyboard alone', async ({ page }) => {
   await page.goto('./');
   const press = async (name: string | RegExp) => {
     const target = page.getByRole('button', { name, exact: typeof name === 'string' });
+    const on = page.getByRole('button', { name: 'Go on', exact: true });
+    while (!(await target.isVisible()) && await on.isVisible()) { await on.focus(); await page.keyboard.press('Enter'); }
     await target.focus();
     await page.keyboard.press('Enter');
   };

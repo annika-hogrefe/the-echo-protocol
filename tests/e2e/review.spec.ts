@@ -40,7 +40,7 @@ test('Continue after the save has gone says so and stays on the cover', async ({
 
 test('an unrolled check does not follow the player to another conversation', async ({ page }) => {
   await start(page);
-  await tap(page, 'The viewscreen', 'Keep a copy of the transmission', 'Look again', /frame by frame/, 'The ECHO terminal');
+  await tap(page, 'The viewscreen', 'Keep a copy of the transmission', 'Look again', /frame by frame/, 'The ECHO terminal', 'Go on');
   await expect(page.getByTestId('dice')).toHaveCount(0);
   await expect(btn(page, 'Ask what happened in the Outpost')).toBeVisible();
 });
