@@ -1,7 +1,36 @@
-export function App() {
+import { useEffect, useState } from 'react';
+import { GameProvider, useGame } from '../state/GameProvider';
+import { Atrium } from './Atrium';
+import { Board } from './board/Board';
+import { Errata } from './board/Errata';
+import { ChapterEnd } from './ChapterEnd';
+import { Cover, CreateCharacter } from './Cover';
+import { Spine, type View } from './Spine';
+
+function Game() {
+  const { state, lens, saved, saveFailed, start, resume } = useGame();
+  const [view, setView] = useState<View>('cover');
+  const done = state?.flags['chapter1-done'] === true;
+  const canResume = state !== null || saved.status === 'ok';
+
+  useEffect(() => { window.scrollTo(0, 0); }, [view, done]);
+
   return (
-    <main>
-      <h1>The Echo Protocol</h1>
-    </main>
+    <div className="root" data-lens={view === 'cover' || view === 'create' ? 'mixed' : lens} data-steady={state?.steady ?? false}>
+      {saveFailed && <p className="notice" role="alert">Progress is not being saved in this browser. You can still play.</p>}
+      <main key={lens}>
+        {view === 'cover' && <Cover canResume={canResume} onNew={() => setView('create')}
+          onResume={() => { if (!state) resume(); setView('atrium'); }} />}
+        {view === 'create' && <CreateCharacter onStart={(n, c) => { start(n, c); setView('atrium'); }} />}
+        {view === 'atrium' && state && (done ? <ChapterEnd /> : <Atrium />)}
+        {view === 'board' && state && <Board onDone={() => setView('atrium')} />}
+        {view === 'errata' && state && <Errata />}
+      </main>
+      {view !== 'cover' && view !== 'create' && <Spine view={view} go={setView} />}
+    </div>
   );
+}
+
+export function App() {
+  return <GameProvider><Game /></GameProvider>;
 }

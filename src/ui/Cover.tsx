@@ -1,0 +1,68 @@
+import { useState, type FormEvent } from 'react';
+import { CLASSES } from '../engine/checks';
+import type { ClassId } from '../engine/types';
+import { useGame } from '../state/GameProvider';
+import { Button } from './Button';
+import { Figure } from './Figure';
+
+const ABOUT: Record<ClassId, [string, string]> = {
+  auditor: ['Auditor', 'Chain of Custody: reveal who altered an item.'],
+  mediator: ['Mediator', 'Common Ground: reopen a failed conversation.'],
+  splicer: ['Splicer', 'Strip Filter: see an item’s raw, still incomplete, data.'],
+  drifter: ['Drifter', 'Word on the Deck: get a second, unofficial account.'],
+};
+
+export function Cover({ canResume, onResume, onNew }: { canResume: boolean; onResume: () => void; onNew: () => void }) {
+  const { saved } = useGame();
+  const [confirming, setConfirming] = useState(false);
+  return (
+    <div className="cover">
+      <h1>The Echo Protocol</h1>
+      <p className="lede">NOVA-9, 2489. A recording of something that never happened is on every screen.</p>
+      <p>This story involves loss of life, including children, grief and misinformation. Nothing graphic is shown.</p>
+      {saved.status === 'corrupt' && !canResume && <p role="alert">Your saved game can’t be read. Starting a new game will replace it.</p>}
+      {confirming ? (
+        <div className="row">
+          <p>A new game replaces your saved one.</p>
+          <Button onClick={onNew}>Replace it</Button>
+          <Button onClick={() => setConfirming(false)}>Keep my save</Button>
+        </div>
+      ) : (
+        <div className="row">
+          {canResume && <Button onClick={onResume}>Continue</Button>}
+          <Button onClick={() => (canResume ? setConfirming(true) : onNew())}>New game</Button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function CreateCharacter({ onStart }: { onStart: (name: string, classId: ClassId) => void }) {
+  const [name, setName] = useState('');
+  const [classId, setClassId] = useState<ClassId>('auditor');
+  const [missing, setMissing] = useState(false);
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (name.trim()) onStart(name.trim(), classId); else setMissing(true);
+  };
+  return (
+    <form className="create" onSubmit={submit}>
+      <h1>Who is looking?</h1>
+      <label>Your name{' '}<input value={name} maxLength={40} onChange={(e) => setName(e.target.value)} /></label>
+      {missing && !name.trim() && <p role="alert">Enter a name to begin.</p>}
+      <fieldset>
+        <legend>How you investigate</legend>
+        {(Object.keys(ABOUT) as ClassId[]).map((id) => (
+          <label key={id} className={`role${classId === id ? ' selected' : ''}`}>
+            <Figure who={id} size={110} />
+            <input type="radio" name="class" checked={classId === id} onChange={() => setClassId(id)} />
+            <strong>{ABOUT[id][0]}</strong>
+            <span>{Object.entries(CLASSES[id]).map(([k, v]) => `${k} ${v > 0 ? `+${v}` : v < 0 ? `−${-v}` : 0}`).join(', ')}</span>
+            <span>{ABOUT[id][1]} Available from Chapter 2.</span>
+          </label>
+        ))}
+      </fieldset>
+      <Button type="submit">Begin</Button>
+    </form>
+  );
+}

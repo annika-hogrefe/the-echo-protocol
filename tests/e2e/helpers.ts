@@ -1,0 +1,66 @@
+import { expect, type Page } from '@playwright/test';
+
+export type Account = 'harmony' | 'frequency' | 'witnesses';
+export const accounts: Record<Account, string> = {
+  harmony: 'ECHO’s public bulletin',
+  frequency: 'The unsigned relay message',
+  witnesses: 'A request to the Witness archive',
+};
+
+export const btn = (page: Page, name: string | RegExp) =>
+  page.getByRole('button', { name, exact: typeof name === 'string' });
+export const tap = (page: Page, ...names: (string | RegExp)[]) =>
+  names.reduce<Promise<void>>((p, n) => p.then(() => btn(page, n).click()), Promise.resolve());
+
+/** Every d20 shows the same face. */
+export const loadDice = (page: Page, face: number) =>
+  page.addInitScript((v) => { Math.random = () => v; }, (face - 1) / 20);
+
+export async function start(page: Page, cls = 'Auditor') {
+  await page.goto('./');
+  await tap(page, 'New game');
+  await page.getByLabel('Your name').fill('Rin');
+  await page.getByRole('radio', { name: new RegExp(cls) }).check();
+  await tap(page, 'Begin');
+}
+
+export async function gatherThree(page: Page) {
+  await tap(page, 'The viewscreen', 'Keep a copy of the transmission', 'Look again',
+    'Save the copy a resident is passing around', 'Back to the screen', 'Step away from the screen',
+    'The ECHO terminal', 'Ask what happened in the Outpost', 'Ask something else', 'Leave the terminal');
+}
+
+export const rate = (page: Page, claim: string, rating: string) =>
+  page.getByRole('group', { name: claim, exact: true }).getByRole('button', { name: rating, exact: true }).click();
+
+export async function firstPass(page: Page, rating?: [string, string]) {
+  await tap(page, 'Evidence board');
+  if (rating) await rate(page, ...rating);
+  await tap(page, 'Done for now');
+}
+
+export async function newItems(page: Page) {
+  await tap(page, 'The ECHO terminal', 'Request the maintenance record for Door 7', 'Ask something else', 'Leave the terminal',
+    'The planter', 'Ask who the plants belong to', 'Stay a moment', 'Leave them to it');
+}
+
+export async function askIlen(page: Page) {
+  await tap(page, 'The planter', /Ask them to tell you about Ilen/, 'Roll', 'Continue', /Write it down|Leave them be/);
+}
+
+export async function chooseAccount(page: Page, a: Account) {
+  await tap(page, 'Open an account', accounts[a], 'Look up at the Atrium');
+}
+
+export async function finish(page: Page) {
+  await tap(page, 'The viewscreen', /Accept that the door|Remember the name|Note the missing/, 'See your two front pages');
+  await expect(page.getByRole('heading', { name: 'Two front pages' })).toBeVisible();
+}
+
+export async function toAccount(page: Page, cls = 'Auditor') {
+  await start(page, cls);
+  await gatherThree(page);
+  await firstPass(page, ['The Outpost was empty', 'likely']);
+  await newItems(page);
+  await askIlen(page);
+}

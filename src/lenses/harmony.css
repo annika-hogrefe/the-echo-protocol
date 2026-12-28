@@ -1,0 +1,8 @@
+/* An official bulletin: white, blue, centred and numbered. Section 3 is missing. */
+[data-lens='harmony'] { --page: #fff; --text: #0d0e12; --rule: #1f55d6; --head: #1f55d6; }
+[data-lens='harmony'] .page-head, [data-lens='harmony'].sheet { text-align: center; justify-items: center; }
+[data-lens='harmony'] .page-head { border-top: 18px solid #1f55d6; padding-top: 14px; }
+[data-lens='harmony'] .card { transform: none; box-shadow: none; border: 2px solid #1f55d6; background: #eef3ff; }
+.sections { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; text-align: left; font: 14px/1.5 'IBM Plex Mono', monospace; }
+.sections li { border-top: 3px solid #1f55d6; padding-top: 6px; width: 220px; }
+[data-lens='harmony'].sheet { transform: none; border-color: #1f55d6; }

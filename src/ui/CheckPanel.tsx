@@ -1,0 +1,66 @@
+import { chapter1 } from '../content/chapter1';
+import type { Check, Choice } from '../content/types';
+import { hasAdvantage, supportingOrigins } from '../engine/board';
+import { CLASSES, rollCheck, secondLook, type CheckSpec } from '../engine/checks';
+import { useGame } from '../state/GameProvider';
+import { Button } from './Button';
+
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const signed = (n: number) => (n < 0 ? `−${-n}` : `+${n}`);
+
+export const checkOf = (choiceId: string): { choice: Choice; check: Check } | null => {
+  const choice = Object.values(chapter1.nodes).flatMap((n) => n.choices).find((c) => c.id === choiceId);
+  return choice?.check ? { choice, check: choice.check } : null;
+};
+
+/** Looks and behaves the same in every lens. */
+export function CheckPanel({ choiceId, onCancel }: { choiceId: string; onCancel: () => void }) {
+  const { state, lens, dispatch } = useGame();
+  const found = checkOf(choiceId);
+  if (!state || !found) return null;
+  const { choice, check } = found;
+  const attrs = CLASSES[state.classId];
+  const result = state.lastCheck?.choiceId === choiceId ? state.lastCheck.result : null;
+
+  const bonus = check.claimId ? (Math.min(2, supportingOrigins(state.board, check.claimId, chapter1.evidence)) as 0 | 1 | 2) : 0;
+  const spec: CheckSpec = result?.spec ?? {
+    attribute: check.attribute, dc: check.dc, evidenceBonus: bonus,
+    advantage: check.claimId ? hasAdvantage(state.board, check.claimId, chapter1.evidence) : false,
+  };
+  const outcome = result?.success ? check.onSuccess : check.onFailure;
+
+  return (
+    <div className="dice" data-testid="dice">
+      <h2>{cap(spec.attribute)} {spec.dc}</h2>
+      <p>
+        {cap(spec.attribute)} {signed(attrs[spec.attribute])}
+        {spec.evidenceBonus > 0 && <>, +{spec.evidenceBonus} from your board</>}
+        {spec.advantage && <>. Advantage: two independent origins, roll twice and keep the higher.</>}
+      </p>
+      <div role="status">
+        {result && (
+          <>
+            <p className="total">{result.kept} {result.modifier < 0 ? '−' : '+'} {Math.abs(result.modifier)} = {result.total}</p>
+            <p><strong>{result.success ? 'Success' : 'Not enough'}</strong> against {spec.dc}.
+              {result.dice.length > 1 && <> Dice: {result.dice.join(' and ')}.</>}</p>
+            {result.natural && <p>{result.natural === 'twenty' ? check.twenty : check.one}</p>}
+          </>
+        )}
+      </div>
+      {!result ? (
+        <div className="row">
+          <Button onClick={() => dispatch({ type: 'resolveCheck', choiceId: choice.id, result: rollCheck(spec, attrs, Math.random) })}>Roll</Button>
+          <Button className="quiet" onClick={onCancel}>Not now</Button>
+        </div>
+      ) : (
+        <div className="row">
+          <Button onClick={() => { onCancel(); dispatch({ type: 'choose', choiceId: `${choice.id}:outcome`, effects: outcome.effects, next: outcome.next ?? null }); }}>Continue</Button>
+          {!state.lastCheck!.rerolled && state.secondLooks > 0 && (
+            <Button className="quiet" onClick={() => dispatch({ type: 'secondLook', result: secondLook(result, attrs, Math.random) })}>Use a Second Look</Button>
+          )}
+        </div>
+      )}
+      <span className="sr-only">Lens {lens} does not change this roll.</span>
+    </div>
+  );
+}
