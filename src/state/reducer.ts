@@ -26,7 +26,8 @@ export interface GameState {
     first?: CheckResult;
   } | null;
   usedChoices: Record<string, true>;
-  steady: boolean;
+  /** Null until the player chooses: the device's reduced-motion setting decides. */
+  steady: boolean | null;
 }
 
 export type Action =
@@ -48,7 +49,7 @@ export function newGame(name: string, classId: ClassId): GameState {
   return {
     version: 1, name, classId, nodeId: null, place: 'atrium', flags: {},
     trust: noFactions(), reputation: noFactions(), secondLooks: 0, inventory: [],
-    board: boardRules.emptyBoard(), lastCheck: null, usedChoices: {}, steady: false,
+    board: boardRules.emptyBoard(), lastCheck: null, usedChoices: {}, steady: null,
   };
 }
 

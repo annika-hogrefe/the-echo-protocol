@@ -135,7 +135,7 @@ The Witnesses lens looks neutral, which is what makes its misreading persuasive.
 One use each in chapters 2, 3 and 4. The player views one item through another lens. The two versions appear side by side and differences are not highlighted for them.
 
 ### 6.6 Accessibility
-WCAG AA contrast, full keyboard play, no flashing, nothing carried by colour alone, respect for reduced-motion settings. **Steady Signal** removes motion and distortion but keeps every difference in information, including the tells. Screen readers get the same content as sighted players, including omissions.
+WCAG AA contrast, full keyboard play, no flashing, nothing carried by colour alone, respect for reduced-motion settings (on a device that asks for reduced motion, Steady Signal starts on, and the player may switch it off). **Steady Signal** removes motion and distortion but keeps every difference in information, including the tells. Screen readers get the same content as sighted players, including omissions.
 
 ## 7. Evidence board
 

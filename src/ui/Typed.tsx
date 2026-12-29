@@ -7,8 +7,7 @@ import { play } from './sound';
  * written is only transparent), so nothing reflows and a screen reader gets all of it at once.
  */
 export function Typed({ text }: { text: string }) {
-  const { state } = useGame();
-  const calm = state?.steady || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const { calm } = useGame();
   const [at, setAt] = useState(0);
   const shown = calm ? text.length : at;
 

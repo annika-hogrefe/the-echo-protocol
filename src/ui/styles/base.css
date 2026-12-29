@@ -68,10 +68,12 @@ summary { cursor: pointer; color: var(--muted); }
 .cover::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(transparent 18%, var(--deep-space) 64%), repeating-linear-gradient(transparent 0 3px, var(--deep-space) 3px 4px); }
 .cover h1 { font-size: clamp(1.7rem, 6vw, 4.4rem); font-weight: 400; letter-spacing: .2em; text-transform: uppercase; }
 .lede { font-size: var(--h2); }
-.create { display: grid; gap: var(--s5); justify-items: start; max-width: 1200px; margin-inline: auto; }
+.create { display: grid; gap: var(--s5); justify-items: center; align-content: center; text-align: center; max-width: 1200px; min-height: calc(100vh - var(--s5) - var(--s7)); margin-inline: auto; }
+.create .attributes-key { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s1) var(--s5); margin-bottom: var(--s4); color: var(--muted); font-size: var(--small); }
+.create .attributes-key b { color: var(--accent); font-weight: 400; }
 .create fieldset { border: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s4); width: 100%; }
 .create legend { margin-bottom: var(--s3); }
-.role { display: grid; gap: var(--s2); justify-items: start; align-content: start; cursor: pointer; }
+.role { display: grid; gap: var(--s2); justify-items: center; align-content: start; cursor: pointer; }
 .role:hover { background: var(--elevated); }
 .role.selected { border-color: var(--accent); }
 .role .stats { display: grid; grid-template-columns: repeat(2, auto); gap: 0 var(--s4); font-family: var(--mono); font-size: var(--small); color: var(--muted); }
@@ -146,7 +148,7 @@ summary { cursor: pointer; color: var(--muted); }
 /* Someone talking: the view closes in on them and their words stand beside them in a see-through panel */
 :is(.talk.spoken, .hud) { --cut: 18px; position: relative; isolation: isolate; display: grid; align-content: start; gap: var(--s3); padding: 0 var(--s5) var(--s6); }
 :is(.talk.spoken, .hud)::before, :is(.talk.spoken, .hud)::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-:is(.talk.spoken, .hud)::before { background: color-mix(in srgb, var(--panel) 80%, transparent);
+:is(.talk.spoken, .hud)::before { background: color-mix(in srgb, var(--panel) 94%, transparent);
   clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); }
 /* The edge is a ring of the same shape, and a run of stripes along the foot. */
 :is(.talk.spoken, .hud)::after { background: var(--accent);
@@ -163,6 +165,8 @@ summary { cursor: pointer; color: var(--muted); }
 .visor[data-focus='juno'] .frame .scene-art { transform: scale(2.2); transform-origin: 0% 94%; }
 .visor[data-focus='echo'] .frame .scene-art { transform: scale(2.2); transform-origin: 100% 90%; }
 .says { font-size: var(--h2); line-height: 1.4; max-width: 40ch; }
+/* One size for everything told or said in a conversation. */
+.talk :is(.narration, .says) { font-size: var(--h3); line-height: 1.45; max-width: 46ch; }
 .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); }
 .choices button { background: transparent; border-color: transparent; border-bottom-color: var(--muted-blue); border-radius: 0; }
 .choices button:hover { border-bottom-color: var(--accent); }
@@ -387,7 +391,6 @@ button.slot { animation: arrive .8s ease-out; }
   .standing-figure { align-self: center; height: min(52vh, 480px); width: 100%; }
 }
 
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 @media (max-width: 900px) {
   .pages, .board-area { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }

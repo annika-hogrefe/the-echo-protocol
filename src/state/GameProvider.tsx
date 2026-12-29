@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { chapter1 } from '../content/chapter1';
 import { fitsChapter } from '../content/fits';
 import { lensFor } from '../engine/lens';
@@ -18,11 +18,20 @@ function read(): LoadResult {
   return result.status === 'ok' && !fitsChapter(result.state, chapter1) ? { status: 'corrupt' } : result;
 }
 
+const lessMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)');
+const watchMotion = (changed: () => void) => {
+  const query = lessMotion();
+  query.addEventListener('change', changed);
+  return () => query.removeEventListener('change', changed);
+};
+
 interface Game {
   state: GameState | null;
   lens: Lens;
   saved: LoadResult;
   saveFailed: boolean;
+  /** Hold everything still: the player's choice, or the device's until they make one. */
+  calm: boolean;
   dispatch(a: Action): void;
   start(name: string, classId: ClassId): void;
   /** False when the stored save can no longer be read. */
@@ -36,6 +45,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<GameState | null>(null);
   const [saveFailed, setSaveFailed] = useState(false);
 
+  const deviceCalm = useSyncExternalStore(watchMotion, () => lessMotion().matches);
+
   useEffect(() => {
     if (state) setSaveFailed(!saveGame(store, state));
   }, [state]);
@@ -44,6 +55,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     state,
     saved,
     saveFailed,
+    calm: state?.steady ?? deviceCalm,
     lens: state ? lensFor(state.trust) : 'mixed',
     dispatch: (a) => setState((s) => (s ? reducer(s, a, chapter1.evidence) : s)),
     start: (name, classId) => setState(newGame(name, classId)),

@@ -20,10 +20,10 @@ export type Variant = 'plain' | 'reposted' | 'jump';
 
 /** The transmission, drawn. Left alone by animation (Steady signal, reduced motion) it rests on its most telling frame. */
 export function Footage({ lens, variant = 'plain', frozen = false }: { lens: Lens; variant?: Variant; frozen?: boolean }) {
-  const { state } = useGame();
+  const { calm: motionOff } = useGame();
   const [paused, setPaused] = useState(false);
   const self = useRef<HTMLElement>(null);
-  const calm = frozen || state?.steady || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = frozen || motionOff;
   const { box, how } = CROP[lens];
   // Every copy on the page paints with its own gradients and filters.
   const id = `rec${useId().replace(/\W/g, '')}`;

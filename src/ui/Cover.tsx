@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import back from '../art/atrium-back.svg';
 import front from '../art/atrium-front.svg';
-import { ABOUT } from '../content/classes';
+import { ABOUT, ATTRIBUTES } from '../content/classes';
 import { CLASSES } from '../engine/checks';
-import type { ClassId } from '../engine/types';
+import type { Attribute, ClassId } from '../engine/types';
 import { useGame } from '../state/GameProvider';
 import { Button } from './Button';
 import { Figure } from './Figure';
@@ -43,6 +43,11 @@ export function Cover({ canResume, onResume, onNew }: { canResume: boolean; onRe
   );
 }
 
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+/** The attribute an investigator is best or worst at. */
+const edge = (id: ClassId, way: 1 | -1) =>
+  (Object.keys(ATTRIBUTES) as Attribute[]).reduce((a, b) => (way * CLASSES[id][b] > way * CLASSES[id][a] ? b : a));
+
 export function CreateCharacter({ onStart }: { onStart: (name: string, classId: ClassId) => void }) {
   const [name, setName] = useState('');
   const [classId, setClassId] = useState<ClassId>('auditor');
@@ -58,6 +63,9 @@ export function CreateCharacter({ onStart }: { onStart: (name: string, classId: 
       {missing && !name.trim() && <p role="alert">Enter a name to begin.</p>}
       <fieldset>
         <legend>How you investigate</legend>
+        <ul className="attributes-key" aria-label="What the five attributes do">
+          {Object.entries(ATTRIBUTES).map(([name, use]) => <li key={name}><b>{cap(name)}:</b> {use}</li>)}
+        </ul>
         {(Object.keys(ABOUT) as ClassId[]).map((id) => (
           <label key={id} className={`role${classId === id ? ' selected' : ''}`}>
             <Figure who={id} size={96} />
@@ -66,6 +74,7 @@ export function CreateCharacter({ onStart }: { onStart: (name: string, classId: 
             <span className="stats">
               {Object.entries(CLASSES[id]).map(([k, v]) => <span key={k}>{k} <b>{v > 0 ? `+${v}` : v < 0 ? `−${-v}` : 0}</b></span>)}
             </span>
+            <span>Strongest: {cap(edge(id, 1))}, {ATTRIBUTES[edge(id, 1)]}. Weakest: {cap(edge(id, -1))}, {ATTRIBUTES[edge(id, -1)]}.</span>
             <span>{ABOUT[id].ability}: {ABOUT[id].does} Available from Chapter 2.</span>
           </label>
         ))}

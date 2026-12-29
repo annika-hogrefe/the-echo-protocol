@@ -29,7 +29,7 @@ function isGameState(v: unknown): v is GameState {
     Array.isArray(v.inventory) &&
     isBoard(v.board) &&
     isLastCheck(v.lastCheck) &&
-    typeof v.steady === 'boolean';
+    (v.steady === null || typeof v.steady === 'boolean');
 }
 
 export function loadGame(storage: Store): LoadResult {

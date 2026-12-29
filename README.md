@@ -22,7 +22,7 @@ The story involves loss of life, including children, grief and misinformation. N
 
 ## Controls
 
-Mouse or touch, or the keyboard alone: Tab to move, Enter to choose, and number keys to pick a reply while you are in a conversation. **Steady signal** stops movement and keeps every clue.
+Mouse or touch, or the keyboard alone: Tab to move, Enter to choose, and number keys to pick a reply while you are in a conversation. **Steady signal** stops movement and keeps every clue. It starts on if your device asks for reduced motion, and you can switch it off.
 
 ## Look
 

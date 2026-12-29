@@ -11,7 +11,7 @@ import { listenForSound, play } from './sound';
 import { Spine, type View } from './Spine';
 
 function Game() {
-  const { state, lens, saved, saveFailed, start, resume } = useGame();
+  const { state, lens, saved, saveFailed, start, resume, calm } = useGame();
   const [view, setView] = useState<View>('cover');
   const done = state?.flags['chapter1-done'] === true;
   const canResume = state !== null || saved.status === 'ok';
@@ -35,7 +35,7 @@ function Game() {
   }, [view, done]);
 
   return (
-    <div className="root" data-lens={view === 'cover' || view === 'create' ? 'mixed' : lens} data-steady={state?.steady ?? false}>
+    <div className="root" data-lens={view === 'cover' || view === 'create' ? 'mixed' : lens} data-steady={calm}>
       {saveFailed && <p className="notice" role="alert">Progress is not being saved in this browser. You can still play.</p>}
       {view !== 'cover' && view !== 'create' && <Spine view={view} go={setView} />}
       <main key={lens} ref={main} tabIndex={-1}>
