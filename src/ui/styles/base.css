@@ -141,6 +141,21 @@ summary { cursor: pointer; color: var(--muted); }
 .hotspot-tam { bottom: 3%; left: 8%; }
 .hotspot-dessa { bottom: 3%; right: 6%; }
 .hotspot-recorder { top: 63%; left: 61%; transform: translateX(-50%); white-space: nowrap; }
+/* The relay wall shares the market's surfaces and adds paper. */
+.scene-art.wall-art .slip { fill: var(--elevated); stroke: var(--accent); stroke-width: 2; }
+.scene-art.wall-art .written { stroke: var(--muted); stroke-width: 3; }
+.scene-art.wall-art .notice-head { fill: var(--deep-space); font: 600 26px var(--font); }
+.scene-art.wall-art .paint { fill: var(--muted-blue); }
+.hotspot-slips { bottom: 3%; left: 8%; }
+.hotspot-oru { bottom: 3%; right: 6%; }
+.visor[data-focus='oru'] .frame .scene-art { transform: scale(1.9); transform-origin: 92% 90%; }
+.slips-panel { display: grid; gap: var(--s3); width: min(100%, 760px); padding: var(--s4); background: var(--panel); border: var(--line); border-radius: var(--radius); text-align: left; }
+.slips-panel ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s3); list-style: none; padding: 0; margin: 0; }
+.slips-panel li { display: grid; gap: var(--s2); align-content: space-between; padding: var(--s3); background: var(--elevated); border-left: 4px solid transparent; }
+.slips-panel li[data-stack='a'] { border-left-color: var(--accent); }
+.slips-panel li[data-stack='b'] { border-right: 4px double var(--accent); }
+.slips-panel [role='group'] { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.slips-panel [aria-pressed='true'] { background: var(--accent); color: var(--deep-space); border-color: var(--accent); }
 /* The market's surfaces, all from the palette. */
 .scene-art.market-art .back { fill: var(--deep-space); }
 .scene-art.market-art .ceiling { fill: var(--navy); }
@@ -278,6 +293,15 @@ main { animation: enter 240ms ease-out; }
   .hotspot-tam { left: 20.6%; top: 66%; width: 21%; height: 22%; right: auto; bottom: auto; }
   .hotspot-dessa { left: 80.6%; top: 60%; width: 15%; height: 28%; right: auto; bottom: auto; }
   .hotspot-recorder { left: 60.6%; top: 56%; width: 7%; height: 24%; }
+  .hotspot-slips { left: 26.3%; top: 64%; width: 18%; height: 20%; right: auto; bottom: auto; }
+  .hotspot-oru { left: 80%; top: 54%; width: 16%; height: 34%; right: auto; bottom: auto; }
+  .hotspot-slips .name, .hotspot-oru .name { bottom: calc(100% + 2px); }
+  .visor[data-focus='oru'] { --cx: .8; --cy: .71; --tx: 73vw; --ty: 52vh; }
+  .visor[data-focus='oru'] .band { left: auto; right: calc(100vw - var(--tx) + .17 * var(--w)); }
+  .visor .band:has(.slips-panel) { top: 84px; bottom: var(--s3); left: 50%; right: auto; transform: translateX(-50%); width: min(96vw, 900px); max-height: none; overflow: visible; padding: 0; background: none; }
+  .visor .slips-panel { pointer-events: auto; max-height: 100%; overflow: auto; margin-inline: auto; }
+  .visor:has(.slips-panel) .hotspot { visibility: hidden; }
+  .visor:has(.slips-panel) .way-out, .visor:has(.slips-panel) .tray { display: none; }
   .hotspot-tam .name, .hotspot-dessa .name, .hotspot-recorder .name { bottom: calc(100% + 2px); }
   .hotspot-juno .name, .hotspot-terminal .name { bottom: calc(100% + 2px); }
   .hotspot-screen .name { top: calc(100% + 2px); }

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { activate, btn, tap, toMarket, toUndercurrent, useKeyboard } from './helpers';
+import { activate, btn, stackSlips, tap, toMarket, toUndercurrent, toWall, useKeyboard } from './helpers';
 
 test('the two front pages lead down to the Undercurrent', async ({ page }) => {
   await toUndercurrent(page);
@@ -21,8 +21,8 @@ test('the map offers only what is built', async ({ page }) => {
   await toUndercurrent(page);
   await tap(page, 'Read the bulletin', 'Read the relay post', 'Look around');
   await expect(btn(page, 'The market')).toBeVisible();
-  await expect(page.getByText('PLACEHOLDER: Relay wall')).toBeVisible();
-  await expect(page.getByRole('button', { name: /relay wall|hideout/i })).toHaveCount(0);
+  await expect(btn(page, 'Relay wall')).toBeVisible();
+  await expect(page.getByRole('button', { name: /hideout/i })).toHaveCount(0);
   await expect(page.locator('[data-stage]')).toHaveAttribute('data-stage', '1');
   await expect(page.getByRole('main')).toBeFocused();
 });
@@ -122,3 +122,73 @@ test('Chapter 2 does not promise an ability that is not built', async ({ page })
   await expect(ability).toContainText('Not usable yet: still being made.');
   await expect(ability).not.toContainText('Available from Chapter 2');
 });
+
+test('the wall: stack by keyboard, read the list, pin the stacks', async ({ page }) => {
+  useKeyboard(page);
+  await toWall(page);
+  await activate(page, btn(page, 'Oru'));
+  await expect(btn(page, /Read the list/)).toHaveCount(0);
+  await tap(page, 'Ask about the paper', 'Say you will come back');
+  await activate(page, btn(page, 'The message slips'));
+  await expect(btn(page, 'Pin your stacks to the wall')).toHaveCount(0);
+  await stackSlips(page);
+  await expect(btn(page, 'Pin your stacks to the wall')).toHaveCount(0);
+  await page.reload();
+  await tap(page, 'Continue');
+  await expect(page.getByRole('group', { name: 'Slip 5', exact: true }).getByRole('button', { name: 'Right stack' })).toHaveAttribute('aria-pressed', 'true');
+  await tap(page, 'Step back', 'Oru', 'Read the list Oru is holding');
+  expect((await saved(page)).board.collected).toContain('ev.list');
+  await tap(page, 'Ask who they lost', 'Leave them be', 'The message slips', 'Pin your stacks to the wall');
+  expect((await saved(page)).rumour.intervened).toEqual(['wall']);
+  await expect(page.getByRole('region', { name: 'Conversation' })).toContainText('all one post');
+  await tap(page, 'Step back', 'Leave the wall');
+  await expect(stage(page)).toHaveAttribute('data-stage', '2');
+  await expect(page.getByRole('region', { name: /The rumour/ })).toContainText('it is all one post');
+});
+
+test('a wrong pin is pulled down and can be sorted again', async ({ page }) => {
+  await toWall(page);
+  await tap(page, 'The message slips');
+  await stackSlips(page, [3]);
+  await tap(page, 'Step back', 'Oru', 'Read the list Oru is holding', 'Ask who they lost', 'Leave them be', 'The message slips', 'Pin your stacks to the wall');
+  await expect(page.getByRole('status')).toContainText('isn’t a copy of that');
+  expect((await saved(page)).rumour.intervened).toEqual([]);
+  expect((await saved(page)).slips['slip.3']).toBeUndefined();
+  await page.getByRole('group', { name: 'Slip 3', exact: true }).getByRole('button', { name: 'Left stack' }).click();
+  await tap(page, 'Pin your stacks to the wall');
+  expect((await saved(page)).rumour.intervened).toEqual(['wall']);
+});
+
+test('wall then market and market then wall end at the same step', async ({ page }) => {
+  const wall = async () => {
+    await tap(page, 'Relay wall', 'The message slips');
+    await stackSlips(page);
+    await tap(page, 'Step back', 'Oru', 'Read the list Oru is holding', 'Leave them be', 'Leave the wall');
+  };
+  const market = () => tap(page, 'The market', 'The door recorder', 'Read the paper strip', 'Step back', 'Leave the market');
+  for (const order of [[wall, market], [market, wall]]) {
+    await page.evaluate(() => localStorage.clear()).catch(() => {});
+    await toUndercurrent(page);
+    await tap(page, 'Read the bulletin', 'Read the relay post', 'Look around');
+    for (const go of order) await go();
+    await expect(stage(page)).toHaveAttribute('data-stage', '3');
+  }
+});
+
+test('the wall can be played on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await toWall(page);
+  await tap(page, 'The message slips');
+  await stackSlips(page);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await tap(page, 'Step back', 'Oru');
+  await expect(btn(page, 'Leave the wall')).toBeVisible();
+});
+
+for (const [w, h] of [[1280, 720], [1600, 900]]) {
+  test(`at ${w}x${h} the wall’s places can be clicked`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await toWall(page);
+    for (const name of ['The message slips', 'Oru', 'Leave the wall']) await btn(page, name).click({ trial: true });
+  });
+}

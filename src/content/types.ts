@@ -62,6 +62,9 @@ export interface Chapter {
   /** The scene a chapter starts in, when no hotspot leads to it. */
   opening?: string;
   map?: MapText;
+  /** The message slips on the relay wall, and what is said when one is pinned in the wrong stack. */
+  slips?: { id: string; origin: string; text: string }[];
+  pinWrong?: string;
   evidence: EvidenceDef[];
   items: ItemDef[];
   claims: ClaimDef[];

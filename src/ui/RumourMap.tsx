@@ -4,7 +4,7 @@ import { Button } from './Button';
 import { EvidenceTray } from './EvidenceTray';
 import { Placeholder } from './Placeholder';
 
-const BUILT: LocationId[] = ['market'];
+const BUILT: LocationId[] = ['wall', 'market'];
 
 /** Three places, each with its own shape, under how far the rumour has got. */
 export function RumourMap({ onBoard }: { onBoard: () => void }) {

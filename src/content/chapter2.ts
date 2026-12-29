@@ -162,12 +162,78 @@ const nodes: Node[] = [
   },
 ];
 
+/** Six slips stand for every copy on the wall. Four come from Tam’s post, two quote the bulletin. */
+const slips = [
+  { id: 'slip.1', origin: 'tam', text: '“Door 12 closed by itself at 02:40. No alarm. They are testing the seals on us.”' },
+  { id: 'slip.2', origin: 'echo-record', text: '“ECHO says seals close only on alarm. So relax, apparently.”' },
+  { id: 'slip.3', origin: 'tam', text: '“door 12 shut itself!! no alarm. theyre testing the seals ON US”' },
+  { id: 'slip.4', origin: 'tam', text: '“Passing on: Door 12, 02:40, no alarm, testing the seals on us. LISTEN to the recording.”' },
+  { id: 'slip.5', origin: 'echo-record', text: '“From the bulletin: no pressure or air alarm is active. Keep corridors clear.”' },
+  { id: 'slip.6', origin: 'tam', text: '“My neighbour says Door 12 shut on its own and they are sealing us in tonight.”' },
+];
+
+const wallNodes: Node[] = [
+  {
+    id: 'oru', speaker: 'oru',
+    narration: { mixed: 'Someone broad stands close to the wall, two openings through their body. A folded sheet is held flat against them.' },
+    says: 'Everyone came down here about the door. I came about a piece of paper.',
+    choices: [
+      { id: 'oru.askPaper', label: { mixed: 'Ask about the paper' }, next: 'oru.first', unless: 'slips-placed', effects: [{ type: 'flag', flag: 'met-oru' }] },
+      { id: 'oru.readList', label: { mixed: 'Read the list Oru is holding' }, next: 'oru.list', requires: ['slips-placed'], unless: 'got-list',
+        effects: [...keep('ev.list'), { type: 'flag', flag: 'got-list' }, { type: 'flag', flag: 'met-oru' }, { type: 'done', location: 'wall' }] },
+      { id: 'oru.askWho', label: { mixed: 'Ask who they lost' }, next: 'oru.account', requires: ['got-list'], unless: 'got-oruAccount',
+        effects: [...keep('ev.oruAccount'), { type: 'flag', flag: 'got-oruAccount' }] },
+      { id: 'oru.leave', label: { mixed: 'Leave them be' }, next: null },
+    ],
+  },
+  {
+    id: 'oru.first', speaker: 'oru',
+    narration: { mixed: 'They do not unfold it.' },
+    says: 'Sort what is up there first. Then I will know you read a thing before you pass it on.',
+    choices: [{ id: 'oru.comeBack', label: { mixed: 'Say you will come back' }, next: null }],
+  },
+  {
+    id: 'oru.list', speaker: 'oru',
+    narration: { mixed: 'They unfold the sheet and hold it where you can read it. One line has been worn soft by a thumb: “Saar, I.”, on nights, Outpost bay.' },
+    says: 'I was told Ilen never worked out there. That is Ilen, on a paper somebody else wrote.',
+    choices: [
+      { id: 'oru.listAsk', label: { mixed: 'Ask who they lost' }, next: 'oru.account', unless: 'got-oruAccount',
+        effects: [...keep('ev.oruAccount'), { type: 'flag', flag: 'got-oruAccount' }] },
+      { id: 'oru.listLeave', label: { mixed: 'Leave them be' }, next: null },
+    ],
+  },
+  {
+    id: 'oru.account', speaker: 'oru',
+    narration: { mixed: 'They fold the sheet along its old crease.' },
+    says: 'My partner. Ilen grew things, and went out on nights. If you say the name anywhere, say it carefully. I don’t want it shouted by one side or explained away by the other.',
+    choices: [{ id: 'oru.accountLeave', label: { mixed: 'Leave them be' }, next: null }],
+  },
+  {
+    id: 'slips', speaker: 'narrator',
+    narration: { mixed: 'Six slips within reach stand for the whole wall. Put the ones that started in the same place into the same stack.' },
+    choices: [
+      { id: 'slips.pin', label: { mixed: 'Pin your stacks to the wall' }, next: 'slips.pinned', requires: ['slips-placed', 'got-list'], unless: 'pinned',
+        effects: [{ type: 'flag', flag: 'pinned' }, { type: 'intervene', location: 'wall' }] },
+      { id: 'slips.leave', label: { mixed: 'Step back' }, next: null },
+    ],
+  },
+  {
+    id: 'slips.pinned', speaker: 'narrator',
+    narration: { mixed: 'Your two stacks go up side by side. Somebody reads along the long one, then the short one. “So it’s all one post,” they say, and tell the person behind them.' },
+    choices: [{ id: 'slips.pinnedBack', label: { mixed: 'Step back' }, next: null }],
+  },
+];
+
 export const chapter2: Chapter = {
-  nodes: Object.fromEntries(nodes.map((n) => [n.id, n])),
+  slips,
+  pinWrong: '“That one isn’t a copy of that,” says somebody behind you, and pulls it down.',
+  nodes: Object.fromEntries([...nodes, ...wallNodes].map((n) => [n.id, n])),
   hotspots: [
     { id: 'tam', label: 'Tam', node: 'tam', revisit: 'tam', place: 'market' },
     { id: 'dessa', label: 'Dessa', node: 'dessa', revisit: 'dessa', place: 'market' },
     { id: 'recorder', label: 'The door recorder', node: 'recorder', revisit: 'recorder', place: 'market' },
+    { id: 'slips', label: 'The message slips', node: 'slips', revisit: 'slips', place: 'wall' },
+    { id: 'oru', label: 'Oru', node: 'oru', revisit: 'oru', place: 'wall' },
   ],
   opening: 'arrival',
   map: {
@@ -180,7 +246,13 @@ export const chapter2: Chapter = {
       4: { name: 'Surge', line: '“Wedge the door.”' },
     },
     places: {
-      wall: { name: 'Relay wall', about: 'A service shaft covered in lit message slips.', seen: 'You have been to the wall.' },
+      wall: { name: 'Relay wall', about: 'A service shaft covered in lit message slips.', seen: 'You have read the leaked list.', helped: 'People at the wall are saying it is all one post.',
+        looks: {
+          1: 'Slips hang in neat rows, all the way up the shaft.',
+          2: 'Slips overlap now. The bulletin is half buried under them.',
+          3: 'The bulletin has been painted over, and new slips go up on the paint.',
+          4: 'The bulletin is painted over, and slips go up faster than anyone reads them.',
+        } },
       market: { name: 'The market', about: 'Stalls under hanging lamps. Door 12 is at the far end.', seen: 'You have read the door recorder.', helped: 'Dessa is telling people what the strip shows.',
         looks: {
           1: 'Every lamp is lit. People buy, argue about prices, and glance at the door.',
@@ -203,6 +275,11 @@ export const chapter2: Chapter = {
       harmony: 'Stallholder.',
       frequency: 'Silenced friend.',
       witnesses: 'Claimant.' } },
+    { id: 'oru', name: 'Oru', knownWith: 'met-oru', description: {
+      mixed: 'Vesh. Stands by the wall with a folded sheet.',
+      harmony: 'Resident.',
+      frequency: 'Bereaved.',
+      witnesses: 'Next of kin.' } },
   ],
   claims: [
     { id: 'claim.sealTonight', text: 'People will be sealed in tonight' },
@@ -244,5 +321,15 @@ export const chapter2: Chapter = {
       title: { mixed: 'Tam’s account' },
       summary: { mixed: 'Saw Door 12 shut. No alarm.' },
       detail: 'Tam was crossing with a load when Door 12 came down. They say there was no horn and no lamps turning. It is one person, in one place, at one moment.' },
+    { id: 'ev.list', origin: 'shift-roster', originName: 'Shift roster, held by Oru',
+      bearsOn: { 'claim.empty': 'contradicts' },
+      title: { mixed: 'The leaked shift list' },
+      summary: { mixed: 'A night roster for the Outpost. It includes “Saar, I.”' },
+      detail: 'A shift roster for the Outpost, posted with no signature. It lists who was due on the night shift, and “Saar, I.” is among them. It can say who was rostered. It cannot say who was there.' },
+    { id: 'ev.oruAccount', origin: 'oru', originName: 'Oru',
+      bearsOn: { 'claim.empty': 'contradicts' },
+      title: { mixed: 'Oru’s account' },
+      summary: { mixed: 'Ilen worked nights in the Outpost.' },
+      detail: 'Oru says Ilen, their partner, worked nights in the Outpost, and that they were told Ilen never did. It is one family’s account.' },
   ],
 };

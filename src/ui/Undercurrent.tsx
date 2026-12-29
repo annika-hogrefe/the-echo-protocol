@@ -4,12 +4,14 @@ import { EvidenceTray } from './EvidenceTray';
 import { Market } from './Market';
 import { Placeholder } from './Placeholder';
 import { RumourMap } from './RumourMap';
+import { Wall } from './Wall';
 
 /** Chapter 2: the arrival, the map, and whichever place you are in. */
 export function Undercurrent({ onBoard }: { onBoard: () => void }) {
   const { state } = useGame();
   if (!state) return null;
   if (state.place === 'map') return <RumourMap onBoard={onBoard} />;
+  if (state.place === 'wall') return <Wall onBoard={onBoard} />;
   if (state.place === 'market') return <Market onBoard={onBoard} />;
   return (
     <div className="under">

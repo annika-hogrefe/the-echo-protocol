@@ -23,8 +23,11 @@ describe('chapter 2', () => {
   });
   it('counts the market only for reading the strip, and calms it only with the strip', () => {
     const doing = (type: string) => choices.filter((ch) => (ch.effects ?? []).some((f) => f.type === type)).map((ch) => ch.id);
-    expect(doing('done')).toEqual(['recorder.readStrip']);
-    expect(doing('intervene')).toEqual(['dessa.showStrip']);
+    const at = (type: string, location: string) =>
+      choices.filter((ch) => (ch.effects ?? []).some((f) => f.type === type && 'location' in f && f.location === location)).map((ch) => ch.id);
+    expect([at('done', 'market'), at('intervene', 'market')]).toEqual([['recorder.readStrip'], ['dessa.showStrip']]);
+    expect([at('done', 'wall'), at('intervene', 'wall')]).toEqual([['oru.readList'], ['slips.pin']]);
+    expect(doing('done').length + doing('intervene').length).toBeGreaterThanOrEqual(4);
   });
   it('has Dessa mention the shouting only once there is shouting', () => {
     const n = c.nodes['dessa.strip'];
@@ -55,4 +58,16 @@ describe('chapter 2', () => {
   });
   it('shows each market hotspot only in the market', () =>
     expect(c.hotspots.filter((h) => h.place === 'market').map((h) => h.id)).toEqual(['tam', 'dessa', 'recorder']));
+  it('has six slips from two origins', () => {
+    expect(c.slips).toHaveLength(6);
+    expect([...new Set(c.slips!.map((s) => s.origin))].sort()).toEqual(['echo-record', 'tam']);
+  });
+  it('gives the list to anyone who stacks the slips, and does not remark on who is missing', () => {
+    const read = c.nodes.oru.choices.find((ch) => ch.id === 'oru.readList')!;
+    expect(read.requires).toEqual(['slips-placed']);
+    const list = c.evidence.find((e) => e.id === 'ev.list')!;
+    const words = JSON.stringify([list, c.nodes['oru.list']]);
+    expect(words).toContain('Saar, I.');
+    expect(words).not.toMatch(/Ines|Teller|Bram|Tovi/);
+  });
 });

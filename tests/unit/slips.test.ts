@@ -22,7 +22,16 @@ describe('the slips', () => {
     expect(allPlaced(Object.keys(origins), missing)).toBe(false);
   });
   it('remembers where you put a slip, and lets you move it', () => {
-    const once = reducer(newGame('Rin', 'auditor'), { type: 'slip', id: 'slip.1', stack: 'a' }, []);
-    expect(reducer(once, { type: 'slip', id: 'slip.1', stack: 'b' }, []).slips).toEqual({ 'slip.1': 'b' });
+    const once = reducer(newGame('Rin', 'auditor'), { type: 'slip', id: 'slip.1', stack: 'a', total: 6 }, []);
+    expect(reducer(once, { type: 'slip', id: 'slip.1', stack: 'b', total: 6 }, []).slips).toEqual({ 'slip.1': 'b' });
+  });
+});
+
+describe('a slip pulled down', () => {
+  it('is loose again, and the wall remembers you have read them all', () => {
+    let s = newGame('Rin', 'auditor');
+    s = reducer(s, { type: 'slip', id: 'x', stack: 'a', total: 1 }, []);
+    s = reducer(s, { type: 'slip', id: 'x', stack: null, total: 1 }, []);
+    expect([s.slips, s.flags['slips-placed']]).toEqual([{}, true]);
   });
 });

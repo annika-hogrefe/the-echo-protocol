@@ -10,8 +10,9 @@ import sol from './characters/sol.svg';
 import splicer from './characters/splicer.svg';
 import dessa from './characters/dessa.svg';
 import tam from './characters/tam.svg';
+import oru from './characters/oru.svg';
 
-export type Who = ClassId | 'juno' | 'echo' | 'kai' | 'sol' | 'aria' | 'tam' | 'dessa';
+export type Who = ClassId | 'juno' | 'echo' | 'kai' | 'sol' | 'aria' | 'tam' | 'dessa' | 'oru';
 
 /** Every character file is drawn on the same sheet, feet at 0,0, so they keep their sizes side by side. */
 export const SHEET = { x: -300, y: -570, width: 600, height: 590 };
@@ -28,5 +29,6 @@ export const CHARACTERS: Record<Who, { url: string; box: string }> = {
   aria: { url: aria, box: '-136 -548 272 556' },
   tam: { url: tam, box: '-282 -308 567 316' },
   dessa: { url: dessa, box: '-229 -445 389 460' },
+  oru: { url: oru, box: '-200 -492 400 500' },
   echo: { url: echo, box: '-278 -560 552 573' },
 };

@@ -89,3 +89,17 @@ export async function toMarket(page: Page, cls = 'Auditor') {
   await toUndercurrent(page, cls);
   await tap(page, 'Read the bulletin', 'Read the relay post', 'Look around', 'The market');
 }
+
+export async function toWall(page: Page, cls = 'Auditor') {
+  await toUndercurrent(page, cls);
+  await tap(page, 'Read the bulletin', 'Read the relay post', 'Look around', 'Relay wall');
+}
+
+/** Slips 2 and 5 quote the bulletin; the rest are copies of the post. */
+export async function stackSlips(page: Page, wrong: number[] = []) {
+  for (const n of [1, 2, 3, 4, 5, 6]) {
+    const right = (n === 2 || n === 5) !== wrong.includes(n);
+    await activate(page, page.getByRole('group', { name: `Slip ${n}`, exact: true })
+      .getByRole('button', { name: right ? 'Right stack' : 'Left stack', exact: true }));
+  }
+}
