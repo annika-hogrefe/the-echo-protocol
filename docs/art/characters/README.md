@@ -14,4 +14,6 @@ Chosen by the creative director. The drawings the game uses are in `src/art/char
 | `aria.svg` | Broken authority |
 | `echo.svg` | Many eyes and speaking horns |
 
+**Chapter 2** (in `concepts-chapter-2/`, not yet in the game): Tam is concept A (the Yoke), Dessa C (the Shutter), Oru B (the Two Absences). Vesh share one trait: eyes one above the other.
+
 The art is drawn in code for this project; it contains no third-party images.
