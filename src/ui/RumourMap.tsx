@@ -8,7 +8,7 @@ export function RumourMap({ onBoard }: { onBoard: () => void }) {
   const { state, story, dispatch } = useGame();
   if (!state?.rumour || !story.map) return null;
   const stage = stageOf(state.rumour);
-  const { name, line } = story.map.stages[stage];
+  const { name, line, after } = story.map.stages[stage];
   const { counted, held } = state.rumour;
   // Help given at the floor cannot lower the stage, so it is said to be waiting for the next rise.
   const changed = [
@@ -20,7 +20,7 @@ export function RumourMap({ onBoard }: { onBoard: () => void }) {
       <header className="page-head"><h1>The Undercurrent</h1></header>
       <section className="rumour" data-stage={stage} aria-labelledby="rumour-title">
         <h2 id="rumour-title">The rumour: {name}</h2>
-        <p>{line}</p>
+        <p>{after && state.flags[after.flag] ? after.line : line}</p>
         {changed && <p>{changed}</p>}
         <p className="steps" aria-hidden="true">{[1, 2, 3, 4].map((i) => <i key={i} className={i <= stage ? 'on' : undefined} />)}</p>
         <p className="muted">Step {stage} of 4. It moves only when you leave a place.</p>

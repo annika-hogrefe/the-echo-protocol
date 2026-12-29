@@ -111,7 +111,7 @@ export async function toHideout(page: Page, cls = 'Auditor') {
 }
 
 /** A save already standing at the door, so a test need not walk all three places first. */
-export async function loadDoor(page: Page, { held = [] as string[], collected = ['ev.relayPost', 'ev.bulletin', 'ev.strip', 'ev.slip', 'ev.list', 'ev.tamAccount'], flags = {} as Record<string, true> } = {}) {
+export async function loadDoor(page: Page, { held = [] as string[], collected = ['ev.relayPost', 'ev.bulletin', 'ev.strip', 'ev.slip', 'ev.list', 'ev.tamAccount'], flags = (held.includes('hideout') ? { 'kai-pulled': true } : {}) as Record<string, true> } = {}) {
   const state = {
     ...newGame('Rin', 'auditor'), chapter: 2, place: 'door', flags: { 'chapter1-done': true, ...flags },
     board: { ...newGame('Rin', 'auditor').board, collected },

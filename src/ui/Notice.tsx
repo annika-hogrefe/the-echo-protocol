@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { view } from '../engine/lens';
 import { canPost, GIVEN, originsPinned, ready, SORTED, type Heading, type Names, type StatementId } from '../engine/notice';
 import type { Lens } from '../engine/types';
@@ -113,6 +113,10 @@ function LookAgain() {
   const [doc, setDoc] = useState(documents[0]?.id);
   const [other, setOther] = useState<Lens>(others[0]);
   const look = state!.notice!.look;
+  // Taking the look removes the button, so focus moves to what it opened. Not on a reload.
+  const readings = useRef<HTMLDivElement>(null);
+  const taken = useRef(false);
+  useEffect(() => { if (look && taken.current) readings.current?.focus(); }, [look]);
   const reading = (id: string, through: Lens, heading: string) => {
     const e = story.evidence.find((x) => x.id === id)!;
     return (
@@ -128,7 +132,7 @@ function LookAgain() {
     <section className="look" aria-labelledby="look-title">
       <h2 id="look-title">Look again</h2>
       {look ? (
-        <div className="readings">
+        <div className="readings" ref={readings} tabIndex={-1}>
           {reading(look.evidenceId, lens, 'As you read it')}
           {reading(look.evidenceId, look.lens, `Through ${VIEWS[look.lens]}`)}
         </div>
@@ -145,7 +149,7 @@ function LookAgain() {
               <label key={l}><input type="radio" name="look-view" checked={other === l} onChange={() => setOther(l)} />{VIEWS[l]}</label>
             ))}
           </div>
-          {doc && <Button onClick={() => dispatch({ type: 'notice/look', evidenceId: doc, lens: other })}>Read it that way</Button>}
+          {doc && <Button onClick={() => { taken.current = true; dispatch({ type: 'notice/look', evidenceId: doc, lens: other }); }}>Read it that way</Button>}
         </>
       )}
     </section>

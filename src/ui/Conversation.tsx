@@ -26,7 +26,7 @@ export function Conversation() {
   const open = node.choices.filter((c) => isOpen(c, state));
 
   const now = state.rumour ? node.atStage?.[stageOf(state.rumour)] : undefined;
-  const says = now?.says ?? node.says;
+  const says = (now?.after && state.flags[now.after.flag] ? now.after.says : now?.says) ?? node.says;
   // One passage at a time, each written over the last: the scene first, then what is said.
   const passages = [
     { text: view(now?.narration ?? node.narration, lens), said: false },

@@ -10,5 +10,7 @@ export function pin(origins: Record<string, string>, at: Record<string, Stack>):
   const like = (id: string) => ids.filter((o) => at[o] === at[id] && origins[o] === origins[id]).length;
   const stacked = (id: string) => ids.filter((o) => at[o] === at[id]).length;
   const outnumbered = ids.find((id) => like(id) * 2 < stacked(id));
-  return { ok: false, wrong: outnumbered ?? [...ids].sort((x, y) => like(x) - like(y))[0] };
+  // Otherwise the least-supported slip, but never one whose whole stack shares its origin.
+  const mixed = ids.filter((id) => like(id) < stacked(id));
+  return { ok: false, wrong: outnumbered ?? mixed.sort((x, y) => like(x) - like(y))[0] };
 }

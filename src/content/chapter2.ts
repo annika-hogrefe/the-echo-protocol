@@ -51,7 +51,8 @@ const nodes: Node[] = [
     narration: { mixed: 'A night porter stands with a yoke across their shoulders, four parcels swinging from it. They do not put it down to talk.' },
     says: 'New off the lift? You’ll have seen it already, then. Everyone has. Door 12, shut by itself.',
     atStage: {
-      2: { says: 'It’s going round with a recording on it now. A voice, shouting. I didn’t hear any voice.' },
+      2: { says: 'It’s going round with a recording on it now. A voice, shouting. I didn’t hear any voice.',
+        after: { flag: 'kai-pulled', says: 'There was a recording going round with it. That’s been taken down. People still talk as if they can hear it.' } },
       3: { says: 'Third shift tonight, they’re saying. They seal us. I never wrote tonight. I never wrote anything about tonight.' },
       4: { says: 'They want the door wedged. With what? With my frames? I never wrote tonight.' },
     },
@@ -312,11 +313,11 @@ const hideoutNodes: Node[] = [
   },
   {
     id: 'kai', speaker: 'kai',
-    narration: { mixed: 'KAI sits among screens taken out of other things. He does not get up.' },
+    narration: { mixed: 'KAI sits among screens taken out of other things. On the nearest, a voice message sits paused partway. He does not get up.' },
     says: 'You’ve come about the recording. Everyone who finds this hole has.',
     atStage: {
-      3: { narration: { mixed: 'KAI has stopped smiling.' }, says: 'Third shift tonight, they’re saying. I didn’t say tonight.' },
-      4: { narration: { mixed: 'KAI is putting screens in a crate and does not stop.' }, says: 'They’re carrying frames to the door. I didn’t ask for that.' },
+      3: { narration: { mixed: 'KAI has stopped smiling. A voice message sits paused partway on the nearest screen.' }, says: 'Third shift tonight, they’re saying. I didn’t say tonight.' },
+      4: { narration: { mixed: 'KAI is putting screens in a crate and does not stop. One, with a voice message paused partway, is still plugged in.' }, says: 'They’re carrying frames to the door. I didn’t ask for that.' },
     },
     choices: [
       { id: 'kai.askPaused', label: { mixed: 'Ask about the paused message' }, next: 'kai.paused', effects: [metKai] },
@@ -402,7 +403,8 @@ export const chapter2: Chapter = {
     held: 'The next rise will not take hold.',
     stages: {
       1: { name: 'Murmur', line: '“A door shut by itself.”' },
-      2: { name: 'Talk', line: 'The post is going round with a recording attached.' },
+      2: { name: 'Talk', line: 'The post is going round with a recording attached.',
+        after: { flag: 'kai-pulled', line: 'The post is still going round. The recording is gone from it.' } },
       3: { name: 'Alarm', line: '“Third shift tonight, they seal us.”' },
       4: { name: 'Surge', line: '“Wedge the door.”' },
     },
@@ -468,6 +470,14 @@ export const chapter2: Chapter = {
       noFault: { text: 'No pressure or air alarm is active', from: 'bulletin' },
       onlyAlarm: { text: 'Seals close only on alarm', from: 'bulletin' },
     },
+    audio: {
+      playing: 'Someone near the back plays the recording again: “They’re closing it, get back.”',
+      pulled: 'Nobody at the door has the recording to play.',
+    },
+    stall: {
+      saved: 'At the end of the row, the Vesh trader’s stall still has its goods.',
+      emptied: 'At the end of the row, the Vesh trader’s stall is being emptied.',
+    },
     insufficient: 'What we have does not show why the door shut, or what happens tonight.',
     names: { none: 'Print no names', ilen: 'Print Ilen’s name only', all: 'Print the whole list' },
   },
@@ -477,11 +487,11 @@ export const chapter2: Chapter = {
       shut: 'The stalls stay shut. Nobody is hurt, and nobody is selling. The crowd goes home by degrees, still arguing.',
       rush: 'The crowd rushes the door. A trader is hurt and two stalls are wrecked. The door does not move.',
     },
-    overreach: 'This says more than your pins could carry. It holds for tonight. People are keeping copies of it.',
+    overreach: 'Said with more certainty than your pins could carry. It holds for tonight, and people are keeping copies:',
     tam: 'Some read your notice to mean the porter made it up. Tam is shouted off the passage, and Frequency remembers who did it.',
     all: 'Oru has their proof. Other families learn theirs from a door, among strangers.',
     nothing: 'You gave them no answer, and nothing you wrote is untrue. Some of them leave unsatisfied.',
-    ilen: 'Oru reads the one name, then reads it again. It is public now, as they asked. They find you by the door.',
+    ilen: 'Oru reads the one name, then reads it again. It is public now. They find you by the door.',
     oru: 'There was a second. Tovi. Nine, visiting on a school rest day. No work list would have a child on it.',
     sol: 'You are comparing copies. Would you like to see what they were copied from?',
   },

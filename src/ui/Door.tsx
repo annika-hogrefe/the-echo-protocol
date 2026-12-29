@@ -19,6 +19,9 @@ export function Door({ onBoard }: { onBoard: () => void }) {
       {state.notice.result ? <><Posted /><Aftermath onBoard={onBoard} /></> : (
         <>
           <p>{story.door.arrive[stage]}</p>
+          <p>{state.flags['kai-pulled'] ? story.door.audio.pulled : story.door.audio.playing}</p>
+          {/* Unhelped, the stall is only touched once the talk has turned to alarm. */}
+          {state.rumour.held.includes('market') ? <p>{story.door.stall.saved}</p> : stage >= 3 && <p>{story.door.stall.emptied}</p>}
           <Notice />
         </>
       )}

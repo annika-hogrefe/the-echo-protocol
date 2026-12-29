@@ -33,7 +33,12 @@ export interface Node {
   /** Spoken aloud, so it is the same in every lens. */
   says?: string;
   /** What changes once the rumour has reached a stage. Spoken lines still never change with the lens. */
-  atStage?: Partial<Record<Stage, { narration?: Variant<string>; says?: string }>>;
+  atStage?: Partial<Record<Stage, {
+    narration?: Variant<string>;
+    says?: string;
+    /** Said instead once something you did has changed things. */
+    after?: { flag: string; says: string };
+  }>>;
   still?: boolean;
   choices: Choice[];
 }
@@ -53,7 +58,7 @@ export interface MapText {
   /** What changed: said when the rumour has risen, and when help will stop its next rise. */
   grown: string;
   held: string;
-  stages: Record<Stage, { name: string; line: string }>;
+  stages: Record<Stage, { name: string; line: string; after?: { flag: string; line: string } }>;
   places: Record<LocationId, { name: string; about: string; seen: string; helped?: string; looks?: Record<Stage, string> }>;
 }
 /** Words at Door 12. */
@@ -61,6 +66,9 @@ export interface DoorText {
   arrive: Record<Stage, string>;
   statements: Record<Exclude<StatementId, 'insufficient'>, { text: string; from: 'rumour' | 'bulletin' }>;
   insufficient: string;
+  /** What your help changed, seen at the door. */
+  audio: { playing: string; pulled: string };
+  stall: { saved: string; emptied: string };
   names: Record<Names, string>;
 }
 /** What follows the notice. */

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { overreached, postsOf } from '../engine/notice';
 import { useGame } from '../state/GameProvider';
 import { Button } from './Button';
+import { HEADINGS } from './Door';
 import { Figure } from './Figure';
 
 /** What your notice did, and only now which lines said more than you could show. */
@@ -23,7 +24,9 @@ export function Aftermath({ onBoard }: { onBoard: () => void }) {
         {over.length > 0 && (
           <div>
             <p>{text.overreach}</p>
-            <ul>{over.map((id) => <li key={id}>{id === 'insufficient' ? null : story.door!.statements[id].text}</li>)}</ul>
+            <ul>{posts.filter((p) => over.includes(p.statement)).map((p) => (
+              <li key={p.statement}>{HEADINGS[p.heading]}: {p.statement !== 'insufficient' && story.door!.statements[p.statement].text}</li>
+            ))}</ul>
           </div>
         )}
         {tam && <p>{text.tam}</p>}

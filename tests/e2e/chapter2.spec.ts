@@ -433,6 +433,7 @@ test('one document can be read through one other view, once', async ({ page }) =
   await look.getByRole('button', { name: 'Read it that way' }).click();
   await expect(look).toContainText('2489-130: [not found]');
   await expect(look).toContainText('No pressure or air alarm is active.');
+  await expect(look.locator('.readings')).toBeFocused();
   await expect(look.getByRole('button')).toHaveCount(0);
   await page.reload();
   await tap(page, 'Continue');
@@ -475,7 +476,7 @@ async function confirmClosed(page: import('@playwright/test').Page, pin: string)
 test('a notice that stands, after two places were calmed, leaves an uneasy quiet', async ({ page }) => {
   await loadDoor(page, { held: ['market', 'hideout'] });
   await confirmClosed(page, 'Recorder strip');
-  await expect(page.getByText(/says more than your pins/)).toHaveCount(0);
+  await expect(page.getByText(/than your pins/)).toHaveCount(0);
   await post(page).click();
   await expect(after(page)).toContainText('go back to what they were doing');
   await expect(after(page)).toBeFocused();
@@ -485,11 +486,11 @@ test('a notice that stands, after two places were calmed, leaves an uneasy quiet
 test('a definite claim resting on the post alone is named only afterwards', async ({ page }) => {
   await loadDoor(page, { held: ['market'] });
   await confirmClosed(page, 'The relay post');
-  await expect(page.getByRole('main')).not.toContainText('pins could carry');
+  await expect(page.getByRole('main')).not.toContainText('your pins could carry');
   await post(page).click();
   await expect(after(page)).toContainText('The stalls stay shut');
-  await expect(after(page)).toContainText('says more than your pins could carry');
-  await expect(after(page)).toContainText('Door 12 closed by itself');
+  await expect(after(page)).toContainText('more certainty than your pins could carry');
+  await expect(after(page).getByRole('listitem')).toHaveText('Confirmed: Door 12 closed by itself');
 });
 
 test('saying you do not know, with a crowd at its height, ends in a rush and no falsehood', async ({ page }) => {
@@ -542,4 +543,35 @@ test('the chapter ends on SOL, keeps the board open and says what is not made ye
   await expect(after(page)).toContainText('rushes the door');
   await tap(page, 'Open the evidence board');
   await expect(page.getByRole('group', { name: 'People will be sealed in tonight', exact: true })).toBeVisible();
+});
+
+test('KAI’s paused message is on screen before anyone asks about it', async ({ page }) => {
+  await toHideout(page);
+  await tap(page, 'KAI');
+  await expect(page.getByRole('region', { name: 'Conversation' })).toContainText('voice message sits paused');
+});
+
+for (const [held, said, not] of [
+  [['hideout', 'market'], ['Nobody at the door has the recording to play', 'still has its goods'], ['plays the recording', 'being emptied']],
+  [[], ['plays the recording', 'being emptied'], ['has the recording to play', 'still has its goods']],
+] as const) {
+  test(`the door shows what your help did (${held.length ? 'helped' : 'no help'})`, async ({ page }) => {
+    await loadDoor(page, { held: [...held] });
+    for (const text of said) await expect(page.getByRole('main')).toContainText(text);
+    for (const text of not) await expect(page.getByRole('main')).not.toContainText(text);
+  });
+}
+
+test('once KAI has pulled the audio, nobody talks as if it is still going round', async ({ page }) => {
+  await loadDice(page, 18);
+  await toHideout(page);
+  await listen(page);
+  await tap(page, 'KAI', /Ask him to pull the audio/, 'Roll');
+  await page.getByTestId('dice').getByRole('button', { name: 'Continue' }).click();
+  await tap(page, 'Step back', 'Leave the hideout');
+  await expect(page.getByRole('region', { name: /The rumour/ })).toContainText('The recording is gone from it.');
+  await expect(page.getByRole('main')).not.toContainText('with a recording attached');
+  await tap(page, 'The market', 'Tam');
+  await tap(page, 'Go on');
+  await expect(page.getByRole('region', { name: 'Conversation' })).toContainText('That’s been taken down');
 });

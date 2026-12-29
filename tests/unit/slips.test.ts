@@ -35,3 +35,18 @@ describe('a slip pulled down', () => {
     expect([s.slips, s.flags['slips-placed']]).toEqual([{}, true]);
   });
 });
+
+describe('every wrong arrangement', () => {
+  it('pulls down a slip that really does share its stack with another origin', () => {
+    const ids = Object.keys(origins) as (keyof typeof origins)[];
+    for (let n = 0; n < 64; n++) {
+      const at = Object.fromEntries(ids.map((id, i) => [id, (n >> i) & 1 ? 'a' : 'b'])) as Record<string, 'a' | 'b'>;
+      const out = pin(origins, at);
+      if (out.ok) continue;
+      const stack = ids.filter((id) => at[id] === at[out.wrong]);
+      const mixed = stack.some((id) => origins[id] !== origins[out.wrong as keyof typeof origins]);
+      // Two tidy stacks of one origin cannot happen with two stacks, so there is always a mixed one.
+      expect(mixed, `${JSON.stringify(at)} pulled ${out.wrong}`).toBe(true);
+    }
+  });
+});
