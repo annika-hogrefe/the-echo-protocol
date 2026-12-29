@@ -3,7 +3,7 @@ import * as boardRules from '../engine/board';
 import type { Board, EvidenceFacts, PersonRole, Rating, Relation } from '../engine/board';
 import { better, type CheckResult } from '../engine/checks';
 import { clampReputation } from '../engine/lens';
-import { intervene, leave, markDone, type LocationId, type Rumour } from '../engine/rumour';
+import { emptyRumour, intervene, leave, markDone, type LocationId, type Rumour } from '../engine/rumour';
 import type { ClassId, Effect, Faction } from '../engine/types';
 
 export interface GameState {
@@ -42,6 +42,7 @@ export type Action =
   | { type: 'open'; nodeId: string | null }
   | { type: 'travel'; place: string }
   | { type: 'leave'; location: LocationId }
+  | { type: 'nextChapter' }
   | { type: 'board/examine'; evidenceId: string }
   | { type: 'board/link'; evidenceId: string; claimId: string; relation: Relation }
   | { type: 'board/connect'; personId: string; evidenceId: string; role: PersonRole }
@@ -73,6 +74,8 @@ function applyEffect(s: GameState, e: Effect): GameState {
       return { ...s, board: boardRules.examine(s.board, e.evidenceId) };
     case 'item':
       return s.inventory.includes(e.itemId) ? s : { ...s, inventory: [...s.inventory, e.itemId] };
+    case 'go':
+      return { ...s, place: e.place };
     case 'done':
       return s.rumour ? { ...s, rumour: markDone(s.rumour, e.location) } : s;
     case 'intervene':
@@ -111,6 +114,9 @@ export function reducer(state: GameState, action: Action, facts: EvidenceFacts[]
       return { ...state, place: action.place, nodeId: null };
     case 'leave':
       return state.rumour ? { ...state, rumour: leave(state.rumour, action.location), place: 'map', nodeId: null } : state;
+    case 'nextChapter':
+      if (state.chapter !== 1 || !state.flags['chapter1-done']) return state;
+      return { ...state, chapter: 2, rumour: emptyRumour(), place: 'arrival', nodeId: 'arrival', lastCheck: null };
     case 'board/examine':
       return { ...state, board: boardRules.examine(state.board, action.evidenceId) };
     case 'board/link':

@@ -17,7 +17,7 @@ export function Spine({ view, go }: { view: View; go: (v: View) => void }) {
     <header className="system">
       <span className="readout">NOVA-9 / Investigator {state.name}</span>
       <nav className="spine" aria-label="Sections">
-        {tab('atrium', <><span className="long">The </span>Atrium</>, <Map aria-hidden />)}
+        {tab('atrium', <><span className="long">The </span>{state.chapter === 2 ? 'Undercurrent' : 'Atrium'}</>, <Map aria-hidden />)}
         {/* A roll on screen has to be finished before leaving it. */}
         {!busy && (
           <Button className="utility" aria-current={view === 'dossier' ? 'page' : undefined} onClick={() => go('dossier')}>

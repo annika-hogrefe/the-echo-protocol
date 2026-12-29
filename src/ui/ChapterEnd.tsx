@@ -4,6 +4,7 @@ import type { Lens } from '../engine/types';
 import { useGame } from '../state/GameProvider';
 import { ErratumSlip } from './board/Errata';
 import { ratingName } from './board/labels';
+import { Button } from './Button';
 import { Footage } from './Footage';
 
 function Sheet({ page, lens, when }: { page: FrontPage; lens: Lens; when: string }) {
@@ -23,7 +24,7 @@ function Sheet({ page, lens, when }: { page: FrontPage; lens: Lens; when: string
 }
 
 export function ChapterEnd() {
-  const { state, lens, story, saveFailed } = useGame();
+  const { state, lens, story, saveFailed, dispatch } = useGame();
   if (!state) return null;
   const first = story.frontPages!.mixed;
   const second = view(story.frontPages!, lens);
@@ -45,7 +46,10 @@ export function ChapterEnd() {
           : <p>No erratum was printed this chapter. Your positions are still yours to reconsider.</p>}
         <h2>Where you stand</h2>
         <ul>{story.claims.map((c) => <li key={c.id}>{c.text}: {ratingName(ratings[c.id]?.rating ?? 'unproven')}</li>)}</ul>
-        <p>Chapter 2, in the Undercurrent, is still being made. {!saveFailed && 'Your progress is saved.'}</p>
+        {!saveFailed && <p>Your progress is saved.</p>}
+        <div className="row">
+          <Button className="primary" onClick={() => dispatch({ type: 'nextChapter' })}>Go down to the Undercurrent</Button>
+        </div>
       </section>
     </div>
   );

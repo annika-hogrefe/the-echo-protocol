@@ -77,3 +77,10 @@ export async function toAccount(page: Page, cls = 'Auditor') {
   await newItems(page);
   await askIlen(page);
 }
+
+export async function toUndercurrent(page: Page, cls = 'Auditor') {
+  await toAccount(page, cls);
+  await chooseAccount(page, 'harmony');
+  await finish(page);
+  await tap(page, 'Go down to the Undercurrent');
+}

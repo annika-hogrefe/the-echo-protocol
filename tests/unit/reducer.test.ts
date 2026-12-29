@@ -61,3 +61,16 @@ describe('game state', () => {
     expect(run({ ...start(), secondLooks: 3 }, ...revise).secondLooks).toBe(3);
   });
 });
+
+describe('going on to Chapter 2', () => {
+  const done = () => run(start(), { type: 'choose', choiceId: 'end', next: null, effects: [{ type: 'flag', flag: 'chapter1-done' }] });
+  it('waits for Chapter 1 to be finished', () => expect(run(start(), { type: 'nextChapter' })).toEqual(start()));
+  it('starts the arrival, carrying everything, and only once', () => {
+    const before = done();
+    const s = run(before, { type: 'nextChapter' });
+    expect(s).toEqual({ ...before, chapter: 2, place: 'arrival', nodeId: 'arrival',
+      rumour: { done: [], intervened: [], counted: [], held: [], atDoor: false } });
+    const later = { ...s, place: 'map', nodeId: null };
+    expect(run(later, { type: 'nextChapter' })).toEqual(later);
+  });
+});

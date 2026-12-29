@@ -3,7 +3,7 @@ import type { Chapter } from './types';
 export function validate(c: Chapter): string[] {
   const problems: string[] = [];
   const evidence = new Set(c.evidence.map((e) => e.id));
-  const roots = [...(c.account ? [c.account] : []), ...c.hotspots.flatMap((h) => [h.node, h.revisit])];
+  const roots = [...[c.account, c.opening].filter((x) => x !== undefined), ...c.hotspots.flatMap((h) => [h.node, h.revisit])];
   const seen = new Set<string>();
   const queue = [...roots];
 
@@ -38,7 +38,7 @@ export function validate(c: Chapter): string[] {
 
 /** Words the player can read. Identifiers are not counted. */
 export function wordCount(c: Chapter): number {
-  const skip = new Set(['id', 'next', 'speaker', 'node', 'revisit', 'account', 'requires', 'unless', 'effects',
+  const skip = new Set(['id', 'next', 'speaker', 'node', 'revisit', 'account', 'opening', 'requires', 'unless', 'effects',
     'bearsOn', 'knownWith', 'origin', 'attribute', 'claimId', 'type']);
   const count = (v: unknown, key = ''): number => {
     if (skip.has(key)) return 0;

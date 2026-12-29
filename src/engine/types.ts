@@ -13,5 +13,6 @@ export type Effect =
   | { type: 'collect'; evidenceId: string }
   | { type: 'examine'; evidenceId: string }
   | { type: 'item'; itemId: string }
+  | { type: 'go'; place: string }
   | { type: 'done'; location: LocationId }
   | { type: 'intervene'; location: LocationId };

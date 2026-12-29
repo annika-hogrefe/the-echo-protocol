@@ -412,3 +412,25 @@ button.slot { animation: arrive .8s ease-out; }
   .spine .cap::first-letter { text-transform: uppercase; }
   .spine .tokens { margin-left: auto; }
 }
+
+/* The Undercurrent. One column; the evidence tray stays in the flow here, whatever the window. */
+.under { display: grid; gap: var(--s5); width: min(100%, 900px); margin-inline: auto; }
+.under .page-head { margin-bottom: 0; }
+.under .under-art { min-height: 220px; }
+.under .tray { position: static; width: auto; border-top: var(--line); padding-top: var(--s3); }
+.under .tray ul { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.rumour { display: grid; gap: var(--s2); }
+.steps { display: flex; gap: var(--s1); }
+.steps i { width: 48px; height: 8px; border: 1px solid var(--muted-blue); }
+.steps i.on { background: var(--accent); border-color: var(--accent); }
+/* A tall shaft, a wide low deck, a crooked crawl space. */
+.places { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 3fr); gap: var(--s4); align-items: end; }
+.place { display: grid; gap: var(--s2); align-content: end; justify-items: center; text-align: center; padding: var(--s4) var(--s3); background: var(--panel); border-top: 2px solid var(--muted-blue); }
+.place .placeholder { border: 0; background: none; padding: 0; }
+.place-wall { min-height: 320px; }
+.place-market { min-height: 200px; border-top-color: var(--accent); }
+.place-hideout { min-height: 250px; clip-path: polygon(0 12%, 58% 0, 64% 9%, 100% 4%, 100% 100%, 0 100%); }
+@media (max-width: 560px) {
+  .places { grid-template-columns: minmax(0, 1fr); }
+  .place-wall, .place-market, .place-hideout { min-height: 140px; }
+}

@@ -9,6 +9,7 @@ import { Cover, CreateCharacter } from './Cover';
 import { Dossier } from './Dossier';
 import { listenForSound, play } from './sound';
 import { Spine, type View } from './Spine';
+import { Undercurrent } from './Undercurrent';
 
 function Game() {
   const { state, lens, saved, saveFailed, start, resume, calm } = useGame();
@@ -27,12 +28,13 @@ function Game() {
 
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
+  const place = state?.place;
   useEffect(() => {
     window.scrollTo(0, 0);
     // A new screen takes focus, but not the very first paint.
     if (first.current) first.current = false;
     else main.current?.focus();
-  }, [view, done]);
+  }, [view, done, place]);
 
   return (
     <div className="root" data-lens={view === 'cover' || view === 'create' ? 'mixed' : lens} data-steady={calm}>
@@ -42,7 +44,8 @@ function Game() {
         {view === 'cover' && <Cover canResume={canResume} onNew={() => setView('create')}
           onResume={() => { if (state || resume()) setView('atrium'); }} />}
         {view === 'create' && <CreateCharacter onStart={(n, c) => { start(n, c); setView('atrium'); }} />}
-        {view === 'atrium' && state && (done ? <ChapterEnd /> : <Atrium onBoard={() => setView('board')} />)}
+        {view === 'atrium' && state && (state.chapter === 2 ? <Undercurrent onBoard={() => setView('board')} />
+          : done ? <ChapterEnd /> : <Atrium onBoard={() => setView('board')} />)}
         {view === 'dossier' && state && <Dossier />}
         {view === 'board' && state && <Board onDone={() => setView('atrium')} />}
         {view === 'errata' && state && <Errata />}

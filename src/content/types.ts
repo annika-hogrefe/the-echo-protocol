@@ -1,5 +1,6 @@
 import type { EvidenceFacts } from '../engine/board';
 import type { Variant } from '../engine/lens';
+import type { LocationId, Stage } from '../engine/rumour';
 import type { Attribute, Effect } from '../engine/types';
 
 export interface Outcome { next: string | null; effects: Effect[] }
@@ -42,10 +43,18 @@ export interface ClaimDef { id: string; text: string }
 export interface Person { id: string; name: string; knownWith?: string; description: Variant<string> }
 export interface Hotspot { id: string; label: string; node: string; revisit: string }
 export interface FrontPage { masthead: string; headline: string; standfirst: string; has: string; omits: string }
+/** Words on the Undercurrent map. */
+export interface MapText {
+  stages: Record<Stage, { name: string; line: string }>;
+  places: Record<LocationId, { name: string; about: string; seen: string }>;
+}
 export interface Chapter {
   nodes: Record<string, Node>;
   hotspots: Hotspot[];
   account?: string;
+  /** The scene a chapter starts in, when no hotspot leads to it. */
+  opening?: string;
+  map?: MapText;
   evidence: EvidenceDef[];
   items: ItemDef[];
   claims: ClaimDef[];
