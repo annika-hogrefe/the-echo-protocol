@@ -109,9 +109,13 @@ const nodes: Node[] = [
   {
     id: 'dessa.strip', speaker: 'dessa',
     narration: { mixed: 'Dessa runs a thumb along the flat line, then finds the single mark.' },
-    says: 'One shut. The pressure never moved. So it’s a door, not a breach. All right. I’ll say that to the ones shouting at the end stall, and mine stays up.',
+    says: 'One shut. The pressure never moved. So it’s a door, not a breach. All right. I’ll say that to anyone who starts pointing at the end stall, and mine stays up.',
+    atStage: {
+      3: { says: 'One shut. The pressure never moved. So it’s a door, not a breach. All right. I’ll say that to the ones shouting at the end stall, and mine stays up.' },
+      4: { says: 'One shut. The pressure never moved. So it’s a door, not a breach. All right. I’ll say that to the ones shouting at the end stall, and mine stays up.' },
+    },
     choices: [
-      { id: 'dessa.askFirst', label: { mixed: 'Ask who shut first' }, next: 'dessa.first' },
+      { id: 'dessa.askFirst', label: { mixed: 'Ask about their own shutter' }, next: 'dessa.first' },
       { id: 'dessa.stripBack', label: { mixed: 'Leave them to it' }, next: null },
     ],
   },
@@ -164,6 +168,8 @@ export const chapter2: Chapter = {
   ],
   opening: 'arrival',
   map: {
+    grown: 'It has grown since you arrived.',
+    held: 'The next rise will not take hold.',
     stages: {
       1: { name: 'Murmur', line: '“A door shut by itself.”' },
       2: { name: 'Talk', line: 'The post is going round with a recording attached.' },
@@ -172,7 +178,7 @@ export const chapter2: Chapter = {
     },
     places: {
       wall: { name: 'Relay wall', about: 'A service shaft covered in lit message slips.', seen: 'You have been to the wall.' },
-      market: { name: 'The market', about: 'Stalls under hanging lamps. Door 12 is at the far end.', seen: 'You have read the door recorder.',
+      market: { name: 'The market', about: 'Stalls under hanging lamps. Door 12 is at the far end.', seen: 'You have read the door recorder.', helped: 'Dessa is telling people what the strip shows.',
         looks: {
           1: 'Every lamp is lit. People buy, argue about prices, and glance at the door.',
           2: 'A queue has formed at the filter stall, and it is not moving.',
@@ -233,7 +239,7 @@ export const chapter2: Chapter = {
     { id: 'ev.tamAccount', origin: 'tam', originName: 'Tam, night porter',
       bearsOn: { 'claim.sealTonight': 'supports' },
       title: { mixed: 'Tam’s account' },
-      summary: { mixed: 'Saw Door 12 shut. Heard nothing.' },
-      detail: 'Tam was crossing with a load when Door 12 came down. They heard the door and nothing else. They also wrote the relay post, so this is the same witness a second time, not a second witness.' },
+      summary: { mixed: 'Saw Door 12 shut. No alarm.' },
+      detail: 'Tam was crossing with a load when Door 12 came down. They say there was no horn and no lamps turning. They also wrote the relay post, so this is the same witness a second time, not a second witness.' },
   ],
 };

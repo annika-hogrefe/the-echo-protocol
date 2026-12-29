@@ -47,8 +47,11 @@ export interface Hotspot { id: string; label: string; node: string; revisit: str
 export interface FrontPage { masthead: string; headline: string; standfirst: string; has: string; omits: string }
 /** Words on the Undercurrent map. */
 export interface MapText {
+  /** What changed: said when the rumour has risen, and when help will stop its next rise. */
+  grown: string;
+  held: string;
   stages: Record<Stage, { name: string; line: string }>;
-  places: Record<LocationId, { name: string; about: string; seen: string; looks?: Record<Stage, string> }>;
+  places: Record<LocationId, { name: string; about: string; seen: string; helped?: string; looks?: Record<Stage, string> }>;
 }
 export interface Chapter {
   nodes: Record<string, Node>;

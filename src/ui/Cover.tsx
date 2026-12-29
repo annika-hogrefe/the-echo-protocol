@@ -75,7 +75,7 @@ export function CreateCharacter({ onStart }: { onStart: (name: string, classId: 
               {Object.entries(CLASSES[id]).map(([k, v]) => <span key={k}>{k} <b>{v > 0 ? `+${v}` : v < 0 ? `−${-v}` : 0}</b></span>)}
             </span>
             <span>Strongest: {cap(edge(id, 1))}, {ATTRIBUTES[edge(id, 1)]}. Weakest: {cap(edge(id, -1))}, {ATTRIBUTES[edge(id, -1)]}.</span>
-            <span>{ABOUT[id].ability}: {ABOUT[id].does} Available from Chapter 2.</span>
+            <span>{ABOUT[id].ability}: {ABOUT[id].does} Not usable yet: still being made.</span>
           </label>
         ))}
       </fieldset>

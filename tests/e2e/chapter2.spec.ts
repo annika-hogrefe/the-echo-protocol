@@ -63,7 +63,7 @@ test('only the strip persuades Dessa', async ({ page }) => {
   expect((await saved(page)).rumour.intervened).toEqual([]);
   await tap(page, 'Try something else', 'Show them the recorder strip');
   expect((await saved(page)).rumour.intervened).toEqual(['market']);
-  await tap(page, 'Ask who shut first');
+  await tap(page, 'Ask about their own shutter');
   await tap(page, 'Go on');
   await expect(page.getByRole('region', { name: 'Conversation' })).toContainText('Me.');
 });
@@ -100,3 +100,23 @@ for (const [w, h] of [[1280, 720], [1600, 900]]) {
     }
   });
 }
+
+test('the map says in words what changed, with Dessa’s help and without it', async ({ page }) => {
+  const changed = () => page.getByRole('region', { name: /The rumour/ });
+  await toMarket(page);
+  await tap(page, 'The door recorder', 'Read the paper strip', 'Step back');
+  await tap(page, 'Leave the market');
+  await expect(changed()).toContainText('It has grown since you arrived.');
+  await tap(page, 'The market', 'Dessa', 'Show them the recorder strip', 'Leave them to it', 'Leave the market');
+  await expect(changed()).toContainText('Dessa is telling people what the strip shows.');
+  await expect(changed()).toContainText('The next rise will not take hold.');
+  await expect(changed()).not.toContainText('grown');
+});
+
+test('Chapter 2 does not promise an ability that is not built', async ({ page }) => {
+  await toUndercurrent(page);
+  await tap(page, 'Investigator');
+  const ability = page.getByRole('region', { name: 'Ability' });
+  await expect(ability).toContainText('Not usable yet: still being made.');
+  await expect(ability).not.toContainText('Available from Chapter 2');
+});

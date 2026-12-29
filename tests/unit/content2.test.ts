@@ -26,4 +26,16 @@ describe('chapter 2', () => {
     expect(doing('done')).toEqual(['recorder.readStrip']);
     expect(doing('intervene')).toEqual(['dessa.showStrip']);
   });
+  it('has Dessa mention the shouting only once there is shouting', () => {
+    const n = c.nodes['dessa.strip'];
+    expect(n.says).not.toMatch(/shouting/);
+    expect(n.atStage?.[1]).toBeUndefined();
+    expect(n.atStage?.[2]).toBeUndefined();
+    for (const at of [3, 4] as const) expect(n.atStage?.[at]?.says).toMatch(/shouting at the end stall/);
+    expect(n.choices.map((ch) => ch.label.mixed)).not.toContain('Ask who shut first');
+  });
+  it('does not have Tam’s evidence card contradict itself', () => {
+    const e = c.evidence.find((x) => x.id === 'ev.tamAccount')!;
+    expect(`${e.summary.mixed} ${e.detail}`).not.toMatch(/heard nothing|heard the door/i);
+  });
 });
