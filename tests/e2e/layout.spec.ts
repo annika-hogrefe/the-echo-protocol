@@ -51,6 +51,9 @@ for (const size of sizes) {
     await check('character');
     await start(page);
     await check('atrium');
+    await tap(page, 'Investigator');
+    await check('sheet');
+    await tap(page, 'The Atrium');
     await gatherThree(page);
     await tap(page, 'The viewscreen', /frame by frame/);
     await check('dice');

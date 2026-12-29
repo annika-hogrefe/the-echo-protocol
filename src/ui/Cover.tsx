@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import back from '../art/atrium-back.svg';
 import front from '../art/atrium-front.svg';
+import { ABOUT } from '../content/classes';
 import { CLASSES } from '../engine/checks';
 import type { ClassId } from '../engine/types';
 import { useGame } from '../state/GameProvider';
@@ -9,13 +10,6 @@ import { Figure } from './Figure';
 import { Letters } from './Letters';
 import { Lights } from './Lights';
 import { SoundButton } from './SoundButton';
-
-const ABOUT: Record<ClassId, [string, string]> = {
-  auditor: ['Auditor', 'Chain of Custody: reveal who altered an item.'],
-  mediator: ['Mediator', 'Common Ground: reopen a failed conversation.'],
-  splicer: ['Splicer', 'Strip Filter: see an item’s raw, still incomplete, data.'],
-  drifter: ['Drifter', 'Word on the Deck: get a second, unofficial account.'],
-};
 
 export function Cover({ canResume, onResume, onNew }: { canResume: boolean; onResume: () => void; onNew: () => void }) {
   const { saved } = useGame();
@@ -68,11 +62,11 @@ export function CreateCharacter({ onStart }: { onStart: (name: string, classId: 
           <label key={id} className={`role${classId === id ? ' selected' : ''}`}>
             <Figure who={id} size={96} />
             <input type="radio" name="class" checked={classId === id} onChange={() => setClassId(id)} />
-            <strong>{ABOUT[id][0]}</strong>
+            <strong>{ABOUT[id].name}</strong>
             <span className="stats">
               {Object.entries(CLASSES[id]).map(([k, v]) => <span key={k}>{k} <b>{v > 0 ? `+${v}` : v < 0 ? `−${-v}` : 0}</b></span>)}
             </span>
-            <span>{ABOUT[id][1]} Available from Chapter 2.</span>
+            <span>{ABOUT[id].ability}: {ABOUT[id].does} Available from Chapter 2.</span>
           </label>
         ))}
       </fieldset>

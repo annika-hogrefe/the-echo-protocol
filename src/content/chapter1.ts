@@ -181,6 +181,7 @@ export const chapter1: Chapter = {
     { id: 'terminal', label: 'The ECHO terminal', node: 'terminal', revisit: 'terminal' },
     { id: 'juno', label: 'The planter', node: 'juno', revisit: 'revisit.juno' },
   ],
+  items: [{ id: 'planter-tag', name: 'Planter tag', from: 'From Juno’s planter' }],
   claims: [
     { id: 'claim.shutIn', text: 'People were shut behind that door' },
     { id: 'claim.empty', text: 'The Outpost was empty' },

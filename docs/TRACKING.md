@@ -12,7 +12,8 @@
 | V3 | Sound (music and effects made in code, with a switch) and slow motion for lamps, figures and title letters | Sound approved by the director ("perfect"): keep as is |
 | V4 | Animated recording (per-lens crop, shared caption, timecode leap) in place of placeholders; walking to people and objects; die, ECHO, water and evidence animations. Three story sentences the pictures now show were cut | Built and tested; awaiting director review |
 | V5 | Recording redrawn in the room's style: depth, rim-lit ink figures, built bulkhead, haze and scan lines | Published; director chose visor brackets for scene labels |
-| V6 | Talking characters shown close up beside their name and words | Built and tested; awaiting director review |
+| V6 | The view closes in on whoever is talking, with their words beside them in a see-through angled panel | Built and tested; awaiting director review |
+| V7 | Character sheet and inventory (director chose layout B) | Built and tested; awaiting director review. Class abilities still not usable |
 | M4–M6 | Chapters 2–4, hearing, endings | Not started |
 | M7–M8 | Art, polish, playtesting | Not started |
 

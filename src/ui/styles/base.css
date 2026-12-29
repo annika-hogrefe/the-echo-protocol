@@ -143,11 +143,25 @@ summary { cursor: pointer; color: var(--muted); }
 .talk .speech { display: grid; gap: var(--s3); justify-items: center; }
 .talk .dice { text-align: left; }
 .speaker p { color: var(--muted); font-size: var(--small); }
-/* Someone talking: close up at the left, their name and words in a ruled box */
-.talk.spoken { position: relative; margin-top: var(--s7); justify-items: start; text-align: left; background: var(--panel); border-block: 2px solid var(--accent-light); padding: var(--s4); }
-.talk.spoken .speech, .talk.spoken .choices { justify-items: start; justify-content: flex-start; }
-.portrait { fill: none; width: 140px; aspect-ratio: 1; margin: calc(-1 * var(--s7)) 0 calc(-1 * var(--s3)); pointer-events: none; }
-.portrait .edge { flood-color: var(--accent-light); }
+/* Someone talking: the view closes in on them and their words stand beside them in a see-through panel */
+:is(.talk.spoken, .hud) { --cut: 18px; position: relative; isolation: isolate; display: grid; align-content: start; gap: var(--s3); padding: 0 var(--s5) var(--s6); }
+:is(.talk.spoken, .hud)::before, :is(.talk.spoken, .hud)::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+:is(.talk.spoken, .hud)::before { background: color-mix(in srgb, var(--panel) 80%, transparent);
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); }
+/* The edge is a ring of the same shape, and a run of stripes along the foot. */
+:is(.talk.spoken, .hud)::after { background: var(--accent);
+  clip-path: polygon(evenodd, var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut), var(--cut) 0,
+    calc(var(--cut) + 1px) 2px, 2px calc(var(--cut) + 1px), 2px calc(100% - var(--cut) - 1px), calc(var(--cut) + 1px) calc(100% - 2px), calc(100% - var(--cut) - 1px) calc(100% - 2px), calc(100% - 2px) calc(100% - var(--cut) - 1px), calc(100% - 2px) calc(var(--cut) + 1px), calc(100% - var(--cut) - 1px) 2px, calc(var(--cut) + 1px) 2px); }
+.talk.spoken .speech { justify-self: stretch; }
+:is(.talk.spoken, .hud) > :last-child::after { content: ''; position: absolute; right: 34px; bottom: 8px; width: 38%; height: 8px; pointer-events: none;
+  background: repeating-linear-gradient(115deg, var(--accent) 0 5px, transparent 5px 11px); }
+:is(.talk.spoken, .hud) h2 { margin-left: calc(-1 * var(--s5)); min-width: min(64%, 360px); padding: var(--s2) var(--s7) var(--s2) var(--s5); background: var(--accent); color: var(--deep-space);
+  clip-path: polygon(var(--cut) 0, calc(100% - 28px) 0, 100% 100%, 0 100%, 0 var(--cut)); }
+.talk.spoken, .talk.spoken .speech, .talk.spoken .choices { justify-items: start; justify-content: flex-start; text-align: left; }
+.frame { overflow: hidden; width: 100%; }
+.frame .scene-art { transition: transform .9s ease-in-out; }
+.visor[data-focus='juno'] .frame .scene-art { transform: scale(2.2); transform-origin: 0% 94%; }
+.visor[data-focus='echo'] .frame .scene-art { transform: scale(2.2); transform-origin: 100% 90%; }
 .says { font-size: var(--h2); line-height: 1.4; max-width: 40ch; }
 .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); }
 .choices button { background: transparent; border-color: transparent; border-bottom-color: var(--muted-blue); border-radius: 0; }
@@ -248,13 +262,27 @@ main { animation: enter 240ms ease-out; }
   .visor > .footage svg { transform: translateY(6%) scale(.86); }
   .die { width: 56px; height: 56px; }
   .talk, .talk .speech { gap: var(--s2); }
-  /* The ruled box is solid, so it takes its own clicks. */
-  .band .talk.spoken { margin-top: 0; pointer-events: auto; min-height: 208px; align-content: center; padding: var(--s3) var(--s4) var(--s3) 272px; }
-  .portrait { position: absolute; left: var(--s3); bottom: 0; width: 248px; margin: 0; }
+  /* Closing in: the whole stage moves so the speaker stands to one side, at twice the size. */
+  .frame, .visor[data-focus] .frame { display: contents; }
+  .visor[data-focus] .frame .scene-art { transform: none; }
+  .visor { --w: max(100vw, 100vh * 16 / 9); }
+  .stage { transform-origin: 0 0; transition: transform .9s ease-in-out; }
+  .visor[data-focus='juno'] { --cx: .208; --cy: .74; --tx: 28vw; --ty: 54vh; }
+  .visor[data-focus='echo'] { --cx: .81; --cy: .716; --tx: 72vw; --ty: 52vh; }
+  .visor[data-focus] .stage { transform: translate(calc(var(--tx) - 50vw - 2 * var(--cx) * var(--w)), calc(var(--ty) + 10vh - 1.125 * var(--cy) * var(--w))) scale(2); }
+  .visor[data-focus] .hotspot { visibility: hidden; }
+  .visor[data-focus] .band { top: auto; bottom: 13vh; width: min(46vw, 620px); max-height: 72vh; padding: 0; background: none; }
+  /* Its near edge meets the speaker, whose size follows the room's width. */
+  .visor[data-focus='juno'] .band { left: calc(var(--tx) + .19 * var(--w)); right: auto; }
+  .visor[data-focus='echo'] .band { left: auto; right: calc(100vw - var(--tx) + .175 * var(--w)); }
+  .talk.spoken h2 { font-size: var(--h2); }
+  .band .talk.spoken { pointer-events: auto; }
   .spine > span { background: var(--panel); border-radius: var(--radius); }
   .says, .margin p { font-size: var(--h2); line-height: 1.35; max-width: 46ch; }
   .narration { max-width: 70ch; }
 }
+
+@media (min-width: 561px) and (max-width: 1500px) { .system .readout { display: none; } }
 
 /* Walking across the room: a glide with a step in it */
 .scene-art .walker { transition: transform 1.4s ease-in-out; }
@@ -334,6 +362,31 @@ main { animation: enter 240ms ease-out; }
 button.slot { animation: arrive .8s ease-out; }
 @keyframes arrive { from { transform: translateY(14px) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
 
+/* The character sheet */
+.dossier { display: grid; gap: var(--s4); grid-template-columns: minmax(0, 1fr); grid-template-areas: 'who' 'me' 'attributes' 'side' 'inventory'; }
+.dossier .backdrop { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: .28; pointer-events: none; }
+.who { grid-area: who; }
+.who p, .muted { color: var(--muted); font-size: var(--small); }
+.standing-figure { grid-area: me; justify-self: center; width: min(100%, 420px); height: 320px; fill: none; }
+.standing-figure .edge { flood-color: var(--accent-light); }
+.attributes { grid-area: attributes; }
+.side { grid-area: side; display: grid; gap: var(--s4); align-content: start; }
+.attributes li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: var(--s3); padding: var(--s2) 0; border-bottom: var(--line); }
+.attributes b { font: 400 var(--h2) var(--mono); }
+.pips { display: flex; gap: var(--s1); }
+.pips i { width: 20px; height: 8px; border: 1px solid var(--muted-blue); }
+.pips i.on { background: var(--accent); border-color: var(--accent); }
+.inventory { grid-area: inventory; display: grid; gap: var(--s2); }
+.inventory h2 { font: var(--small) var(--mono); letter-spacing: var(--track); text-transform: uppercase; color: var(--muted); text-align: center; }
+.inventory ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--s2); }
+.inventory .slot { display: grid; align-content: center; gap: var(--s1); padding: var(--s2) var(--s3); background: var(--panel); border: 1px solid var(--muted-blue); font-size: var(--small); }
+.inventory .slot span { color: var(--muted); }
+.inventory .slot.empty { display: grid; place-items: center; border: 1px dashed var(--border); }
+@media (min-width: 901px) {
+  .dossier { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; grid-template-areas: 'who me side' 'attributes me side' 'inventory inventory inventory'; column-gap: var(--s6); }
+  .standing-figure { align-self: center; height: min(52vh, 480px); width: 100%; }
+}
+
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 @media (max-width: 900px) {
@@ -347,8 +400,8 @@ button.slot { animation: arrive .8s ease-out; }
 @media (max-width: 560px) {
   .system .readout { display: none; }
   .spine { width: 100%; font-size: var(--small); gap: 0; }
-  .spine button { padding: var(--s2); }
-  .spine button.utility { padding-inline: var(--s1); min-width: 36px; }
+  .spine button { padding: var(--s2) var(--s1); }
+  .spine button.utility { padding-inline: var(--s1); min-width: 32px; }
   .spine > .tokens { padding: 0 var(--s1); }
   .spine button:not(.utility) svg { display: none; }
   .spine .long, .spine .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

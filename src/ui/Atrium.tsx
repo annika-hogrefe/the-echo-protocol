@@ -24,6 +24,9 @@ export function Atrium({ onBoard }: { onBoard: () => void }) {
   if (!state) return null;
   const f = state.flags;
   const page = view(chapter1.frontPages, lens);
+  // The view closes in on whoever is speaking. The narrator leaves it wide.
+  const speaker = state.nodeId ? chapter1.nodes[state.nodeId].speaker : null;
+  const focus = speaker === 'juno' || speaker === 'echo' ? speaker : undefined;
   const gathered = f['has-clip'] && f['has-repost'] && f['has-notice'];
   const canOpen = f['got-tag'] && f['got-log'] && f['asked-ilen'] && !f.account;
 
@@ -44,10 +47,10 @@ export function Atrium({ onBoard }: { onBoard: () => void }) {
         {lens === 'harmony' && <ol className="sections"><li>§1 Alarm F-7 raised 03:09.</li><li>§2 Door 7 sealed as designed.</li><li>§4 No further action is required.</li></ol>}
         {lens === 'witnesses' && <p className="edge">Left of frame: not recorded.</p>}
       </header>
-      <div className="visor">
+      <div className="visor" data-focus={focus}>
         <div className="scene">
           <div className="stage">
-          <AtriumScene you={state.classId} node={state.nodeId} />
+          <div className="frame"><AtriumScene you={state.classId} node={state.nodeId} /></div>
           {chapter1.hotspots.map((h) => {
             const Icon = ICONS[h.id];
             return (

@@ -16,6 +16,11 @@ const collectedBy = (id: string) =>
 
 describe('chapter 1', () => {
   it('has no broken links, unreachable nodes or missing evidence', () => expect(validate(c)).toEqual([]));
+  it('names every item a choice can hand you', () => {
+    const given = choices.flatMap((ch) => effectsOf(ch).flat()).flatMap((e) => (e.type === 'item' ? [e.itemId] : []));
+    expect(given.length).toBeGreaterThan(0);
+    for (const id of given) expect(c.items.find((i) => i.id === id)?.name, id).toBeTruthy();
+  });
   it('never locks evidence behind a roll', () => {
     for (const e of c.evidence) expect(collectedBy(e.id).length, e.id).toBeGreaterThan(0);
   });

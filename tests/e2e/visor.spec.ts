@@ -87,6 +87,8 @@ test('number keys choose, but only from inside the conversation', async ({ page 
 
 test('the place you are talking to is marked', async ({ page }) => {
   await start(page);
+  // On a narrow screen the places stay listed under the picture; a wide one closes in instead.
+  await page.setViewportSize({ width: 800, height: 900 });
   await tap(page, 'The ECHO terminal');
   await expect(btn(page, 'The ECHO terminal')).toHaveAttribute('aria-current', 'true');
   await expect(btn(page, 'The planter')).not.toHaveAttribute('aria-current', 'true');
@@ -105,7 +107,7 @@ for (const height of [720, 800]) {
 test('scene labels stay clear of each other and of the words', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await start(page);
-  await tap(page, 'The ECHO terminal', 'Go on');
+  await tap(page, 'The viewscreen', 'Keep a copy of the transmission');
   const band = (await page.locator('.band').boundingBox())!;
   const boxes = await page.locator('.hotspot .name, .tray, .atrium .page-head, .system button').evaluateAll((all) => all.map((e) => e.getBoundingClientRect().toJSON()));
   for (const a of boxes) expect(a.bottom).toBeLessThanOrEqual(band.y + 40);

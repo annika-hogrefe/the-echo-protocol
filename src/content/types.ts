@@ -37,6 +37,7 @@ export interface EvidenceDef extends EvidenceFacts {
   detail: string;
   originName: string;
 }
+export interface ItemDef { id: string; name: string; from: string }
 export interface ClaimDef { id: string; text: string }
 export interface Person { id: string; name: string; knownWith?: string; description: Variant<string> }
 export interface Hotspot { id: string; label: string; node: string; revisit: string }
@@ -46,6 +47,7 @@ export interface Chapter {
   hotspots: Hotspot[];
   account: string;
   evidence: EvidenceDef[];
+  items: ItemDef[];
   claims: ClaimDef[];
   people: Person[];
   frontPages: Variant<FrontPage>;

@@ -46,6 +46,8 @@ for (const account of ['harmony', 'frequency', 'witnesses'] as Account[]) {
     await toAccount(page);
     await tap(page, 'Evidence board', 'Planter tag');
     expect(await strays(page), 'board').toEqual([]);
+    await tap(page, 'Investigator');
+    expect(await strays(page), 'sheet').toEqual([]);
     await tap(page, 'The Atrium');
     await chooseAccount(page, account);
     await tap(page, 'The viewscreen');
@@ -82,9 +84,9 @@ test('every navigation control is on screen on a phone, errata included', async 
   await tap(page, 'Evidence board');
   await rate(page, 'The Outpost was empty', 'unproven');
   const nav = page.getByRole('navigation');
-  await expect(nav.getByRole('button')).toHaveCount(6);
+  await expect(nav.getByRole('button')).toHaveCount(7);
   for (const button of await nav.getByRole('button').all()) await expect(button).toBeInViewport({ ratio: 1 });
   expect((await nav.boundingBox())!.height).toBeLessThanOrEqual(80);
-  for (const name of ['The Atrium', 'Evidence board', 'Errata (1)', 'Steady signal: off', 'Sound: on', 'Cover'])
+  for (const name of ['The Atrium', 'Investigator', 'Evidence board', 'Errata (1)', 'Steady signal: off', 'Sound: on', 'Cover'])
     await expect(nav.getByRole('button', { name, exact: true })).toBeVisible();
 });

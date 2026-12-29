@@ -26,13 +26,3 @@ export const CHARACTERS: Record<Who, { url: string; box: string }> = {
   aria: { url: aria, box: '-136 -548 272 556' },
   echo: { url: echo, box: '-278 -560 552 573' },
 };
-
-/** The close-up of each character who talks: the part of the sheet around their face. */
-export const FACES = {
-  juno: '-112 -236 224 224',
-  echo: '-170 -455 340 340',
-  kai: '-145 -395 240 240',
-  sol: '-135 -390 270 270',
-  aria: '-115 -475 230 230',
-} satisfies Partial<Record<Who, string>>;
-export type Speaker = keyof typeof FACES;

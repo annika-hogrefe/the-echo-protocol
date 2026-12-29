@@ -4,8 +4,6 @@ import { view } from '../engine/lens';
 import { useGame } from '../state/GameProvider';
 import { Button } from './Button';
 import { CheckPanel, checkOf } from './CheckPanel';
-import { FACES, type Speaker } from '../art/art';
-import { Portrait } from './Figure';
 import { Letters } from './Letters';
 import { Typed } from './Typed';
 
@@ -51,7 +49,6 @@ export function Conversation() {
 
   return (
     <section className={`talk${person ? ' spoken' : ''}`} aria-label="Conversation" onKeyDown={byNumber}>
-      {person && person.id in FACES && <Portrait who={person.id as Speaker} />}
       <div className="speech" ref={top} tabIndex={-1}>
         {person && (
           <header className="speaker">

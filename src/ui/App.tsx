@@ -6,6 +6,7 @@ import { Errata } from './board/Errata';
 import { Guard } from './Guard';
 import { ChapterEnd } from './ChapterEnd';
 import { Cover, CreateCharacter } from './Cover';
+import { Dossier } from './Dossier';
 import { listenForSound, play } from './sound';
 import { Spine, type View } from './Spine';
 
@@ -42,6 +43,7 @@ function Game() {
           onResume={() => { if (state || resume()) setView('atrium'); }} />}
         {view === 'create' && <CreateCharacter onStart={(n, c) => { start(n, c); setView('atrium'); }} />}
         {view === 'atrium' && state && (done ? <ChapterEnd /> : <Atrium onBoard={() => setView('board')} />)}
+        {view === 'dossier' && state && <Dossier />}
         {view === 'board' && state && <Board onDone={() => setView('atrium')} />}
         {view === 'errata' && state && <Errata />}
       </main>

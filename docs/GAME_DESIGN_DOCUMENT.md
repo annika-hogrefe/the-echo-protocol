@@ -265,7 +265,8 @@ The debrief shows what the player's feed never showed them and which conclusions
 - Characters are black silhouettes with off-white details, not all human. The chosen designs are listed in `docs/art/characters/README.md`.
 - The interface uses the same teal palette, with pale mint as the only accent; green, amber and coral for status only.
 - Space Grotesk for reading and headings, IBM Plex Mono for data. One line-icon set.
-- When someone speaks (director's addition), a close-up of them with a pale cut-out edge stands at the left of a ruled box holding their name and words. The narrator has no close-up.
+- When someone speaks (director's direction), the view closes in on them where they stand, and their name and words are stand beside them in a see-through panel with clipped corners, a solid name tab and a striped foot, in the game’s own colours. The narrator leaves the view wide.
+- The character sheet (director's choice) stands your character in the middle, with attributes, ability and faction standing in the same angled panels around them and the inventory along the foot.
 - Lenses differ by arrangement and type treatment, not by colour: Harmony centred and numbered, Frequency offset and doubled, Witnesses monochrome and referenced.
 - Colour values live in `src/ui/styles/tokens.css`; the art is SVG in `src/art/`.
 
