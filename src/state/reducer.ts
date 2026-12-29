@@ -47,6 +47,7 @@ export type Action =
   | { type: 'open'; nodeId: string | null }
   | { type: 'travel'; place: string }
   | { type: 'leave'; location: LocationId }
+  | { type: 'slip'; id: string; stack: Stack }
   | { type: 'nextChapter' }
   | { type: 'board/examine'; evidenceId: string }
   | { type: 'board/link'; evidenceId: string; claimId: string; relation: Relation }
@@ -119,6 +120,8 @@ export function reducer(state: GameState, action: Action, facts: EvidenceFacts[]
       return { ...state, place: action.place, nodeId: null };
     case 'leave':
       return state.rumour && !state.rumour.atDoor ? { ...state, rumour: leave(state.rumour, action.location), place: 'map', nodeId: null } : state;
+    case 'slip':
+      return { ...state, slips: { ...state.slips, [action.id]: action.stack } };
     case 'nextChapter':
       if (state.chapter !== 1 || !state.flags['chapter1-done']) return state;
       return { ...state, chapter: 2, rumour: emptyRumour(), place: 'arrival', nodeId: 'arrival', lastCheck: null };
