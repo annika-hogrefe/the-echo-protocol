@@ -471,6 +471,20 @@ export const chapter2: Chapter = {
     insufficient: 'What we have does not show why the door shut, or what happens tonight.',
     names: { none: 'Print no names', ilen: 'Print Ilen’s name only', all: 'Print the whole list' },
   },
+  aftermath: {
+    result: {
+      quiet: 'The talk goes on, lower. People read your notice twice and go back to what they were doing. Nobody sleeps much.',
+      shut: 'The stalls stay shut. Nobody is hurt, and nobody is selling. The crowd goes home by degrees, still arguing.',
+      rush: 'The crowd rushes the door. A trader is hurt and two stalls are wrecked. The door does not move.',
+    },
+    overreach: 'This says more than your pins could carry. It holds for tonight. People are keeping copies of it.',
+    tam: 'Some read your notice to mean the porter made it up. Tam is shouted off the passage, and Frequency remembers who did it.',
+    all: 'Oru has their proof. Other families learn theirs from a door, among strangers.',
+    nothing: 'You gave them no answer, and nothing you wrote is untrue. Some of them leave unsatisfied.',
+    ilen: 'Oru reads the one name, then reads it again. It is public now, as they asked. They find you by the door.',
+    oru: 'There was a second. Tovi. Nine, visiting on a school rest day. No work list would have a child on it.',
+    sol: 'You are comparing copies. Would you like to see what they were copied from?',
+  },
   claims: [
     { id: 'claim.sealTonight', text: 'People will be sealed in tonight' },
     { id: 'claim.bulletin', text: 'The bulletin can be relied on' },

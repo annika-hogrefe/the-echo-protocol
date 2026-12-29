@@ -1,6 +1,6 @@
 import type { EvidenceFacts } from '../engine/board';
 import type { Variant } from '../engine/lens';
-import type { Names, StatementId } from '../engine/notice';
+import type { Names, Result, StatementId } from '../engine/notice';
 import type { LocationId, Stage } from '../engine/rumour';
 import type { Attribute, ClassId, Effect } from '../engine/types';
 
@@ -63,6 +63,18 @@ export interface DoorText {
   insufficient: string;
   names: Record<Names, string>;
 }
+/** What follows the notice. */
+export interface AftermathText {
+  result: Record<Result, string>;
+  overreach: string;
+  tam: string;
+  all: string;
+  nothing: string;
+  /** Only when Ilen's name alone was printed: Oru answers it. */
+  ilen: string;
+  oru: string;
+  sol: string;
+}
 export interface Chapter {
   nodes: Record<string, Node>;
   hotspots: Hotspot[];
@@ -71,6 +83,7 @@ export interface Chapter {
   opening?: string;
   map?: MapText;
   door?: DoorText;
+  aftermath?: AftermathText;
   /** The message slips on the relay wall, and what is said when one is pinned in the wrong stack. */
   slips?: { id: string; origin: string; text: string }[];
   pinWrong?: string;

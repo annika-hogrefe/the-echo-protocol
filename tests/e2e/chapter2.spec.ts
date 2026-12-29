@@ -440,3 +440,89 @@ test('a crowd stands at the door and can be seen', async ({ page }) => {
   expect(await heads.count()).toBeGreaterThan(4);
   expect(await heads.first().evaluate((n) => getComputedStyle(n).fill)).not.toBe('none');
 });
+
+const after = (page: import('@playwright/test').Page) => page.getByRole('region', { name: 'What happened' });
+const sorted = (page: import('@playwright/test').Page, heading: string, text = 'Door 12 closed by itself') =>
+  statement(page, text).getByRole('radio', { name: heading, exact: true }).check();
+const include = (page: import('@playwright/test').Page, text: string) =>
+  page.getByRole('group', { name: 'Write the notice' }).getByRole('checkbox', { name: new RegExp(`^${text}`) }).check();
+
+async function confirmClosed(page: import('@playwright/test').Page, pin: string) {
+  await sortAll(page);
+  await page.getByRole('group', { name: 'Choose a third source' }).getByRole('radio', { name: 'Recorder strip' }).check();
+  await sorted(page, 'Confirmed');
+  await statement(page, 'Door 12 closed by itself').getByRole('checkbox', { name: pin }).check();
+  await include(page, 'Door 12 closed by itself');
+}
+
+test('a notice that stands, after two places were calmed, leaves an uneasy quiet', async ({ page }) => {
+  await loadDoor(page, { held: ['market', 'hideout'] });
+  await confirmClosed(page, 'Recorder strip');
+  await expect(page.getByText(/says more than your pins/)).toHaveCount(0);
+  await post(page).click();
+  await expect(after(page)).toContainText('go back to what they were doing');
+  await expect(after(page)).toBeFocused();
+  await expect(after(page)).not.toContainText(/pins could carry|shouted off|one name|learn/);
+});
+
+test('a definite claim resting on the post alone is named only afterwards', async ({ page }) => {
+  await loadDoor(page, { held: ['market'] });
+  await confirmClosed(page, 'The relay post');
+  await expect(page.getByRole('main')).not.toContainText('pins could carry');
+  await post(page).click();
+  await expect(after(page)).toContainText('The stalls stay shut');
+  await expect(after(page)).toContainText('says more than your pins could carry');
+  await expect(after(page)).toContainText('Door 12 closed by itself');
+});
+
+test('saying you do not know, with a crowd at its height, ends in a rush and no falsehood', async ({ page }) => {
+  await loadDoor(page);
+  await sortAll(page);
+  await unsure(page).check();
+  await post(page).click();
+  await expect(after(page)).toContainText('rushes the door');
+  await expect(after(page)).toContainText('nothing you wrote is untrue');
+  await expect(page.getByRole('main')).not.toContainText(/killed|dies|dead/i);
+});
+
+test('calling the post contradicted gets Tam shouted down', async ({ page }) => {
+  await loadDoor(page);
+  await sortAll(page);
+  await sorted(page, 'Contradicted');
+  await statement(page, 'Door 12 closed by itself').getByRole('checkbox', { name: 'Bulletin 2489-131' }).check();
+  await include(page, 'Door 12 closed by itself');
+  await post(page).click();
+  await expect(after(page)).toContainText('Tam is shouted off');
+});
+
+test('one name brings Oru to tell you the other; the whole list does not', async ({ page }) => {
+  await loadDoor(page);
+  await sortAll(page);
+  await unsure(page).check();
+  await page.getByRole('radio', { name: 'Print Ilen’s name only' }).check();
+  await post(page).click();
+  await expect(after(page)).toContainText('Tovi');
+  await loadDoor(page);
+  await sortAll(page);
+  await unsure(page).check();
+  await page.getByRole('radio', { name: 'Print the whole list' }).check();
+  await post(page).click();
+  await expect(after(page)).toContainText('from a door');
+  await expect(after(page)).not.toContainText('Tovi');
+});
+
+test('the chapter ends on SOL, keeps the board open and says what is not made yet', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await loadDoor(page);
+  await sortAll(page);
+  await unsure(page).check();
+  await post(page).click();
+  await expect(page.getByText('Would you like to see what they were copied from?')).toBeVisible();
+  await expect(page.getByText('Chapter 3 is still being made.')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await page.reload();
+  await tap(page, 'Continue');
+  await expect(after(page)).toContainText('rushes the door');
+  await tap(page, 'Open the evidence board');
+  await expect(page.getByRole('group', { name: 'People will be sealed in tonight', exact: true })).toBeVisible();
+});

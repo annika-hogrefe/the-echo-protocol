@@ -539,3 +539,6 @@ button.slot { animation: arrive .8s ease-out; }
 .posted ul { display: grid; gap: var(--s3); padding-left: var(--s5); }
 .door-art .far { stroke: var(--deep-space); stroke-width: 3; }
 .door-art .frame-carried { stroke: var(--muted); stroke-width: 9; }
+.happened { display: grid; gap: var(--s4); justify-items: start; }
+.answer { display: grid; gap: var(--s3); justify-items: center; text-align: center; }
+.signal { padding: var(--s5) var(--s4); border-block: var(--line); }

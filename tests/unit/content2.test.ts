@@ -111,4 +111,10 @@ describe('chapter 2', () => {
     expect(Object.keys(door.arrive)).toEqual(['1', '2', '3', '4']);
     expect(door.insufficient).toBe('What we have does not show why the door shut, or what happens tonight.');
   });
+  it('has an ending for every result, and nobody dies in any of them', () => {
+    const a = c.aftermath!;
+    expect(Object.keys(a.result)).toEqual(['quiet', 'shut', 'rush']);
+    expect(JSON.stringify(a)).not.toMatch(/\b(dies|died|dead|killed)\b/i);
+    expect(a.sol).toBe('You are comparing copies. Would you like to see what they were copied from?');
+  });
 });

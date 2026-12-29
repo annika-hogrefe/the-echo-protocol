@@ -1,5 +1,6 @@
 import { stageOf } from '../engine/rumour';
 import { useGame } from '../state/GameProvider';
+import { Aftermath } from './Aftermath';
 import { DoorScene } from './DoorScene';
 import { EvidenceTray } from './EvidenceTray';
 import { Notice } from './Notice';
@@ -9,11 +10,13 @@ export function Door({ onBoard }: { onBoard: () => void }) {
   const { state, story } = useGame();
   if (!state?.rumour || !state.notice || !story.door) return null;
   const stage = stageOf(state.rumour);
+  // Once the notice is read, the crowd at the door shows what it did.
+  const crowd = state.notice.result ? ({ quiet: 1, shut: 3, rush: 4 } as const)[state.notice.result] : stage;
   return (
     <div className="under door" data-stage={stage}>
       <header className="page-head"><h1>Door 12</h1></header>
-      <DoorScene you={state.classId} stage={stage} />
-      {state.notice.result ? <Posted /> : (
+      <DoorScene you={state.classId} stage={crowd} />
+      {state.notice.result ? <><Posted /><Aftermath onBoard={onBoard} /></> : (
         <>
           <p>{story.door.arrive[stage]}</p>
           <Notice />

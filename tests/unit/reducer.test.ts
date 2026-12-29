@@ -118,3 +118,19 @@ describe('the notice at Door 12', () => {
     }
   });
 });
+
+describe('the order of visits', () => {
+  it('never changes how the notice is taken', () => {
+    const places = ['wall', 'market', 'hideout'] as const;
+    const orders = places.flatMap((a) => places.filter((b) => b !== a).map((b) => [a, b, places.find((x) => x !== a && x !== b)!]));
+    const results = orders.map((order) => {
+      let s: GameState = { ...start(), chapter: 2, rumour: { done: [...places], intervened: ['market'], counted: [], held: [], atDoor: false } };
+      for (const location of order) s = run(s, { type: 'leave', location });
+      s = run(s, { type: 'toDoor' });
+      for (const statement of ['closed', 'noAlarm', 'tonight', 'onUs', 'noFault', 'onlyAlarm'] as const) s = run(s, { type: 'notice/sort', statement, heading: 'unknown' });
+      return run(s, { type: 'notice/post-toggle', statement: 'insufficient' }, { type: 'notice/post' }).notice?.result;
+    });
+    expect(orders.length).toBe(6);
+    expect(new Set(results)).toEqual(new Set(['shut']));
+  });
+});
