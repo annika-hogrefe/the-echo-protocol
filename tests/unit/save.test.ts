@@ -31,10 +31,19 @@ describe('saving', () => {
   });
   it('calls invalid JSON, a wrong version or a missing field corrupt', () => {
     const good = newGame('Rin', 'auditor');
-    const bad = ['{', 'null', '[]', JSON.stringify({ ...good, version: 2 }), JSON.stringify({ ...good, classId: 'bard' }),
+    const bad = ['{', 'null', '[]', JSON.stringify({ ...good, version: 3 }), JSON.stringify({ ...good, chapter: 9 }), JSON.stringify({ ...good, classId: 'bard' }),
       JSON.stringify({ ...good, board: {} }), JSON.stringify({ ...good, lastCheck: {} }),
       ...Object.keys(good).map((key) => JSON.stringify({ ...good, [key]: undefined }))];
     for (const raw of bad) expect(loadGame(memory(raw)), raw).toEqual({ status: 'corrupt' });
+  });
+  it('upgrades a version 1 save and keeps its roll', () => {
+    const result = rollCheck({ attribute: 'signal', dc: 12, evidenceBonus: 0, advantage: false },
+      { logic: 0, empathy: 0, signal: 1, presence: 0, resolve: 0 }, () => 0.4);
+    const mid = reducer(newGame('Rin', 'auditor'), { type: 'resolveCheck', choiceId: 'screen.scrub', result }, []);
+    const { chapter, rumour, ...rest } = mid;
+    const v1 = { ...rest, version: 1, nodeId: 'screen', secondLooks: 2 };
+    expect(loadGame(memory(JSON.stringify(v1))))
+      .toEqual({ status: 'ok', state: { ...v1, version: 2, chapter: 1, rumour: null } });
   });
   it('survives blocked or full storage', () => {
     expect(saveGame(blocked, newGame('Rin', 'auditor'))).toBe(false);

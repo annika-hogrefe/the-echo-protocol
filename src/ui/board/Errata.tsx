@@ -1,13 +1,12 @@
-import { chapter1 } from '../../content/chapter1';
 import type { Erratum } from '../../engine/board';
 import { view } from '../../engine/lens';
 import { useGame } from '../../state/GameProvider';
 import { ratingName } from './labels';
 
 export function ErratumSlip({ erratum, earned = true }: { erratum: Erratum; earned?: boolean }) {
-  const { lens } = useGame();
-  const claim = chapter1.claims.find((c) => c.id === erratum.claimId)!;
-  const evidence = chapter1.evidence.find((e) => e.id === erratum.promptedBy)!;
+  const { lens, story } = useGame();
+  const claim = story.claims.find((c) => c.id === erratum.claimId)!;
+  const evidence = story.evidence.find((e) => e.id === erratum.promptedBy)!;
   return (
     <article className="erratum">
       <h2>Erratum</h2>

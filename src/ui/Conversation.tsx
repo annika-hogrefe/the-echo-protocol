@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { chapter1 } from '../content/chapter1';
 import { view } from '../engine/lens';
 import { useGame } from '../state/GameProvider';
 import { Button } from './Button';
@@ -10,18 +9,18 @@ import { Typed } from './Typed';
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 export function Conversation() {
-  const { state, lens, dispatch } = useGame();
+  const { state, lens, story, dispatch } = useGame();
   const [pending, setPending] = useState<string | null>(null);
   const [step, setStep] = useState(0);
   const top = useRef<HTMLDivElement>(null);
-  const node = state?.nodeId ? chapter1.nodes[state.nodeId] : null;
+  const node = state?.nodeId ? story.nodes[state.nodeId] : null;
 
   // The recording scrolls itself into view, so focus must not pull the page away from it.
   useEffect(() => { if (!state?.lastCheck) top.current?.focus({ preventScroll: node?.still }); }, []);
   if (!state || !node) return null;
 
   const checking = state.lastCheck?.choiceId ?? pending;
-  const person = chapter1.people.find((p) => p.id === node.speaker);
+  const person = story.people.find((p) => p.id === node.speaker);
   const open = node.choices.filter((c) =>
     (c.requires ?? []).every((f) => state.flags[f]) &&
     !(c.unless && state.flags[c.unless]) &&
@@ -63,7 +62,7 @@ export function Conversation() {
       </div>
       {more ? (
         <Button className="quiet" onClick={goOn}>Go on</Button>
-      ) : checking && checkOf(checking) ? (
+      ) : checking && checkOf(story, checking) ? (
         <CheckPanel choiceId={checking} onCancel={() => { setPending(null); top.current?.focus(); }} />
       ) : (
         <ul className="choices">

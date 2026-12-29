@@ -3,7 +3,7 @@ import type { Chapter } from './types';
 export function validate(c: Chapter): string[] {
   const problems: string[] = [];
   const evidence = new Set(c.evidence.map((e) => e.id));
-  const roots = [c.account, ...c.hotspots.flatMap((h) => [h.node, h.revisit])];
+  const roots = [...(c.account ? [c.account] : []), ...c.hotspots.flatMap((h) => [h.node, h.revisit])];
   const seen = new Set<string>();
   const queue = [...roots];
 

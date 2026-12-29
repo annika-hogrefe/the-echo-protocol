@@ -45,10 +45,10 @@ export interface FrontPage { masthead: string; headline: string; standfirst: str
 export interface Chapter {
   nodes: Record<string, Node>;
   hotspots: Hotspot[];
-  account: string;
+  account?: string;
   evidence: EvidenceDef[];
   items: ItemDef[];
   claims: ClaimDef[];
   people: Person[];
-  frontPages: Variant<FrontPage>;
+  frontPages?: Variant<FrontPage>;
 }

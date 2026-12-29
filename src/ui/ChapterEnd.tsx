@@ -1,4 +1,3 @@
-import { chapter1 } from '../content/chapter1';
 import type { FrontPage } from '../content/types';
 import { view } from '../engine/lens';
 import type { Lens } from '../engine/types';
@@ -24,10 +23,10 @@ function Sheet({ page, lens, when }: { page: FrontPage; lens: Lens; when: string
 }
 
 export function ChapterEnd() {
-  const { state, lens, saveFailed } = useGame();
+  const { state, lens, story, saveFailed } = useGame();
   if (!state) return null;
-  const first = chapter1.frontPages.mixed;
-  const second = view(chapter1.frontPages, lens);
+  const first = story.frontPages!.mixed;
+  const second = view(story.frontPages!, lens);
   const { errata, ratings } = state.board;
   const opened = lens === 'harmony' ? 'ECHO’s bulletin' : lens === 'frequency' ? 'the unsigned relay message' : 'the Witness archive';
 
@@ -45,7 +44,7 @@ export function ChapterEnd() {
           ? errata.map((e) => <ErratumSlip key={e.claimId} erratum={e} earned={false} />)
           : <p>No erratum was printed this chapter. Your positions are still yours to reconsider.</p>}
         <h2>Where you stand</h2>
-        <ul>{chapter1.claims.map((c) => <li key={c.id}>{c.text}: {ratingName(ratings[c.id]?.rating ?? 'unproven')}</li>)}</ul>
+        <ul>{story.claims.map((c) => <li key={c.id}>{c.text}: {ratingName(ratings[c.id]?.rating ?? 'unproven')}</li>)}</ul>
         <p>Chapter 2, in the Undercurrent, is still being made. {!saveFailed && 'Your progress is saved.'}</p>
       </section>
     </div>

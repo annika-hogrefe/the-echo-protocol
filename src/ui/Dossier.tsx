@@ -1,6 +1,5 @@
 import back from '../art/atrium-back.svg';
 import { CHARACTERS, SHEET } from '../art/art';
-import { chapter1 } from '../content/chapter1';
 import { ABOUT } from '../content/classes';
 import { CLASSES } from '../engine/checks';
 import type { Faction } from '../engine/types';
@@ -15,11 +14,11 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 /** The character sheet and inventory: you in the middle, what is known about you around you. */
 export function Dossier() {
-  const { state } = useGame();
+  const { state, story } = useGame();
   if (!state) return null;
   const me = ABOUT[state.classId];
   const { url, box } = CHARACTERS[state.classId];
-  const carried = state.inventory.flatMap((id) => chapter1.items.find((i) => i.id === id) ?? []);
+  const carried = state.inventory.flatMap((id) => story.items.find((i) => i.id === id) ?? []);
   return (
     <div className="dossier">
       <img className="backdrop" src={back} alt="" />

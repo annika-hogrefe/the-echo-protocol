@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { chapter1 } from '../content/chapter1';
+import { storyFor } from '../content/chapters';
 import { fitsChapter } from '../content/fits';
+import type { Chapter } from '../content/types';
 import { lensFor } from '../engine/lens';
 import type { ClassId, Lens } from '../engine/types';
 import { newGame, reducer, type Action, type GameState } from './reducer';
@@ -12,10 +13,10 @@ const store = {
   setItem: (k: string, v: string) => window.localStorage.setItem(k, v),
 };
 
-/** A save that names things this chapter no longer has counts as unreadable. */
+/** A save that names things the story no longer has counts as unreadable. */
 function read(): LoadResult {
   const result = loadGame(store);
-  return result.status === 'ok' && !fitsChapter(result.state, chapter1) ? { status: 'corrupt' } : result;
+  return result.status === 'ok' && !fitsChapter(result.state, storyFor(result.state.chapter)) ? { status: 'corrupt' } : result;
 }
 
 const lessMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -27,6 +28,8 @@ const watchMotion = (changed: () => void) => {
 
 interface Game {
   state: GameState | null;
+  /** The chapter being played, with what was carried into it. */
+  story: Chapter;
   lens: Lens;
   saved: LoadResult;
   saveFailed: boolean;
@@ -53,11 +56,12 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
   const game: Game = {
     state,
+    story: storyFor(state?.chapter ?? 1),
     saved,
     saveFailed,
     calm: state?.steady ?? deviceCalm,
     lens: state ? lensFor(state.trust) : 'mixed',
-    dispatch: (a) => setState((s) => (s ? reducer(s, a, chapter1.evidence) : s)),
+    dispatch: (a) => setState((s) => (s ? reducer(s, a, storyFor(s.chapter).evidence) : s)),
     start: (name, classId) => setState(newGame(name, classId)),
     // The most recent save is the one in storage, which may be newer than the one first loaded.
     resume: () => {

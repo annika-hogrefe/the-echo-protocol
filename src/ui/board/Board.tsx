@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { chapter1 } from '../../content/chapter1';
 import { view } from '../../engine/lens';
 import { useGame } from '../../state/GameProvider';
 import { Button } from '../Button';
@@ -8,7 +7,7 @@ import { RATINGS, RELATIONS, ROLES, ratingName } from './labels';
 import { Threads } from './Threads';
 
 export function Board({ onDone }: { onDone: () => void }) {
-  const { state, lens, dispatch } = useGame();
+  const { state, lens, story, dispatch } = useGame();
   const [selected, setSelected] = useState<string | null>(null);
   const [picked, setPersonId] = useState('');
   const [area, setArea] = useState<HTMLDivElement | null>(null);
@@ -21,11 +20,11 @@ export function Board({ onDone }: { onDone: () => void }) {
   }, [count]);
   if (!state) return null;
   const { board, flags } = state;
-  const collected = chapter1.evidence.filter((e) => board.collected.includes(e.id));
-  const known = chapter1.people.filter((p) => !p.knownWith || flags[p.knownWith]);
+  const collected = story.evidence.filter((e) => board.collected.includes(e.id));
+  const known = story.people.filter((p) => !p.knownWith || flags[p.knownWith]);
   const personId = known.some((p) => p.id === picked) ? picked : known[0].id;
   const chosen = collected.find((e) => e.id === selected);
-  const title = (id: string) => view(chapter1.evidence.find((e) => e.id === id)!.title, lens);
+  const title = (id: string) => view(story.evidence.find((e) => e.id === id)!.title, lens);
   const latest = board.errata.at(-1);
   const ready = flags['has-clip'] && flags['has-repost'] && flags['has-notice'] && !flags['first-pass'];
 
@@ -58,7 +57,7 @@ export function Board({ onDone }: { onDone: () => void }) {
                 ) : <p className="origin">Not examined</p>}
                 {board.people.filter((p) => p.evidenceId === e.id).map((p) => (
                   <p key={p.personId + p.role} className="origin">
-                    {chapter1.people.find((x) => x.id === p.personId)!.name} {p.role === 'appears' ? 'appears in' : p.role} it
+                    {story.people.find((x) => x.id === p.personId)!.name} {p.role === 'appears' ? 'appears in' : p.role} it
                   </p>
                 ))}
               </article>
@@ -67,7 +66,7 @@ export function Board({ onDone }: { onDone: () => void }) {
         </section>
 
         <section aria-label="Claims" className="claims">
-          {chapter1.claims.map((c) => {
+          {story.claims.map((c) => {
             const rating = board.ratings[c.id]?.rating ?? 'unproven';
             const links = Object.entries(board.links).filter(([k]) => k.endsWith(`|${c.id}`));
             return (

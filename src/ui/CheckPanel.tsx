@@ -1,5 +1,4 @@
-import { chapter1 } from '../content/chapter1';
-import type { Check, Choice } from '../content/types';
+import type { Chapter, Check, Choice } from '../content/types';
 import { hasAdvantage, supportingOrigins } from '../engine/board';
 import { CLASSES, rollCheck, type CheckSpec } from '../engine/checks';
 import { useEffect, useRef } from 'react';
@@ -9,15 +8,15 @@ import { Button } from './Button';
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const signed = (n: number) => (n < 0 ? `−${-n}` : `+${n}`);
 
-export const checkOf = (choiceId: string): { choice: Choice; check: Check } | null => {
-  const choice = Object.values(chapter1.nodes).flatMap((n) => n.choices).find((c) => c.id === choiceId);
+export const checkOf = (story: Chapter, choiceId: string): { choice: Choice; check: Check } | null => {
+  const choice = Object.values(story.nodes).flatMap((n) => n.choices).find((c) => c.id === choiceId);
   return choice?.check ? { choice, check: choice.check } : null;
 };
 
 /** Looks and behaves the same in every lens. */
 export function CheckPanel({ choiceId, onCancel }: { choiceId: string; onCancel: () => void }) {
-  const { state, dispatch } = useGame();
-  const found = checkOf(choiceId);
+  const { state, story, dispatch } = useGame();
+  const found = checkOf(story, choiceId);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, [choiceId]);
   if (!state || !found) return null;
@@ -25,10 +24,10 @@ export function CheckPanel({ choiceId, onCancel }: { choiceId: string; onCancel:
   const attrs = CLASSES[state.classId];
   const result = state.lastCheck?.choiceId === choiceId ? state.lastCheck.result : null;
 
-  const bonus = check.claimId ? (Math.min(2, supportingOrigins(state.board, check.claimId, chapter1.evidence)) as 0 | 1 | 2) : 0;
+  const bonus = check.claimId ? (Math.min(2, supportingOrigins(state.board, check.claimId, story.evidence)) as 0 | 1 | 2) : 0;
   const spec: CheckSpec = result?.spec ?? {
     attribute: check.attribute, dc: check.dc, evidenceBonus: bonus,
-    advantage: check.claimId ? hasAdvantage(state.board, check.claimId, chapter1.evidence) : false,
+    advantage: check.claimId ? hasAdvantage(state.board, check.claimId, story.evidence) : false,
   };
   const outcome = result?.success ? check.onSuccess : check.onFailure;
 

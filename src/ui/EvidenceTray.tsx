@@ -1,4 +1,3 @@
-import { chapter1 } from '../content/chapter1';
 import { view } from '../engine/lens';
 import { useGame } from '../state/GameProvider';
 import { Button } from './Button';
@@ -7,9 +6,9 @@ import { Button } from './Button';
 const SLOTS = 4;
 
 export function EvidenceTray({ onOpen }: { onOpen: () => void }) {
-  const { state, lens } = useGame();
+  const { state, lens, story } = useGame();
   if (!state) return null;
-  const held = state.board.collected.flatMap((id) => chapter1.evidence.find((e) => e.id === id) ?? []);
+  const held = state.board.collected.flatMap((id) => story.evidence.find((e) => e.id === id) ?? []);
   return (
     <section className="tray" aria-labelledby="tray-title">
       <h2 id="tray-title">Evidence held</h2>

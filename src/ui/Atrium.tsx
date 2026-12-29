@@ -1,6 +1,5 @@
 import { Monitor, Sprout, Terminal } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { chapter1 } from '../content/chapter1';
 import { view } from '../engine/lens';
 import { useGame } from '../state/GameProvider';
 import { AtriumScene } from './AtriumScene';
@@ -13,7 +12,7 @@ import { Figure } from './Figure';
 const ICONS: Record<string, typeof Monitor> = { screen: Monitor, terminal: Terminal, juno: Sprout };
 
 export function Atrium({ onBoard }: { onBoard: () => void }) {
-  const { state, lens, dispatch } = useGame();
+  const { state, lens, story, dispatch } = useGame();
   const margin = useRef<HTMLDivElement>(null);
   const wasTalking = useRef(false);
   const talking = Boolean(state?.nodeId);
@@ -23,9 +22,9 @@ export function Atrium({ onBoard }: { onBoard: () => void }) {
   }, [talking]);
   if (!state) return null;
   const f = state.flags;
-  const page = view(chapter1.frontPages, lens);
+  const page = view(story.frontPages!, lens);
   // The view closes in on whoever is speaking. The narrator leaves it wide.
-  const speaker = state.nodeId ? chapter1.nodes[state.nodeId].speaker : null;
+  const speaker = state.nodeId ? story.nodes[state.nodeId].speaker : null;
   const focus = speaker === 'juno' || speaker === 'echo' ? speaker : undefined;
   const gathered = f['has-clip'] && f['has-repost'] && f['has-notice'];
   const canOpen = f['got-tag'] && f['got-log'] && f['asked-ilen'] && !f.account;
@@ -51,7 +50,7 @@ export function Atrium({ onBoard }: { onBoard: () => void }) {
         <div className="scene">
           <div className="stage">
           <div className="frame"><AtriumScene you={state.classId} node={state.nodeId} /></div>
-          {chapter1.hotspots.map((h) => {
+          {story.hotspots.map((h) => {
             const Icon = ICONS[h.id];
             return (
             <Button key={h.id} className={`hotspot hotspot-${h.id}`}
@@ -64,7 +63,7 @@ export function Atrium({ onBoard }: { onBoard: () => void }) {
           })}
           </div>
         </div>
-        {state.nodeId && chapter1.nodes[state.nodeId].still && (
+        {state.nodeId && story.nodes[state.nodeId].still && (
           <Footage key={state.nodeId} lens={lens}
             variant={state.nodeId === 'screen.reposted' ? 'reposted' : state.nodeId === 'screen.jump' ? 'jump' : 'plain'} />
         )}
@@ -73,7 +72,7 @@ export function Atrium({ onBoard }: { onBoard: () => void }) {
             <div className="margin" ref={margin} tabIndex={-1}>
               <Figure who={state.classId} size={72} />
               <p>{next}</p>
-              {canOpen && <Button className="primary" onClick={() => dispatch({ type: 'open', nodeId: chapter1.account })}>Open an account</Button>}
+              {canOpen && <Button className="primary" onClick={() => dispatch({ type: 'open', nodeId: story.account! })}>Open an account</Button>}
               {f.revisited && !f['chapter1-done'] && (
                 <Button className="primary" onClick={() => dispatch({ type: 'choose', choiceId: 'end', effects: [{ type: 'flag', flag: 'chapter1-done' }], next: null })}>
                   See your two front pages

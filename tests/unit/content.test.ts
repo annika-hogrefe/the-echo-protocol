@@ -44,7 +44,7 @@ describe('chapter 1', () => {
     const variants = [c.nodes['revisit.screen'].narration, c.nodes['revisit.juno'].narration,
       ...c.people.map((p) => p.description)];
     for (const v of variants) expect(new Set([v.mixed, v.harmony, v.frequency, v.witnesses]).size).toBe(4);
-    for (const f of factions) expect(c.frontPages[f]!.headline).not.toBe(c.frontPages.mixed.headline);
+    for (const f of factions) expect(c.frontPages![f]!.headline).not.toBe(c.frontPages!.mixed.headline);
   });
   it('gives each lens its own clue', () => {
     const screen = c.nodes['revisit.screen'].narration;

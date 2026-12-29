@@ -18,7 +18,8 @@ const isLastCheck = (v: unknown) =>
     isObject(v.result) && isObject(v.result.spec) && Array.isArray(v.result.dice));
 
 function isGameState(v: unknown): v is GameState {
-  return isObject(v) && v.version === 1 &&
+  return isObject(v) && v.version === 2 &&
+    (v.chapter === 1 || v.chapter === 2) && v.rumour === null &&
     typeof v.name === 'string' &&
     typeof v.classId === 'string' && Object.hasOwn(CLASSES, v.classId) &&
     (v.nodeId === null || typeof v.nodeId === 'string') &&
@@ -32,6 +33,9 @@ function isGameState(v: unknown): v is GameState {
     (v.steady === null || typeof v.steady === 'boolean');
 }
 
+/** Version 1 saves are Chapter 1 saves: nothing else in them has changed. */
+const upgrade = (v: unknown) => (isObject(v) && v.version === 1 ? { ...v, version: 2, chapter: 1, rumour: null } : v);
+
 export function loadGame(storage: Store): LoadResult {
   let raw: string | null;
   try {
@@ -41,7 +45,7 @@ export function loadGame(storage: Store): LoadResult {
   }
   if (raw === null) return { status: 'none' };
   try {
-    const state: unknown = JSON.parse(raw);
+    const state: unknown = upgrade(JSON.parse(raw));
     return isGameState(state) ? { status: 'ok', state } : { status: 'corrupt' };
   } catch {
     return { status: 'corrupt' };

@@ -1,3 +1,4 @@
+import type { ChapterNo } from '../content/chapters';
 import * as boardRules from '../engine/board';
 import type { Board, EvidenceFacts, PersonRole, Rating, Relation } from '../engine/board';
 import { better, type CheckResult } from '../engine/checks';
@@ -5,7 +6,9 @@ import { clampReputation } from '../engine/lens';
 import type { ClassId, Effect, Faction } from '../engine/types';
 
 export interface GameState {
-  version: 1;
+  version: 2;
+  chapter: ChapterNo;
+  rumour: null;
   name: string;
   classId: ClassId;
   nodeId: string | null;
@@ -47,7 +50,7 @@ const noFactions = () => ({ harmony: 0, frequency: 0, witnesses: 0 });
 
 export function newGame(name: string, classId: ClassId): GameState {
   return {
-    version: 1, name, classId, nodeId: null, place: 'atrium', flags: {},
+    version: 2, chapter: 1, rumour: null, name, classId, nodeId: null, place: 'atrium', flags: {},
     trust: noFactions(), reputation: noFactions(), secondLooks: 0, inventory: [],
     board: boardRules.emptyBoard(), lastCheck: null, usedChoices: {}, steady: null,
   };
