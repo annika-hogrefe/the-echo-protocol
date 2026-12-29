@@ -31,7 +31,7 @@ describe('saving', () => {
   });
   it('calls invalid JSON, a wrong version or a missing field corrupt', () => {
     const good = newGame('Rin', 'auditor');
-    const bad = ['{', 'null', '[]', JSON.stringify({ ...good, version: 3 }), JSON.stringify({ ...good, chapter: 9 }), JSON.stringify({ ...good, classId: 'bard' }),
+    const bad = ['{', 'null', '[]', JSON.stringify({ ...good, version: 4 }), JSON.stringify({ ...good, chapter: 9 }), JSON.stringify({ ...good, classId: 'bard' }),
       JSON.stringify({ ...good, board: {} }), JSON.stringify({ ...good, lastCheck: {} }),
       ...Object.keys(good).map((key) => JSON.stringify({ ...good, [key]: undefined }))];
     for (const raw of bad) expect(loadGame(memory(raw)), raw).toEqual({ status: 'corrupt' });
@@ -43,10 +43,24 @@ describe('saving', () => {
     const { chapter, rumour, ...rest } = mid;
     const v1 = { ...rest, version: 1, nodeId: 'screen', secondLooks: 2 };
     expect(loadGame(memory(JSON.stringify(v1))))
-      .toEqual({ status: 'ok', state: { ...v1, version: 2, chapter: 1, rumour: null } });
+      .toEqual({ status: 'ok', state: { ...v1, version: 3, chapter: 1, rumour: null, slips: {}, notice: null } });
   });
   it('survives blocked or full storage', () => {
     expect(saveGame(blocked, newGame('Rin', 'auditor'))).toBe(false);
     expect(loadGame(blocked)).toEqual({ status: 'none' });
+  });
+});
+
+describe('version 2 saves', () => {
+  it('open as version 3 and keep their rumour', () => {
+    const { slips, notice, ...rest } = newGame('Rin', 'auditor');
+    const rumour = { done: ['market'], intervened: [], counted: ['market'], held: [], atDoor: false };
+    const v2 = { ...rest, version: 2, chapter: 2, rumour, place: 'map' };
+    expect(loadGame(memory(JSON.stringify(v2))))
+      .toEqual({ status: 'ok', state: { ...v2, version: 3, slips: {}, notice: null } });
+  });
+  it('rejects a stack that is not one of the two', () => {
+    const bad = { ...newGame('Rin', 'auditor'), slips: { 'slip.1': 'c' } };
+    expect(loadGame(memory(JSON.stringify(bad))).status).toBe('corrupt');
   });
 });

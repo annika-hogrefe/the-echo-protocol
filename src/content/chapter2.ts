@@ -90,7 +90,10 @@ const nodes: Node[] = [
       { id: 'dessa.askBram', label: { mixed: 'Ask about the tag' }, next: 'dessa.bram', effects: [{ type: 'flag', flag: 'met-dessa' }] },
       { id: 'dessa.showStrip', label: { mixed: 'Show them the recorder strip' }, next: 'dessa.strip', requires: ['got-strip'], unless: 'showed-strip',
         effects: [{ type: 'flag', flag: 'showed-strip' }, { type: 'flag', flag: 'met-dessa' }, { type: 'intervene', location: 'market' }] },
-      { id: 'dessa.showBulletin', label: { mixed: 'Show them the bulletin' }, next: 'dessa.bulletin', unless: 'showed-strip' },
+      { id: 'dessa.showBulletin', label: { mixed: 'Show them the bulletin' }, next: 'dessa.bulletin', unless: 'showed-strip',
+        effects: [{ type: 'flag', flag: 'met-dessa' }] },
+      { id: 'dessa.askShutter', label: { mixed: 'Ask about their own shutter' }, next: 'dessa.first', requires: ['showed-strip'], unless: 'heard-shutter',
+        effects: [{ type: 'flag', flag: 'heard-shutter' }] },
       { id: 'dessa.leave', label: { mixed: 'Leave them to the stall' }, next: null },
     ],
   },
@@ -115,14 +118,14 @@ const nodes: Node[] = [
       4: { says: 'One shut. The pressure never moved. So it’s a door, not a breach. All right. I’ll say that to the ones shouting at the end stall, and mine stays up.' },
     },
     choices: [
-      { id: 'dessa.askFirst', label: { mixed: 'Ask about their own shutter' }, next: 'dessa.first' },
+      { id: 'dessa.askFirst', label: { mixed: 'Ask about their own shutter' }, next: 'dessa.first', effects: [{ type: 'flag', flag: 'heard-shutter' }] },
       { id: 'dessa.stripBack', label: { mixed: 'Leave them to it' }, next: null },
     ],
   },
   {
     id: 'dessa.first', speaker: 'dessa',
     narration: { mixed: 'It takes them a moment.' },
-    says: 'Me. I had mine half down before I’d finished reading. Before anyone. Don’t put that on your notice.',
+    says: 'Me. I had mine half down before I’d finished reading. Before anyone. Don’t write that down anywhere.',
     choices: [{ id: 'dessa.firstBack', label: { mixed: 'Say nothing' }, next: null }],
   },
 
@@ -162,9 +165,9 @@ const nodes: Node[] = [
 export const chapter2: Chapter = {
   nodes: Object.fromEntries(nodes.map((n) => [n.id, n])),
   hotspots: [
-    { id: 'tam', label: 'Tam', node: 'tam', revisit: 'tam' },
-    { id: 'dessa', label: 'Dessa', node: 'dessa', revisit: 'dessa' },
-    { id: 'recorder', label: 'The door recorder', node: 'recorder', revisit: 'recorder' },
+    { id: 'tam', label: 'Tam', node: 'tam', revisit: 'tam', place: 'market' },
+    { id: 'dessa', label: 'Dessa', node: 'dessa', revisit: 'dessa', place: 'market' },
+    { id: 'recorder', label: 'The door recorder', node: 'recorder', revisit: 'recorder', place: 'market' },
   ],
   opening: 'arrival',
   map: {
@@ -240,6 +243,6 @@ export const chapter2: Chapter = {
       bearsOn: { 'claim.sealTonight': 'supports' },
       title: { mixed: 'Tam’s account' },
       summary: { mixed: 'Saw Door 12 shut. No alarm.' },
-      detail: 'Tam was crossing with a load when Door 12 came down. They say there was no horn and no lamps turning. They also wrote the relay post, so this is the same witness a second time, not a second witness.' },
+      detail: 'Tam was crossing with a load when Door 12 came down. They say there was no horn and no lamps turning. It is one person, in one place, at one moment.' },
   ],
 };

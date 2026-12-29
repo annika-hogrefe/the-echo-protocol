@@ -18,12 +18,13 @@ const isPlaces = (v: unknown) => Array.isArray(v) && v.every((x) => (LOCATIONS a
 const isRumour = (v: unknown) =>
   isObject(v) && isPlaces(v.done) && isPlaces(v.intervened) && isPlaces(v.counted) && isPlaces(v.held) &&
   typeof v.atDoor === 'boolean';
+const isSlips = (v: unknown) => isObject(v) && Object.values(v).every((x) => x === 'a' || x === 'b');
 const isLastCheck = (v: unknown) =>
   v === null || (isObject(v) && typeof v.choiceId === 'string' && typeof v.rerolled === 'boolean' &&
     isObject(v.result) && isObject(v.result.spec) && Array.isArray(v.result.dice));
 
 function isGameState(v: unknown): v is GameState {
-  return isObject(v) && v.version === 2 &&
+  return isObject(v) && v.version === 3 && isSlips(v.slips) && v.notice === null &&
     ((v.chapter === 1 && v.rumour === null) || (v.chapter === 2 && isRumour(v.rumour))) &&
     typeof v.name === 'string' &&
     typeof v.classId === 'string' && Object.hasOwn(CLASSES, v.classId) &&
@@ -38,8 +39,11 @@ function isGameState(v: unknown): v is GameState {
     (v.steady === null || typeof v.steady === 'boolean');
 }
 
-/** Version 1 saves are Chapter 1 saves: nothing else in them has changed. */
-const upgrade = (v: unknown) => (isObject(v) && v.version === 1 ? { ...v, version: 2, chapter: 1, rumour: null } : v);
+/** Version 1 saves are Chapter 1 saves. Version 2 saves had no slips or notice yet. */
+function upgrade(v: unknown) {
+  const two = isObject(v) && v.version === 1 ? { ...v, version: 2, chapter: 1, rumour: null } : v;
+  return isObject(two) && two.version === 2 ? { ...two, version: 3, slips: {}, notice: null } : two;
+}
 
 export function loadGame(storage: Store): LoadResult {
   let raw: string | null;

@@ -4,13 +4,18 @@ import type { Board, EvidenceFacts, PersonRole, Rating, Relation } from '../engi
 import { better, type CheckResult } from '../engine/checks';
 import { clampReputation } from '../engine/lens';
 import { emptyRumour, intervene, leave, markDone, type LocationId, type Rumour } from '../engine/rumour';
+import type { Stack } from '../engine/slips';
 import type { ClassId, Effect, Faction } from '../engine/types';
 
 export interface GameState {
-  version: 2;
+  version: 3;
   chapter: ChapterNo;
   /** Null until the Undercurrent. */
   rumour: Rumour | null;
+  /** Which stack each message slip is in. */
+  slips: Record<string, Stack>;
+  /** Nothing until the notice at Door 12 is started. */
+  notice: null;
   name: string;
   classId: ClassId;
   nodeId: string | null;
@@ -54,7 +59,7 @@ const noFactions = () => ({ harmony: 0, frequency: 0, witnesses: 0 });
 
 export function newGame(name: string, classId: ClassId): GameState {
   return {
-    version: 2, chapter: 1, rumour: null, name, classId, nodeId: null, place: 'atrium', flags: {},
+    version: 3, chapter: 1, rumour: null, slips: {}, notice: null, name, classId, nodeId: null, place: 'atrium', flags: {},
     trust: noFactions(), reputation: noFactions(), secondLooks: 0, inventory: [],
     board: boardRules.emptyBoard(), lastCheck: null, usedChoices: {}, steady: null,
   };
@@ -113,7 +118,7 @@ export function reducer(state: GameState, action: Action, facts: EvidenceFacts[]
     case 'travel':
       return { ...state, place: action.place, nodeId: null };
     case 'leave':
-      return state.rumour ? { ...state, rumour: leave(state.rumour, action.location), place: 'map', nodeId: null } : state;
+      return state.rumour && !state.rumour.atDoor ? { ...state, rumour: leave(state.rumour, action.location), place: 'map', nodeId: null } : state;
     case 'nextChapter':
       if (state.chapter !== 1 || !state.flags['chapter1-done']) return state;
       return { ...state, chapter: 2, rumour: emptyRumour(), place: 'arrival', nodeId: 'arrival', lastCheck: null };

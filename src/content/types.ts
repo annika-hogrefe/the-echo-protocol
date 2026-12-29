@@ -1,7 +1,7 @@
 import type { EvidenceFacts } from '../engine/board';
 import type { Variant } from '../engine/lens';
 import type { LocationId, Stage } from '../engine/rumour';
-import type { Attribute, Effect } from '../engine/types';
+import type { Attribute, ClassId, Effect } from '../engine/types';
 
 export interface Outcome { next: string | null; effects: Effect[] }
 export interface Check {
@@ -21,6 +21,8 @@ export interface Choice {
   effects?: Effect[];
   requires?: string[];
   unless?: string;
+  /** Offered only to this class. */
+  forClass?: ClassId;
   check?: Check;
 }
 export interface Node {
@@ -43,7 +45,7 @@ export interface EvidenceDef extends EvidenceFacts {
 export interface ItemDef { id: string; name: string; from: string }
 export interface ClaimDef { id: string; text: string }
 export interface Person { id: string; name: string; knownWith?: string; description: Variant<string> }
-export interface Hotspot { id: string; label: string; node: string; revisit: string }
+export interface Hotspot { id: string; label: string; node: string; revisit: string; place?: LocationId }
 export interface FrontPage { masthead: string; headline: string; standfirst: string; has: string; omits: string }
 /** Words on the Undercurrent map. */
 export interface MapText {

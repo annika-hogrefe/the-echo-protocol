@@ -23,7 +23,7 @@ export function stageOf({ counted, held }: Rumour): Stage {
 const add = (list: LocationId[], at: LocationId) => (list.includes(at) ? list : [...list, at]);
 
 export function markDone(r: Rumour, at: LocationId): Rumour {
-  return r.done.includes(at) ? r : { ...r, done: add(r.done, at) };
+  return r.atDoor || r.done.includes(at) ? r : { ...r, done: add(r.done, at) };
 }
 
 export function intervene(r: Rumour, at: LocationId): Rumour {
@@ -32,7 +32,7 @@ export function intervene(r: Rumour, at: LocationId): Rumour {
 }
 
 export function leave(r: Rumour, at: LocationId): Rumour {
-  if (!r.done.includes(at)) return r;
+  if (r.atDoor || !r.done.includes(at)) return r;
   const held = r.intervened.includes(at) ? add(r.held, at) : r.held;
   return { ...r, counted: add(r.counted, at), held };
 }

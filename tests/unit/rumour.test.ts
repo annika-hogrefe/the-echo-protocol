@@ -66,3 +66,17 @@ describe('the rumour in the game', () => {
     expect(load({ done: [] })).toBe('corrupt');
   });
 });
+
+describe('at Door 12', () => {
+  it('changes nothing more', () => {
+    const door = toDoor(all());
+    expect(door.atDoor).toBe(true);
+    for (const at of orders[0]) {
+      expect(markDone(door, at)).toBe(door);
+      expect(intervene(door, at)).toBe(door);
+      expect(leave(door, at)).toBe(door);
+    }
+    const state = { ...newGame('Rin', 'auditor'), chapter: 2 as const, rumour: door, place: 'door' };
+    expect(reducer(state, { type: 'leave', location: 'market' }, []).place).toBe('door');
+  });
+});

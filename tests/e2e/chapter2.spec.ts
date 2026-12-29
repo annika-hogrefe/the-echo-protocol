@@ -76,19 +76,21 @@ test('Tam’s account is the post’s own author, and says so when asked', async
   expect((await saved(page)).board.collected).toContain('ev.tamAccount');
 });
 
-test('the market can be played by keyboard on a phone', async ({ page }) => {
+test('the market can be played by keyboard on a phone, whoever you are talking to', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   useKeyboard(page);
   await toMarket(page);
-  await activate(page, btn(page, 'Tam'));
-  const talk = (await page.getByRole('region', { name: 'Conversation' }).boundingBox())!;
-  for (const name of ['Tam', 'Dessa', 'The door recorder', 'Leave the market']) {
-    const box = (await btn(page, name).boundingBox())!;
-    await expect(btn(page, name)).toBeVisible();
-    expect(box.y + box.height <= talk.y || box.y >= talk.y + talk.height, name).toBe(true);
-    expect(box.x + box.width).toBeLessThanOrEqual(390);
+  for (const who of ['Tam', 'Dessa', 'The door recorder']) {
+    await activate(page, btn(page, who));
+    const talk = (await page.getByRole('region', { name: 'Conversation' }).boundingBox())!;
+    for (const name of ['Tam', 'Dessa', 'The door recorder', 'Leave the market']) {
+      const box = (await btn(page, name).boundingBox())!;
+      await expect(btn(page, name)).toBeVisible();
+      expect(box.y + box.height <= talk.y || box.y >= talk.y + talk.height, `${who}: ${name}`).toBe(true);
+      expect(box.x + box.width).toBeLessThanOrEqual(390);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
 for (const [w, h] of [[1280, 720], [1600, 900]]) {

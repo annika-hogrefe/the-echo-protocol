@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { isOpen } from '../engine/choices';
 import { view } from '../engine/lens';
 import { stageOf } from '../engine/rumour';
 import { useGame } from '../state/GameProvider';
@@ -22,10 +23,7 @@ export function Conversation() {
 
   const checking = state.lastCheck?.choiceId ?? pending;
   const person = story.people.find((p) => p.id === node.speaker);
-  const open = node.choices.filter((c) =>
-    (c.requires ?? []).every((f) => state.flags[f]) &&
-    !(c.unless && state.flags[c.unless]) &&
-    !(c.check && state.usedChoices[c.id]));
+  const open = node.choices.filter((c) => isOpen(c, state));
 
   const now = state.rumour ? node.atStage?.[stageOf(state.rumour)] : undefined;
   const says = now?.says ?? node.says;
