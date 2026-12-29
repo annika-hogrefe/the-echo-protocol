@@ -1,4 +1,4 @@
-import { Cog, FileText, Layers, Store, Weight } from 'lucide-react';
+import { AudioLines, Cog, FileText, Layers, Megaphone, Store, User, Weight } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { stageOf, type LocationId, type Stage } from '../engine/rumour';
 import type { ClassId } from '../engine/types';
@@ -8,7 +8,7 @@ import { Conversation } from './Conversation';
 import { EvidenceTray } from './EvidenceTray';
 import { Figure } from './Figure';
 
-const ICONS: Record<string, typeof Store> = { tam: Weight, dessa: Store, recorder: Cog, slips: Layers, oru: FileText };
+const ICONS: Record<string, typeof Store> = { tam: Weight, dessa: Store, recorder: Cog, slips: Layers, oru: FileText, deck: AudioLines, notice: Megaphone, kai: User };
 
 interface Props {
   location: LocationId;
@@ -36,6 +36,8 @@ export function Place({ location, scene, next, leave, panel, onBoard }: Props) {
   const { name, looks } = story.map.places[location];
   const speaker = state.nodeId ? story.nodes[state.nodeId].speaker : 'narrator';
   const done = state.rumour.done.includes(location);
+  // A roll on screen has to be finished before turning to anything else.
+  const rolling = state.lastCheck !== null;
   const opened = state.nodeId ? panel?.(state.nodeId) : null;
 
   return (
@@ -48,7 +50,7 @@ export function Place({ location, scene, next, leave, panel, onBoard }: Props) {
             {story.hotspots.filter((h) => h.place === location).map((h) => {
               const Icon = ICONS[h.id];
               return (
-                <Button key={h.id} className={`hotspot hotspot-${h.id}`}
+                <Button key={h.id} className={`hotspot hotspot-${h.id}`} disabled={rolling}
                   aria-current={state.nodeId?.split('.')[0] === h.id || undefined}
                   onClick={() => dispatch({ type: 'open', nodeId: h.node })}>
                   <Icon aria-hidden /><span className="name">{h.label}</span>
@@ -64,9 +66,11 @@ export function Place({ location, scene, next, leave, panel, onBoard }: Props) {
               <p>{looks![stage]} {next}</p>
             </div>
           ))}
-          <div className="way-out">
-            <Button className={done && !state.nodeId ? 'primary' : 'quiet'} onClick={() => dispatch({ type: 'leave', location })}>{leave}</Button>
-          </div>
+          {!rolling && (
+            <div className="way-out">
+              <Button className={done && !state.nodeId ? 'primary' : 'quiet'} onClick={() => dispatch({ type: 'leave', location })}>{leave}</Button>
+            </div>
+          )}
         </div>
         <EvidenceTray onOpen={onBoard} />
       </div>

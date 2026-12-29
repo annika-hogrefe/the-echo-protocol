@@ -7,6 +7,8 @@ export interface EvidenceFacts {
   id: string;
   origin: string;
   bearsOn: Record<string, Relation>;
+  /** Weak context: it prompts an erratum only if you had taken a position, not from an open question. */
+  positionOnly?: boolean;
 }
 
 export interface Erratum {
@@ -64,8 +66,9 @@ function retreats(from: Rating, to: Rating): boolean {
 }
 
 /** Contrary or qualifying evidence first examined since the position was taken, from a new source. */
-function newDoubt(b: Board, claimId: string, since: number, facts: EvidenceFacts[]) {
+function newDoubt(b: Board, claimId: string, { rating, at: since }: { rating: Rating; at: number }, facts: EvidenceFacts[]) {
   return facts.find((f) => {
+    if (f.positionOnly && rating !== 'likely' && rating !== 'established') return false;
     const relation = f.bearsOn[claimId];
     if (relation !== 'contradicts' && relation !== 'unsettled') return false;
     if ((b.examined[f.id] ?? 0) <= since) return false;
@@ -82,7 +85,7 @@ export function rate(
 
   let erratum: Erratum | null = null;
   if (prev && retreats(prev.rating, rating) && !b.errata.some((e) => e.claimId === claimId)) {
-    const prompt = newDoubt(b, claimId, prev.at, facts);
+    const prompt = newDoubt(b, claimId, prev, facts);
     if (prompt) erratum = { claimId, from: prev.rating, to: rating, promptedBy: prompt.id };
   }
 

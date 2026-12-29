@@ -103,3 +103,8 @@ export async function stackSlips(page: Page, wrong: number[] = []) {
       .getByRole('button', { name: right ? 'Right stack' : 'Left stack', exact: true }));
   }
 }
+
+export async function toHideout(page: Page, cls = 'Auditor') {
+  await toUndercurrent(page, cls);
+  await tap(page, 'Read the bulletin', 'Read the relay post', 'Look around', 'KAI’s hideout');
+}

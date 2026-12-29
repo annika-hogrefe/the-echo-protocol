@@ -1,3 +1,4 @@
+import { collect, emptyBoard, examine, rate, type Rating } from '../../src/engine/board';
 import { describe, expect, it } from 'vitest';
 import { reaction, resultOf, stands, type Heading, type Post, type StatementId } from '../../src/engine/notice';
 
@@ -36,4 +37,21 @@ describe('the notice', () => {
     expect(reaction([p('tonight', 'confirmed', 'ev.audio')], 'none')).toBe(1);
     expect(reaction([p('closed', 'confirmed', 'ev.strip'), p('onUs', 'confirmed', 'ev.slip')], 'none')).toBe(0);
   });
+});
+
+describe('the chime notice on the board', () => {
+  const facts = [{ id: 'chime', origin: 'station-notice', bearsOn: { c: 'unsettled' as const }, positionOnly: true }];
+  const after = (first: Rating, then: Rating) => {
+    let b = collect(emptyBoard(), 'chime');
+    b = rate(b, 'c', first, facts).board;
+    b = examine(b, 'chime');
+    return [b.errata.length, rate(b, 'c', then, facts)] as const;
+  };
+  it('earns nothing just by being read', () => expect(after('likely', 'likely')[0]).toBe(0));
+  it('earns an erratum when you back off a position you held', () => {
+    for (const [from, to] of [['likely', 'open'], ['established', 'likely'], ['likely', 'unproven']] as const) {
+      expect(after(from, to)[1].erratum?.promptedBy, `${from} to ${to}`).toBe('chime');
+    }
+  });
+  it('earns none from an open question, which held no position', () => expect(after('open', 'unproven')[1].erratum).toBeNull());
 });

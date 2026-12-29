@@ -1,10 +1,7 @@
-import { LOCATIONS, stageOf, type LocationId } from '../engine/rumour';
+import { LOCATIONS, stageOf } from '../engine/rumour';
 import { useGame } from '../state/GameProvider';
 import { Button } from './Button';
 import { EvidenceTray } from './EvidenceTray';
-import { Placeholder } from './Placeholder';
-
-const BUILT: LocationId[] = ['wall', 'market'];
 
 /** Three places, each with its own shape, under how far the rumour has got. */
 export function RumourMap({ onBoard }: { onBoard: () => void }) {
@@ -33,12 +30,8 @@ export function RumourMap({ onBoard }: { onBoard: () => void }) {
           const place = story.map!.places[id];
           return (
             <li key={id} className={`place place-${id}`}>
-              {BUILT.includes(id) ? (
-                <>
-                  <Button onClick={() => dispatch({ type: 'travel', place: id })}>{place.name}</Button>
-                  <p>{state.rumour!.counted.includes(id) ? place.seen : place.about}</p>
-                </>
-              ) : <Placeholder label={place.name} />}
+              <Button onClick={() => dispatch({ type: 'travel', place: id })}>{place.name}</Button>
+              <p>{state.rumour!.counted.includes(id) ? place.seen : place.about}</p>
             </li>
           );
         })}

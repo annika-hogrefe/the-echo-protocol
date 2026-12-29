@@ -3,7 +3,7 @@
  * Nothing plays before the player's first click or key press, and nothing is told by sound alone.
  */
 export const SOUND_KEY = 'echo-protocol/sound';
-export type Effect = 'click' | 'type' | 'roll' | 'collect';
+export type Effect = 'click' | 'type' | 'roll' | 'collect' | 'oldAudio';
 
 let ctx: AudioContext | null = null;
 let on = localStorage.getItem(SOUND_KEY) !== 'off';
@@ -75,11 +75,29 @@ export function setSound(value: boolean) {
   listeners.forEach((fn) => fn());
 }
 
+/** A three-note chime, hiss, and a muffled voice with no words in it. The words are on screen. */
+function oldAudio(c: AudioContext) {
+  [784, 659.3, 523.3].forEach((f, i) => note(f, { at: i * 0.35, length: 0.5, level: 0.06 }));
+  const hiss = c.createBuffer(1, c.sampleRate * 3, c.sampleRate);
+  // A fixed sequence, not chance: the dice are the only thing that rolls.
+  let x = 1;
+  const data = hiss.getChannelData(0);
+  for (let i = 0; i < data.length; i++) { x = (x * 16807) % 2147483647; data[i] = x / 1073741823.5 - 1; }
+  const source = c.createBufferSource();
+  source.buffer = hiss;
+  const soft = c.createGain();
+  soft.gain.value = 0.015;
+  source.connect(soft).connect(c.destination);
+  source.start(c.currentTime + 0.9);
+  [190, 230, 175, 250, 210, 160].forEach((f, i) => note(f, { at: 1.3 + i * 0.28, length: 0.24, level: 0.05, type: 'sawtooth' }));
+}
+
 export function play(effect: Effect) {
   if (!on || ctx?.state !== 'running') return;
   if (effect === 'click') note(620, { length: 0.07, level: 0.07, type: 'triangle' });
   if (effect === 'type') note(1900, { length: 0.02, level: 0.012, type: 'square' });
   if (effect === 'roll') [210, 340, 260, 400, 230, 310, 520].forEach((f, i) => note(f, { at: i * 0.06, length: 0.07, level: 0.07, type: 'square' }));
+  if (effect === 'oldAudio') oldAudio(ctx);
   if (effect === 'collect') [523.3, 784, 1046.5].forEach((f, i) => note(f, { at: i * 0.11, length: 0.6, level: 0.06 }));
 }
 

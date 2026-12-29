@@ -156,6 +156,13 @@ summary { cursor: pointer; color: var(--muted); }
 .slips-panel li[data-stack='b'] { border-right: 4px double var(--accent); }
 .slips-panel [role='group'] { display: flex; gap: var(--s2); flex-wrap: wrap; }
 .slips-panel [aria-pressed='true'] { background: var(--accent); color: var(--deep-space); border-color: var(--accent); }
+/* KAI's hideout: the same surfaces, plus dead screens. */
+.scene-art.hideout-art .screen { fill: var(--elevated); stroke: var(--muted-blue); stroke-width: 6; }
+.scene-art.hideout-art .written { fill: none; stroke: var(--accent); stroke-width: 3; }
+.hotspot-deck { top: 63%; left: 36%; transform: translateX(-50%); white-space: nowrap; }
+.hotspot-notice { bottom: 3%; left: 8%; }
+.hotspot-kai { bottom: 3%; right: 6%; }
+.visor[data-focus='kai'] .frame .scene-art { transform: scale(2); transform-origin: 90% 92%; }
 /* The market's surfaces, all from the palette. */
 .scene-art.market-art .back { fill: var(--deep-space); }
 .scene-art.market-art .ceiling { fill: var(--navy); }
@@ -296,6 +303,12 @@ main { animation: enter 240ms ease-out; }
   .hotspot-slips { left: 26.3%; top: 64%; width: 18%; height: 20%; right: auto; bottom: auto; }
   .hotspot-oru { left: 80%; top: 54%; width: 16%; height: 34%; right: auto; bottom: auto; }
   .hotspot-slips .name, .hotspot-oru .name { bottom: calc(100% + 2px); }
+  .hotspot-deck { left: 38.8%; top: 63%; width: 11%; height: 19%; }
+  .hotspot-notice { left: 22.5%; top: 27%; width: 11%; height: 20%; right: auto; bottom: auto; }
+  .hotspot-kai { left: 78.1%; top: 54%; width: 17%; height: 34%; right: auto; bottom: auto; }
+  .hotspot-deck .name, .hotspot-notice .name, .hotspot-kai .name { bottom: calc(100% + 2px); }
+  .visor[data-focus='kai'] { --cx: .78; --cy: .73; --tx: 73vw; --ty: 52vh; }
+  .visor[data-focus='kai'] .band { left: auto; right: calc(100vw - var(--tx) + .17 * var(--w)); }
   .visor[data-focus='oru'] { --cx: .8; --cy: .71; --tx: 73vw; --ty: 52vh; }
   .visor[data-focus='oru'] .band { left: auto; right: calc(100vw - var(--tx) + .17 * var(--w)); }
   .visor .band:has(.slips-panel) { top: 84px; bottom: var(--s3); left: 50%; right: auto; transform: translateX(-50%); width: min(96vw, 900px); max-height: none; overflow: visible; padding: 0; background: none; }
@@ -494,7 +507,6 @@ button.slot { animation: arrive .8s ease-out; }
 /* A tall shaft, a wide low deck, a crooked crawl space. */
 .places { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 3fr); gap: var(--s4); align-items: end; }
 .place { display: grid; gap: var(--s2); align-content: end; justify-items: center; text-align: center; padding: var(--s4) var(--s3); background: var(--panel); border-top: 2px solid var(--muted-blue); }
-.place .placeholder { border: 0; background: none; padding: 0; }
 .place-wall { min-height: 320px; }
 .place-market { min-height: 200px; border-top-color: var(--accent); }
 .place-hideout { min-height: 250px; border-top: 0; clip-path: polygon(0 12%, 58% 0, 64% 9%, 100% 4%, 100% 100%, 0 100%); }

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { activate, btn, stackSlips, tap, toMarket, toUndercurrent, toWall, useKeyboard } from './helpers';
+import { activate, btn, stackSlips, tap, toMarket, toUndercurrent, toWall, useKeyboard, loadDice, toHideout } from './helpers';
 
 test('the two front pages lead down to the Undercurrent', async ({ page }) => {
   await toUndercurrent(page);
@@ -17,12 +17,13 @@ test('both documents reach the board, and only the first one read earns trust', 
   await expect(page.getByRole('group', { name: 'People will be sealed in tonight', exact: true })).toBeVisible();
 });
 
-test('the map offers only what is built', async ({ page }) => {
+test('the map offers all three places', async ({ page }) => {
   await toUndercurrent(page);
   await tap(page, 'Read the bulletin', 'Read the relay post', 'Look around');
   await expect(btn(page, 'The market')).toBeVisible();
   await expect(btn(page, 'Relay wall')).toBeVisible();
-  await expect(page.getByRole('button', { name: /hideout/i })).toHaveCount(0);
+  await expect(btn(page, 'KAI’s hideout')).toBeVisible();
+  await expect(page.getByText('PLACEHOLDER')).toHaveCount(0);
   await expect(page.locator('[data-stage]')).toHaveAttribute('data-stage', '1');
   await expect(page.getByRole('main')).toBeFocused();
 });
@@ -190,5 +191,71 @@ for (const [w, h] of [[1280, 720], [1600, 900]]) {
     await page.setViewportSize({ width: w, height: h });
     await toWall(page);
     for (const name of ['The message slips', 'Oru', 'Leave the wall']) await btn(page, name).click({ trial: true });
+  });
+}
+
+const listen = (page: import('@playwright/test').Page) => tap(page, 'The audio deck', 'Play it and listen behind the voice', 'Step back');
+
+test('playing the recording gives the slip, with its words on screen and the sound off', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('echo-protocol/sound', 'off'));
+  await toHideout(page);
+  await tap(page, 'The audio deck', 'Play it and listen behind the voice');
+  const talk = page.getByRole('region', { name: 'Conversation' });
+  await expect(talk).toContainText('[three-note deck chime]');
+  await expect(talk).toContainText('seal test, 02:40, alarm muted');
+  expect((await saved(page)).board.collected).toEqual(expect.arrayContaining(['ev.audio', 'ev.slip']));
+  await tap(page, 'Step back', 'Leave the hideout');
+  await expect(stage(page)).toHaveAttribute('data-stage', '2');
+});
+
+test('the chime notice joins the board only after the recording', async ({ page }) => {
+  await toHideout(page);
+  await tap(page, 'The station notice');
+  await expect(btn(page, 'Compare it with the recording')).toHaveCount(0);
+  await tap(page, 'Step back');
+  await listen(page);
+  await tap(page, 'The station notice', 'Compare it with the recording');
+  expect((await saved(page)).board.collected).toContain('ev.chimeNotice');
+  expect((await saved(page)).board.errata).toEqual([]);
+});
+
+test('KAI pulls the audio on a good roll, and a reload does not roll again', async ({ page }) => {
+  await loadDice(page, 18);
+  await toHideout(page);
+  await listen(page);
+  await tap(page, 'KAI', /Ask him to pull the audio/, 'Roll');
+  await expect(btn(page, 'Leave the hideout')).toHaveCount(0);
+  await expect(page.locator('.hotspot-deck')).toBeDisabled();
+  const rolled = (await saved(page)).lastCheck.result.dice;
+  await page.reload();
+  await tap(page, 'Continue');
+  await expect(btn(page, 'Roll')).toHaveCount(0);
+  expect((await saved(page)).lastCheck.result.dice).toEqual(rolled);
+  await page.getByTestId('dice').getByRole('button', { name: 'Continue' }).click();
+  expect((await saved(page)).rumour.intervened).toEqual(['hideout']);
+  await tap(page, 'Step back', 'KAI');
+  await expect(btn(page, /pull the audio|Challenge him/)).toHaveCount(0);
+});
+
+test('a failed talk closes it, but the source and the paused message can still be asked about', async ({ page }) => {
+  await loadDice(page, 2);
+  await toHideout(page);
+  await listen(page);
+  await tap(page, 'KAI', /Ask him to pull the audio/, 'Roll');
+  await page.getByTestId('dice').getByRole('button', { name: 'Continue' }).click();
+  const state = await saved(page);
+  expect([state.rumour.intervened, state.flags['kai-failed']]).toEqual([[], true]);
+  await tap(page, 'Step back', 'KAI', 'Ask where the recording came from');
+  await tap(page, 'Go on');
+  await expect(page.getByRole('region', { name: 'Conversation' })).toContainText('Not from last night');
+  await tap(page, 'Say something else', 'Ask about the paused message');
+  await expect(btn(page, /play/i)).toHaveCount(0);
+});
+
+for (const [w, h] of [[1280, 720], [1600, 900]]) {
+  test(`at ${w}x${h} the hideout’s places can be clicked`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await toHideout(page);
+    for (const name of ['The audio deck', 'The station notice', 'KAI', 'Leave the hideout']) await btn(page, name).click({ trial: true });
   });
 }

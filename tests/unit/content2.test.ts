@@ -22,12 +22,13 @@ describe('chapter 2', () => {
     expect(new Set([looks[1], looks[2], looks[3]]).size).toBe(3);
   });
   it('counts the market only for reading the strip, and calms it only with the strip', () => {
-    const doing = (type: string) => choices.filter((ch) => (ch.effects ?? []).some((f) => f.type === type)).map((ch) => ch.id);
     const at = (type: string, location: string) =>
       choices.filter((ch) => (ch.effects ?? []).some((f) => f.type === type && 'location' in f && f.location === location)).map((ch) => ch.id);
     expect([at('done', 'market'), at('intervene', 'market')]).toEqual([['recorder.readStrip'], ['dessa.showStrip']]);
     expect([at('done', 'wall'), at('intervene', 'wall')]).toEqual([['oru.readList'], ['slips.pin']]);
-    expect(doing('done').length + doing('intervene').length).toBeGreaterThanOrEqual(4);
+    expect([at('done', 'hideout'), at('intervene', 'hideout')]).toEqual([['deck.play'], []]);
+    expect(c.nodes.kai.choices.find((ch) => ch.id === 'hideout.pull')!.check!.onSuccess.effects)
+      .toContainEqual({ type: 'intervene', location: 'hideout' });
   });
   it('has Dessa mention the shouting only once there is shouting', () => {
     const n = c.nodes['dessa.strip'];
@@ -69,5 +70,22 @@ describe('chapter 2', () => {
     const words = JSON.stringify([list, c.nodes['oru.list']]);
     expect(words).toContain('Saar, I.');
     expect(words).not.toMatch(/Ines|Teller|Bram|Tovi/);
+  });
+  it('gives the slip to anyone who plays the recording, with no roll or class', () => {
+    const play = c.nodes.deck.choices.find((ch) => ch.id === 'deck.play')!;
+    expect([play.check, play.forClass, play.requires]).toEqual([undefined, undefined, undefined]);
+    expect(play.effects).toContainEqual({ type: 'collect', evidenceId: 'ev.slip' });
+  });
+  it('never says the recording is old: the notice only casts doubt', () => {
+    const audio = c.evidence.find((e) => e.id === 'ev.audio')!;
+    expect(JSON.stringify([audio.originName, audio.title, audio.summary, audio.detail, c.nodes['deck.heard']])).not.toMatch(/\bold\b|months ago/);
+    const chime = c.evidence.find((e) => e.id === 'ev.chimeNotice')!;
+    expect(chime.detail).toMatch(/Lower-deck speakers/i);
+    expect(chime.detail).toMatch(/\bor\b/);
+    expect(c.nodes['kai.source'].says).toContain('Not from last night');
+  });
+  it('never ties KAI to the cut', () => {
+    const kai = Object.values(c.nodes).filter((n) => n.id.startsWith('kai') || n.id.startsWith('deck'));
+    expect(JSON.stringify(kai)).not.toMatch(/transmission|cut the/i);
   });
 });
