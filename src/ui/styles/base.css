@@ -496,7 +496,6 @@ button.slot { animation: arrive .8s ease-out; }
 /* The Undercurrent. One column; the evidence tray stays in the flow here, whatever the window. */
 .under { display: grid; gap: var(--s5); width: min(100%, 900px); margin-inline: auto; }
 .under .page-head { margin-bottom: 0; }
-.under .under-art { min-height: 220px; }
 .under .tray { position: static; width: auto; border-top: var(--line); padding-top: var(--s3); }
 .under .tray h2 { background: none; padding: 0; }
 .under .tray ul { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
@@ -542,3 +541,6 @@ button.slot { animation: arrive .8s ease-out; }
 .happened { display: grid; gap: var(--s4); justify-items: start; }
 .answer { display: grid; gap: var(--s3); justify-items: center; text-align: center; }
 .signal { padding: var(--s5) var(--s4); border-block: var(--line); }
+.lift-art { width: 100%; height: auto; }
+.lift-art .car { fill: var(--navy); }
+.lift-art .gate { fill: none; stroke: var(--muted-blue); stroke-width: 8; }

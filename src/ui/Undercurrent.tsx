@@ -4,7 +4,7 @@ import { Door } from './Door';
 import { EvidenceTray } from './EvidenceTray';
 import { Hideout } from './Hideout';
 import { Market } from './Market';
-import { Placeholder } from './Placeholder';
+import { LiftScene } from './LiftScene';
 import { RumourMap } from './RumourMap';
 import { Wall } from './Wall';
 
@@ -20,7 +20,7 @@ export function Undercurrent({ onBoard }: { onBoard: () => void }) {
   return (
     <div className="under">
       <header className="page-head"><h1>The Undercurrent</h1></header>
-      <Placeholder className="under-art" label="The lift opening onto the Undercurrent" />
+      <LiftScene you={state.classId} />
       {state.nodeId && <div className="under-talk"><Conversation key={state.nodeId} /></div>}
       <EvidenceTray onOpen={onBoard} />
     </div>

@@ -269,6 +269,23 @@ const visitAll = async (page: import('@playwright/test').Page) => {
 };
 
 for (const cls of ['Auditor', 'Mediator', 'Splicer', 'Drifter']) {
+  test(`a ${cls} can play the chapter from the lift to SOL, with no placeholder left`, async ({ page }) => {
+    const none = () => expect(page.getByText('PLACEHOLDER')).toHaveCount(0);
+    await toUndercurrent(page, cls);
+    await expect(page.getByRole('img', { name: /The lift/ })).toBeVisible();
+    await none();
+    await tap(page, 'Read the bulletin', 'Read the relay post', 'Look around');
+    await none();
+    await visitAll(page);
+    await tap(page, 'Go to Door 12');
+    await none();
+    await sortAll(page);
+    await unsure(page).check();
+    await post(page).click();
+    await expect(page.getByText('Chapter 3 is still being made.')).toBeVisible();
+    await none();
+  });
+
   test(`a ${cls} can finish all three places without the ability`, async ({ page }) => {
     await toUndercurrent(page, cls);
     await tap(page, 'Read the bulletin', 'Read the relay post', 'Look around');
