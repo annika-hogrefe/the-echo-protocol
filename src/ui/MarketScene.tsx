@@ -70,10 +70,15 @@ export function MarketScene({ you, node, stage }: { you: ClassId; node: string |
         </g>
       ))}
 
-      {stage >= 2 && <g data-layer="queue">{[430, 470, 508, 544, 578].map((x, i) => <Far key={x} x={x} y={668 - i * 6} k={1.15 - i * .07} />)}</g>}
+      {stage >= 2 && <g data-layer="queue">{[718, 754, 788, 820, 850].map((x, i) => <Far key={x} x={x} y={688 - i * 10} k={1.3 - i * .1} />)}</g>}
       {shut && <g data-layer="bedding">
-        {[1150, 1210].map((x, i) => <g key={x}><Far x={x} y={680 - i * 22} /><ellipse className="far" cx={x} cy={588 - i * 22} rx="34" ry="16" /></g>)}
-        {[990, 1022, 1052].map((x) => <Far key={x} x={x} y={650} k={.9} />)}
+        {[1062, 1128].map((x, i) => (
+          <g key={x}>
+            <Far x={x} y={700 - i * 24} k={1.25} />
+            <path className="bundle" d={`M${x - 34} ${604 - i * 24}q4-28 36-26q34 2 32 28q-34 12-68-2ZM${x - 12} ${578 - i * 24}l8 34M${x + 14} ${579 - i * 24}l-4 34`} />
+          </g>
+        ))}
+        {[1452, 1492, 1530].map((x) => <Far key={x} x={x} y={690} k={1.2} />)}
       </g>}
       {stage === 4 && <g data-layer="frame"><path className="joint frame-carried" d="M700 590l190-40M710 640l190-40M730 584l12 50M856 558l12 50" /><Far x={700} y={670} /><Far x={900} y={630} /></g>}
 

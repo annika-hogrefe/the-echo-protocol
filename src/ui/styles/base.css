@@ -151,7 +151,9 @@ summary { cursor: pointer; color: var(--muted); }
 .scene-art.market-art .door { fill: var(--panel); stroke: var(--muted-blue); stroke-width: 4; }
 .scene-art.market-art .sign { fill: var(--muted); font: 500 56px var(--font); }
 .scene-art.market-art .stall-mouth { fill: var(--elevated); }
-.scene-art.market-art .goods, .scene-art.market-art .far { fill: var(--deep-space); }
+.scene-art.market-art .goods { fill: var(--deep-space); }
+.scene-art.market-art .far { fill: var(--muted-blue); }
+.scene-art.market-art .bundle { fill: var(--border); stroke: var(--muted); stroke-width: 2; }
 .scene-art.market-art .shutter { fill: var(--panel); }
 .scene-art.market-art .slat { stroke: var(--muted-blue); stroke-width: 3; }
 .scene-art.market-art .awning { fill: var(--muted-blue); }
@@ -459,6 +461,7 @@ button.slot { animation: arrive .8s ease-out; }
 .under .page-head { margin-bottom: 0; }
 .under .under-art { min-height: 220px; }
 .under .tray { position: static; width: auto; border-top: var(--line); padding-top: var(--s3); }
+.under .tray h2 { background: none; padding: 0; }
 .under .tray ul { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .rumour { display: grid; gap: var(--s2); }
 .steps { display: flex; gap: var(--s1); }
@@ -470,7 +473,7 @@ button.slot { animation: arrive .8s ease-out; }
 .place .placeholder { border: 0; background: none; padding: 0; }
 .place-wall { min-height: 320px; }
 .place-market { min-height: 200px; border-top-color: var(--accent); }
-.place-hideout { min-height: 250px; clip-path: polygon(0 12%, 58% 0, 64% 9%, 100% 4%, 100% 100%, 0 100%); }
+.place-hideout { min-height: 250px; border-top: 0; clip-path: polygon(0 12%, 58% 0, 64% 9%, 100% 4%, 100% 100%, 0 100%); }
 @media (max-width: 560px) {
   .places { grid-template-columns: minmax(0, 1fr); }
   .place-wall, .place-market, .place-hideout { min-height: 140px; }
