@@ -14,7 +14,7 @@
 | V5 | Recording redrawn in the room's style: depth, rim-lit ink figures, built bulkhead, haze and scan lines | Published; director chose visor brackets for scene labels |
 | V6 | The view closes in on whoever is talking, with their words beside them in a see-through angled panel | Built and tested; awaiting director review |
 | V7 | Character sheet and inventory (director chose layout B) | Built and tested; awaiting director review. Class abilities still not usable |
-| M4 | Chapter 2 | All three places (relay wall, market, hideout) and the four class abilities built and tested; awaiting director review of the new places and of Oru, Tam and Dessa, whose art is provisional. Door 12, the notice and the aftermath not built. Committed locally, not pushed, not on the live site |
+| M4 | Chapter 2 | All three places (relay wall, market, hideout) and the four class abilities built, tested, approved and published on 2026-12-29. Door 12, the notice and the aftermath not built, so the published chapter has no ending yet |
 | M5–M6 | Chapters 3–4, hearing, endings | Not started |
 | M7–M8 | Art, polish, playtesting | Not started |
 
