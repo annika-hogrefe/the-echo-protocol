@@ -40,7 +40,9 @@ A door in the Undercurrent closed by itself last night, with no alarm. That much
 | Bulletin | No pressure or air fault now. The door was sound nine days ago. | Its claim about seals is false. The inspection is older than the event. It never mentions 02:40. |
 | Old audio ("They're closing it, get back") | A real voice, really frightened | At least ten months old. Not about Door 12. |
 
-Anyone can find the audio's age in the hideout: it has a three-note deck chime, and a station notice on KAI's wall says the chime changed to two notes ten months ago. The audio does not say which door, who spoke or exactly when.
+The hideout gives a reason to doubt the audio, not a verdict on it. The recording has a three-note deck chime. A station notice on KAI's wall, ten months old, says the deck chime now has two notes, **and that lower-deck speakers will be changed as parts arrive**. So the three notes may mean an old recording, or a speaker that was never changed. Hearing the chime and reading the notice does not establish the age.
+
+Anyone can ask KAI where the recording came from. KAI says it is not from last night and that they had it already, and nothing more. That is an account from the person who attached it, available to every class and lens without a roll. The audio itself does not say which door, who spoke or exactly when.
 
 Door 12 has no connection to the door margin of Chapter 4. Nothing here touches that question.
 
@@ -50,8 +52,9 @@ Door 12 has no connection to the door margin of Chapter 4. Nothing here touches 
 
 The stage is calculated, never stored and never random. No timer touches it.
 
-- **n** = how many locations are counted as finished (0 to 3)
-- **k** = how many interventions are counted (0 to 3)
+- **n** = how many different locations you have completed **and left** (0 to 3). A location joins n the first time you press Leave after completing its main action, and never again.
+- **k** = how many interventions have succeeded and been counted (0 to 3). An intervention is counted on the first Leave from its location after it succeeds, which may be the same Leave or one after a revisit.
+- **Timing:** the stage changes only at the moment you press Leave. Entering, completing, revisiting, reloading or leaving a location you have not completed never changes it. A revisit can lower it (by counting an intervention) but never raise it.
 - **If n is 0, stage = 1. Otherwise stage = 1 + n − k, and never less than 2.**
 
 | n \ k | 0 | 1 | 2 | 3 |
@@ -123,6 +126,8 @@ All use existing colours. They differ by shape and light.
 **Maintenance slip.** It is under the lid of KAI's deck, so everyone who plays the recording has it. It reads "Door 12, seal test, 02:40, alarm muted. By order of administration." It reaches you through KAI, who has already passed off one old thing as new.
 
 ## 5. Characters
+
+**Ilen** and **Ines** are two different people: Ilen Saar is the Vesh grower and Oru's partner; Ines is the human cook and KAI's sibling.
 
 Spoken words are the same in every lens. Only the label under the name changes.
 
@@ -196,7 +201,7 @@ Neither independent source covers everything.
 
 A posted statement **stands** if it is under Assumed or Unknown, or if its heading matches the table and a pinned item from a different origin backs it. A source cannot confirm itself. Otherwise it **overreaches**. You learn which only from what happens next, or later.
 
-**Step 3: write.** Post up to three statements under their headings, and choose names: **none**, **Ilen only** (which Oru asks for), or **the whole list**.
+**Step 3: write.** Post **at least one** and up to three statements under their headings. Besides the six, you may post an **uncertainty statement**: "What we have does not show why the door shut, or what happens tonight." It needs no pin, always stands and counts as one of the three. It is a position, not a blank notice. Then choose names: **none**, **Ilen only** (which Oru asks for), or **the whole list**.
 
 ### Consequences
 
@@ -218,7 +223,7 @@ Posting the whole list adds 1 more.
 | Statement 1 or 2 posted as Contradicted | Tam is shouted down; Frequency thinks less of you |
 | Ilen only | Oru has public proof, and it is what they asked for |
 | Whole list | Oru has proof; other families learn from a door; Chapter 3 remembers you printed a list with a name missing |
-| Nothing definite posted | People leave unsatisfied |
+| Only uncertainty, Assumed or Unknown posted | No answer is given, and nothing untrue is said. Some leave unsatisfied |
 
 ## 9. Class abilities
 
@@ -247,7 +252,7 @@ No ability says anything about the transmission.
 
 | New claim | First support | Later challenge |
 |---|---|---|
-| People will be sealed in tonight | Post and audio | The chime; the slip shows a test |
+| People will be sealed in tonight | Post and audio | The chime and the notice unsettle the audio; the slip shows a test |
 | The bulletin can be relied on | The strip agrees about the air | The slip disproves one line |
 
 Chapter 1's claims carry over, and the list bears on "The Outpost was empty". Errata work as before.
@@ -347,7 +352,7 @@ Each stage is written test first and ends with all tests green. Chapter 1's stor
 | Timing | Stage changes only on Leave; early Leave counts nothing; revisits add nothing |
 | Reload | Mid-location, after a check and mid-notice reloads keep state; no reroll |
 | Notice | Each statement and heading against each source; a source never confirms itself; copies count once |
-| Results | Quiet, shut and rush each reachable; a notice with nothing definite finishes |
+| Results | Quiet, shut and rush each reachable; a notice with only uncertainty finishes; an empty notice cannot be posted |
 | Classes | Each finishes with and without the ability; each ability works once |
 | Lenses | Four lenses on four documents; spoken lines identical in all |
 | Access | Keyboard only; 390px screen; transcript for the audio; Steady Signal keeps every difference |

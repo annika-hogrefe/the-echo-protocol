@@ -12,7 +12,8 @@
 
 ## Global Constraints
 
-- Stage = 1 if n is 0, otherwise max(2, 1 + n − k). Changes only on Leave. Going to Door 12 freezes it. Nothing is timed.
+- Stage = 1 if n is 0, otherwise max(2, 1 + n − k). **n:** different locations completed and left, each joining the first time you Leave after completing it. **k:** successful interventions, each counted on the first Leave from its location after it succeeds. The stage changes only on pressing Leave: not on completing, entering, revisiting or reloading, and never by leaving an uncompleted location. A revisit can lower it, never raise it. Going to Door 12 freezes it. Nothing is timed.
+- Ilen (Vesh grower, Oru's partner) and Ines (human cook, KAI's sibling) are two different people.
 - Essential evidence is never locked behind a roll, class or lens.
 - Spoken words are the same in every lens.
 - Sound never carries information on its own: every sound has its words on screen.
@@ -21,13 +22,14 @@
 - WCAG AA, full keyboard play, no flashing, nothing carried by colour alone, 390px screens. Steady Signal keeps every difference in information.
 - About 3,000 words for the whole chapter (1,625 written so far, all variants). Cut background lines first.
 - Chapter 1's story does not change. All existing tests stay green.
-- Nothing is pushed to `main`.
+- Commit locally only. Nothing is pushed to any branch without the director's explicit approval.
+- Character art is provisional until the director has reviewed it in the game.
 
 ## My calls where the design is silent (director: change any of these)
 
 1. **The six slips** are four from Tam's post and two quoting the bulletin. The design says two stacks but does not name them.
 2. **The old audio** is made in code: the three-note chime, noise and a wordless muffled voice. The words are on screen. No recorded voice.
-3. **The chime notice** becomes a piece of evidence (`ev.chimeNotice`), so hearing about it can earn an erratum on "People will be sealed in tonight". The design lists seven origins; this makes eight.
+3. **The chime notice** is an eighth piece of evidence (`ev.chimeNotice`). It unsettles the old audio without dating it: lower-deck speakers were to be changed "as parts arrive". It joins the board only once you have heard the recording, and earns an erratum only if you then lower a "likely" or "established" rating on "People will be sealed in tonight". Anyone can ask KAI where the recording came from; KAI says only that it is not from last night.
 4. **Stacking** uses two buttons on each slip, the same by mouse and keyboard. No dragging.
 5. **Oru** tells you Tovi's name after the notice, only if you posted Ilen's name alone.
 6. **Third source** offers every held item except the post and the bulletin, including ones that back nothing.
@@ -115,12 +117,15 @@ Action `{ type: 'slip'; id: string; stack: Stack }`.
 - `stanceOf(flags: Record<string, true>): 'open' | 'closed' | 'wary'`: `kai-pulled` is open; otherwise `kai-failed` is closed; otherwise wary.
 - `play('oldAudio')`: three-note chime, noise, muffled wordless voice.
 - Hotspots `deck` ("The audio deck"), `notice` ("The station notice"), `kai` ("KAI").
-- Evidence `ev.audio` (origin `old-recording`, supports `claim.sealTonight`), `ev.slip` (origin `station-maintenance`, contradicts `claim.sealTonight` and `claim.bulletin`, four lens texts from spec 7), `ev.chimeNotice` (origin `station-notice`, unsettled on `claim.sealTonight`).
+- Evidence `ev.audio` (origin `old-recording`, supports `claim.sealTonight`), `ev.slip` (origin `station-maintenance`, contradicts `claim.sealTonight` and `claim.bulletin`, four lens texts from spec 7), `ev.chimeNotice` (origin `station-notice`, unsettled on `claim.sealTonight`, `positionOnly: true`).
+- `EvidenceFacts.positionOnly?: boolean` in `engine/board.ts`: such evidence prompts an erratum only when the old rating was `likely` or `established`.
+- The notice can be read at any time; "Compare it with the recording" (needs the audio) collects and examines `ev.chimeNotice`. The notice says lower-deck speakers will be changed as parts arrive. No text for the audio or notice says the recording is old.
+- "Ask where the recording came from" (after `done hideout`, any stance): not from last night, KAI had it already.
 - "Play it and listen behind the voice" collects and examines `ev.audio` and `ev.slip`, does `done hideout`. The transcript on screen includes "[three-note deck chime]".
 - Check `hideout.pull`: Empathy 12, after `done hideout`. Success: `intervene hideout`, flag `kai-pulled`. Failure: flag `kai-failed`. Also "Challenge him" (sets `kai-failed`) and "Ask about the paused message" (always offered, gives his motive; nothing can play it).
 - Reading the slip's print details gives Witnesses +1 and shares flag `read-closely` with the pen marks.
 
-- [ ] **Step 1: Failing tests:** `stanceOf` for all three; content (slip needs no roll, class or lens; no line pairs KAI with cutting the transmission); browser (slip reaches the board by playing the recording; success and failure with `loadDice`; reload before Continue keeps the roll; the words are on screen with sound off; no button plays the paused message).
+- [ ] **Step 1: Failing tests:** reading the notice and hearing the audio alone adds no erratum and changes no rating; with `positionOnly`, open to unproven earns none and likely to open earns one; `stanceOf` for all three; content (slip needs no roll, class or lens; no line pairs KAI with cutting the transmission); browser (slip reaches the board by playing the recording; success and failure with `loadDice`; reload before Continue keeps the roll; the words are on screen with sound off; no button plays the paused message).
 - [ ] **Step 2:** Run. Expected: FAIL.
 - [ ] **Step 3:** Implement. Scene: narrow and crooked, salvaged screens; KAI relaxed, screens full of the wall, KAI not smiling, KAI packing. About 550 words.
 - [ ] **Step 4:** `npm test && npm run build && npm run e2e -- --trace off`. Expected: PASS.
@@ -141,7 +146,7 @@ Action `{ type: 'slip'; id: string; stack: Stack }`.
 - [ ] **Step 3:** Implement. About 150 words.
 - [ ] **Step 4:** `npm test && npm run build && npm run e2e -- --trace off`. Expected: PASS.
 - [ ] **Step 5:** Commit "Add the four class abilities".
-- [ ] **Step 6:** Screenshot the wall and hideout at stages 1 to 3, desktop and 390px, and look at each. Update tracking, commit, push the working branch. **Stop: the director checks the two new places and Oru before the notice is built.**
+- [ ] **Step 6:** Screenshot the wall and hideout at stages 1 to 3, desktop and 390px, and look at each. Screenshot Oru, Tam and Dessa as they really appear, in the scene and talking, and attach the Oru concept sheet (A, B, C). Update tracking and commit locally. **Stop: the director reviews the two places and all three characters. Their art is not final until then.**
 
 ### Task 6: The notice draft
 
@@ -152,6 +157,7 @@ Action `{ type: 'slip'; id: string; stack: Stack }`.
 **Interfaces:**
 
 ```ts
+// StatementId gains 'insufficient': never sorted or pinned, may be posted.
 export interface Draft {
   source: string | null;
   headings: Partial<Record<StatementId, Heading>>;
@@ -166,7 +172,8 @@ export function sort(d: Draft, s: StatementId, h: Heading): Draft;
 export function togglePin(d: Draft, s: StatementId, evidenceId: string): Draft;
 export function togglePost(d: Draft, s: StatementId): Draft;
 export function ready(d: Draft): boolean;                   // six placed; confirmed and contradicted pinned
-export function postsOf(d: Draft): Post[];
+export function postsOf(d: Draft): Post[];             // 'insufficient' posts with heading 'unknown'
+export function canPost(d: Draft): boolean;             // ready, and at least one posted
 export function originsPinned(pins: string[], facts: EvidenceFacts[]): number;
 export function overreached(posts: Post[]): StatementId[];
 export type NoticeState = Draft & { result: Result | null };
@@ -174,7 +181,7 @@ export type NoticeState = Draft & { result: Result | null };
 
 Actions: `toDoor` (sets `atDoor`, `place: 'door'`, `notice`), `notice/source|sort|pin|names|post-toggle|look`, `notice/post` (sets `result` from `resultOf(stageOf(rumour), postsOf(draft), names)`; applies spec 8's trust and reputation). After `result` is set, notice actions do nothing.
 
-- [ ] **Step 1: Failing tests:** `ready` false with five placed or an unpinned Confirmed; changing source drops its pins; a fourth post is refused; a second look is refused; the post and its author's account count as one origin; an empty notice can be posted; posting Contradicted on statement 1 lowers Frequency; names `ilen` or `all` add Frequency trust; a second `notice/post` changes nothing.
+- [ ] **Step 1: Failing tests:** `ready` false with five placed or an unpinned Confirmed; changing source drops its pins; a fourth post is refused; a second look is refused; the post and its author's account count as one origin; an empty notice cannot be posted; a notice of only `insufficient` can, and reaches the same result as any notice with nothing definite; posting Contradicted on statement 1 lowers Frequency; names `ilen` or `all` add Frequency trust; a second `notice/post` changes nothing.
 - [ ] **Step 2:** `npm test`. Expected: FAIL.
 - [ ] **Step 3:** Implement. Frequency "thinks less of you" is reputation −1.
 - [ ] **Step 4:** `npm test`. Expected: PASS.
@@ -190,10 +197,10 @@ Actions: `toDoor` (sets `atDoor`, `place: 'door'`, `notice`), `notice/source|sor
 **Interfaces:**
 - `Chapter.door?: { arrive: Record<Stage, string>; statements: Record<StatementId, { text: string; from: 'rumour' | 'bulletin' }>; names: Record<Names, string> }`.
 - The map shows "Go to Door 12" once all three are counted, with "Once you go, the other places are closed to you."
-- One screen, three steps: third source (radio group); six statements, each with four headings (radio group) and pin checkboxes, showing "Origins pinned: N" and never right or wrong; then write (up to three statements, the names, "Post the notice").
+- One screen, three steps: third source (radio group); six statements, each with four headings (radio group) and pin checkboxes, showing "Origins pinned: N" and never right or wrong; then write (one to three statements, one of which may be the uncertainty statement, the names, "Post the notice"). With nothing chosen, words say to choose at least one.
 - One lens look: pick one of the post, bulletin, strip or slip (only those held) and one other view; both side by side, differences not marked. Harmony centred and numbered, Frequency offset and doubled, Witnesses referenced.
 
-- [ ] **Step 1: Failing browser tests:** the button appears only after three Leaves; "Post the notice" appears only when `ready`; the whole screen works by keyboard at 390px with focus kept; reload mid-notice keeps every choice; the lens look can be used once; nothing on screen says whether a statement stands.
+- [ ] **Step 1: Failing browser tests:** the button appears only after three Leaves; "Post the notice" appears only when `canPost`; the uncertainty statement alone can be posted; the whole screen works by keyboard at 390px with focus kept; reload mid-notice keeps every choice; the lens look can be used once; nothing on screen says whether a statement stands.
 - [ ] **Step 2:** Run. Expected: FAIL.
 - [ ] **Step 3:** Implement. The crowd at the door scales with the stage and stage 4 carries a stall frame. About 200 words.
 - [ ] **Step 4:** `npm test && npm run build && npm run e2e -- --trace off`. Expected: PASS.
@@ -207,7 +214,7 @@ Actions: `toDoor` (sets `atDoor`, `place: 'door'`, `notice`), `notice/source|sor
 - Test: `tests/e2e/chapter2.spec.ts`, `tests/unit/content2.test.ts`
 
 **Interfaces:**
-- `Chapter.aftermath?`: a line for each `Result`, plus lines for overreach, Tam shouted down, Ilen only, whole list, nothing definite (spec 8).
+- `Chapter.aftermath?`: a line for each `Result`, plus lines for overreach, Tam shouted down, Ilen only, whole list, and nothing definite (spec 8; honest uncertainty is not treated as a mistake).
 - The aftermath shows your notice as posted, what happened, a button to the evidence board (errata work as before), then SOL: "You are comparing copies. Would you like to see what they were copied from?", then "Chapter 3 is still being made."
 
 - [ ] **Step 1: Failing tests:** quiet, shut and rush are each reached in a browser; each extra line appears only for its cause; an overreaching statement is named afterwards and not before; nobody dies in any line; all six visit orders end at the same result for the same choices (unit).
@@ -227,5 +234,5 @@ Actions: `toDoor` (sets `atDoor`, `place: 'door'`, `notice`), `notice/source|sor
 - [ ] **Step 3:** Draw the lift arrival; remove the now unused `BUILT` list.
 - [ ] **Step 4:** `npm test && npm run build && npm run e2e -- --trace off`. Expected: PASS.
 - [ ] **Step 5:** Count words shown on a stage 3 playthrough. Cut background lines if the estimate passes 10 minutes. Record it as an estimate.
-- [ ] **Step 6:** Screenshot every new screen, desktop and 390px, look at each, fix test first. Update tracking, commit, push the working branch.
+- [ ] **Step 6:** Screenshot every new screen, desktop and 390px, look at each, fix test first. Update tracking and commit locally.
 - [ ] **Step 7:** One fresh whole-branch review, one fix pass. **Stop for the director's full chapter review.**
