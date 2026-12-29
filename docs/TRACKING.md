@@ -14,7 +14,7 @@
 | V5 | Recording redrawn in the room's style: depth, rim-lit ink figures, built bulkhead, haze and scan lines | Published; director chose visor brackets for scene labels |
 | V6 | The view closes in on whoever is talking, with their words beside them in a see-through angled panel | Built and tested; awaiting director review |
 | V7 | Character sheet and inventory (director chose layout B) | Built and tested; awaiting director review. Class abilities still not usable |
-| M4 | Chapter 2 | Complete from the lift to SOL’s message; awaiting the director’s full review. The three places and class abilities are published (2026-12-29); Door 12, the notice, the aftermath and the lift art are committed locally, not pushed. One fresh review done and its important findings fixed. Length is an untimed estimate: about 2,300 words read in one playthrough, roughly 10 to 12 minutes, at or over the 8 to 10 minute target |
+| M4 | Chapter 2 | Complete from the lift to SOL’s message; awaiting the director’s full review. Published 2026-12-29. One fresh review done and its important findings fixed. Length is an untimed estimate: about 2,300 words read in one playthrough, roughly 10 to 12 minutes, at or over the 8 to 10 minute target |
 | M5–M6 | Chapters 3–4, hearing, endings | Not started |
 | M7–M8 | Art, polish, playtesting | Not started |
 
