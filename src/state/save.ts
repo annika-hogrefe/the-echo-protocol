@@ -1,4 +1,5 @@
 import { CLASSES } from '../engine/checks';
+import { LOCATIONS } from '../engine/rumour';
 import type { GameState } from './reducer';
 
 export const SAVE_KEY = 'echo-protocol/save';
@@ -13,13 +14,17 @@ const isFactions = (v: unknown) =>
 const isBoard = (v: unknown) =>
   isObject(v) && Array.isArray(v.collected) && Array.isArray(v.people) && Array.isArray(v.errata) &&
   isObject(v.examined) && isObject(v.links) && isObject(v.ratings) && typeof v.seq === 'number';
+const isPlaces = (v: unknown) => Array.isArray(v) && v.every((x) => (LOCATIONS as readonly unknown[]).includes(x));
+const isRumour = (v: unknown) =>
+  isObject(v) && isPlaces(v.done) && isPlaces(v.intervened) && isPlaces(v.counted) && isPlaces(v.held) &&
+  typeof v.atDoor === 'boolean';
 const isLastCheck = (v: unknown) =>
   v === null || (isObject(v) && typeof v.choiceId === 'string' && typeof v.rerolled === 'boolean' &&
     isObject(v.result) && isObject(v.result.spec) && Array.isArray(v.result.dice));
 
 function isGameState(v: unknown): v is GameState {
   return isObject(v) && v.version === 2 &&
-    (v.chapter === 1 || v.chapter === 2) && v.rumour === null &&
+    ((v.chapter === 1 && v.rumour === null) || (v.chapter === 2 && isRumour(v.rumour))) &&
     typeof v.name === 'string' &&
     typeof v.classId === 'string' && Object.hasOwn(CLASSES, v.classId) &&
     (v.nodeId === null || typeof v.nodeId === 'string') &&

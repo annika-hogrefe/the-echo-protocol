@@ -3,12 +3,14 @@ import * as boardRules from '../engine/board';
 import type { Board, EvidenceFacts, PersonRole, Rating, Relation } from '../engine/board';
 import { better, type CheckResult } from '../engine/checks';
 import { clampReputation } from '../engine/lens';
+import { intervene, leave, markDone, type LocationId, type Rumour } from '../engine/rumour';
 import type { ClassId, Effect, Faction } from '../engine/types';
 
 export interface GameState {
   version: 2;
   chapter: ChapterNo;
-  rumour: null;
+  /** Null until the Undercurrent. */
+  rumour: Rumour | null;
   name: string;
   classId: ClassId;
   nodeId: string | null;
@@ -39,6 +41,7 @@ export type Action =
   | { type: 'secondLook'; result: CheckResult }
   | { type: 'open'; nodeId: string | null }
   | { type: 'travel'; place: string }
+  | { type: 'leave'; location: LocationId }
   | { type: 'board/examine'; evidenceId: string }
   | { type: 'board/link'; evidenceId: string; claimId: string; relation: Relation }
   | { type: 'board/connect'; personId: string; evidenceId: string; role: PersonRole }
@@ -70,6 +73,10 @@ function applyEffect(s: GameState, e: Effect): GameState {
       return { ...s, board: boardRules.examine(s.board, e.evidenceId) };
     case 'item':
       return s.inventory.includes(e.itemId) ? s : { ...s, inventory: [...s.inventory, e.itemId] };
+    case 'done':
+      return s.rumour ? { ...s, rumour: markDone(s.rumour, e.location) } : s;
+    case 'intervene':
+      return s.rumour ? { ...s, rumour: intervene(s.rumour, e.location) } : s;
   }
 }
 
@@ -102,6 +109,8 @@ export function reducer(state: GameState, action: Action, facts: EvidenceFacts[]
       return { ...state, nodeId: action.nodeId };
     case 'travel':
       return { ...state, place: action.place, nodeId: null };
+    case 'leave':
+      return state.rumour ? { ...state, rumour: leave(state.rumour, action.location), place: 'map', nodeId: null } : state;
     case 'board/examine':
       return { ...state, board: boardRules.examine(state.board, action.evidenceId) };
     case 'board/link':
