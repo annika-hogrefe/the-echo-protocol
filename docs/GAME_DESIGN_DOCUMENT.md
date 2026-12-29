@@ -217,12 +217,12 @@ Items (access chip, data shard, SOL's token) are kept apart from evidence. Items
 | Chapter | Place | Beats | Minutes | Words |
 |---|---|---|---|---|
 | 1. Signal | Atrium | Creation, transmission, first claim, first lens shift | 5–8 | 1,800 |
-| 2. Noise | Undercurrent | KAI, the rumour and the bulletin, first cross-check | 8 | 2,200 |
+| 2. Noise | Undercurrent | KAI, the rumour and the bulletin, first cross-check | 8–10 | 3,000 |
 | 3. Record | Archive, Observatory | SOL's recording, the cut, your filtered feed | 12 | 2,600 |
 | 4. Protocol | Outpost | Reconstruction, hearing, broadcast | 10 | 2,200 |
 | Endings | | Outcome and feed debrief | 2 | 600 |
 
-Word counts include lens variants, which are written only for about 25 key moments. The stories of the thirty-one add about 500, for a total of about 9,900.
+Word counts include lens variants, which are written only for about 25 key moments. The stories of the thirty-one add about 500, for a total of about 10,700.
 
 Branches split and rejoin, using flags, trust and reputation.
 

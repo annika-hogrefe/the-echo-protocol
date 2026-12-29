@@ -1,8 +1,8 @@
-# Chapter 2, "Noise": design, revision 2 (awaiting approval)
+# Chapter 2, "Noise": design, revision 2 (approved)
 
 Builds on `docs/GAME_DESIGN_DOCUMENT.md`. **Contains spoilers.** Nothing here is built.
 
-Items marked **[needs yes]** are new and not yet approved.
+**Approved by the creative director**, with concepts Tam A, Dessa C and Oru B, the removal of Ines from the leaked list, and stacked eyes as the Vesh trait.
 
 ## 0. Summary
 
@@ -140,7 +140,7 @@ Two absences on the list have ordinary reasons: it is a shift roster, so it cann
 
 **What he did:**
 - He found the old audio, knew it was old, and attached it without saying so.
-- **[needs yes]** He posted the leaked list with one line removed: Ines.
+- He posted the leaked list with one line removed: Ines.
 
 **What explains him:** the door did close silently, the bulletin is wrong about seals, and his list is the first proof Oru has had.
 
@@ -217,7 +217,7 @@ Posting the whole list adds 1 more.
 | Any statement overreaches | It holds tonight and is quoted back at you in Chapter 3 |
 | Statement 1 or 2 posted as Contradicted | Tam is shouted down; Frequency thinks less of you |
 | Ilen only | Oru has public proof, and it is what they asked for |
-| Whole list | Oru has proof; other families learn from a door; Chapter 3 remembers you printed a list with a name missing **[needs yes, with section 6]** |
+| Whole list | Oru has proof; other families learn from a door; Chapter 3 remembers you printed a list with a name missing |
 | Nothing definite posted | People leave unsatisfied |
 
 ## 9. Class abilities
@@ -226,7 +226,7 @@ Once per chapter, labelled before use, never the only way to an essential fact.
 
 | Class | Ability | What it adds | Without it |
 |---|---|---|---|
-| Auditor | Chain of Custody, on the list | A line removed by the posting account **[needs yes]**, and a mark beside one name added later by a stranger. Not what the line said. | Dessa notices Bram is missing, so you know the list is incomplete |
+| Auditor | Chain of Custody, on the list | A line removed by the posting account, and a mark beside one name added later by a stranger. Not what the line said. | Dessa notices Bram is missing, so you know the list is incomplete |
 | Mediator | Common Ground, after KAI ends a talk (failed check, or you challenge him) | One new honest answer, and one more attempt to persuade | His motive comes out when you ask about the paused message |
 | Splicer | Strip Filter, on the audio | The relay added the alarm tone and boosted the voice. The original is quieter. Still no door, speaker or date. | The chime is audible to everyone |
 | Drifter | Word on the Deck, at the market | The first telling was "shut on its own", with nothing about testing people | Stacking the slips leads back to Tam's post |
@@ -273,7 +273,7 @@ Carried: your notice, the result, KAI's stance, your version of the list, errata
 
 Black ink, pale paper and at most one accent from the game's palette, on the same sheet and rough-edge filter as the approved cast. No uniforms, no big cute heads, nobody smiling for the player. Materials are suggested by cut lines: strapping, weights, slats, roots.
 
-**[needs yes]** All three Oru concepts stack the eyes one above the other. This would be the one trait Vesh share, with everything else individual, so they read as a people without looking alike.
+All three Oru concepts stack the eyes one above the other. This would be the one trait Vesh share, with everything else individual, so they read as a people without looking alike.
 
 ### Tam
 
@@ -305,7 +305,7 @@ Black ink, pale paper and at most one accent from the game's palette, on the sam
 | **B. The Two Absences** | A broad arch with two holes cut through it, one large and one small | Plain cloak, two hem lines | Small head, no expression but the eyes | The loss is the shape | None: ink and paper only |
 | **C. The Root Coat** | An upright cone trailing roots | Coat of cut leaves and roots | Holds Tovi's drawing to the chest (the main design keeps it in Oru's quarters, so this would move it) | Guarded, holding on | Muted blue ground line in the drawing |
 
-**My picks:** Tam A, Dessa C, Oru B. Their silhouettes differ most from each other and from the cast (wide line, closed bell, pierced arch), and each still reads at portrait size.
+**Chosen:** Tam A, Dessa C, Oru B. Their silhouettes differ most from each other and from the cast (wide line, closed bell, pierced arch), and each still reads at portrait size.
 
 ## 13. Simplified compared with the first proposal
 
@@ -356,11 +356,6 @@ Each stage is written test first and ends with all tests green. Chapter 1's stor
 
 Chapter 1's review and the outside playtest are tracked separately and are not part of this plan.
 
-## 16. To approve
+## 16. Plans
 
-1. This design.
-2. One concept each for Tam, Dessa and Oru (or changes).
-3. KAI removing Ines from the list (section 6).
-4. Stacked eyes as the Vesh trait (section 12).
-
-On approval I would update the Chapter 2 row in the main design document (8 minutes and 2,200 words become 8 to 10 and 3,000), then write the implementation plan for your review.
+Up to the first playable location: `docs/superpowers/plans/2026-12-29-chapter-2-part-1.md`.
