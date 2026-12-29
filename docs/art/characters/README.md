@@ -1,6 +1,6 @@
 # Approved character designs
 
-Chosen by the creative director. The drawings the game uses are in `src/art/characters/`, one SVG per character. The two PNGs here show the whole cast as approved.
+Chosen by the creative director. The drawings the game uses are in `src/art/characters/`, one SVG per character. The two PNGs here show the whole cast as approved. `cast-in-the-atrium.png` shows the earlier, lighter Atrium background; the game's is darker now.
 
 | File | Design chosen |
 |---|---|

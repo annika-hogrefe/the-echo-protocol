@@ -258,19 +258,34 @@ The debrief shows what the player's feed never showed them and which conclusions
 
 ## 12. Visual direction
 
-**A layered teal station framed in ragged black, inhabited by black hand-drawn surreal creatures.** (Director's change, replacing the cyan operating-system direction.)
+**A dark, layered teal station in deep space, framed in ragged black and inhabited by black hand-drawn surreal creatures.** (Director's change, replacing the cyan operating-system direction.)
 
 - The Atrium is a place: dome, sky, hydroponic trunks and the viewscreen, drawn in layers from pale to black.
 - The mood is dark, uneasy and science-fiction: deep space, an eclipse behind the viewscreen, hull struts with steady warning lamps, a deck grid, low mist, drifting motes and pale eyes that slowly close in the dark. Movement is slow, never flashes, and stops under Steady Signal and reduced motion.
 - Characters are black silhouettes with off-white details, not all human. The chosen designs are listed in `docs/art/characters/README.md`.
 - The interface uses the same teal palette, with pale mint as the only accent; green, amber and coral for status only.
 - Space Grotesk for reading and headings, IBM Plex Mono for data. One line-icon set.
-- When someone speaks (director's direction), the view closes in on them where they stand, and their name and words are stand beside them in a see-through panel with clipped corners, a solid name tab and a striped foot, in the game’s own colours. The narrator leaves the view wide.
+- When someone speaks (director's direction), the view closes in on them where they stand, and their name and words stand beside them in a see-through panel with clipped corners, a solid name tab and a striped foot, in the game’s own colours. The narrator leaves the view wide.
 - The character sheet (director's choice) stands your character in the middle, with attributes, ability and faction standing in the same angled panels around them and the inventory along the foot.
 - Lenses differ by arrangement and type treatment, not by colour: Harmony centred and numbered, Frequency offset and doubled, Witnesses monochrome and referenced.
-- Colour values live in `src/ui/styles/tokens.css`; the art is SVG in `src/art/`.
+- The art is SVG in `src/art/` and drawn in code. Colour values live in `src/ui/styles/tokens.css`:
 
-**Built so far:** the Atrium scene and the character portraits. Conversations, the evidence board and the front pages have the new colours but not yet the new art direction.
+| Token | Value | Use |
+|---|---|---|
+| `deep-space` | `#02050a` | Page background |
+| `navy` | `#050b12` | Background layer |
+| `panel` | `#08111a` | Panels |
+| `elevated` | `#10222e` | Raised surfaces |
+| `border` | `#1e3b49` | Lines |
+| `muted-blue` | `#3a6a74` | Secondary lines and art |
+| `accent` | `#a8e6d4` | The only accent (pale mint) |
+| `accent-light` | `#ddebdd` | Accent highlight |
+| `white` | `#e8f1ea` | Text |
+| `muted` | `#9dbdb6` | Secondary text |
+| `disabled` | `#5d7a7c` | Inactive |
+| `ok`, `warn`, `error` | `#8fd1a0`, `#e0b46a`, `#f2735b` | Status only |
+
+**Built so far:** the Atrium scene, the characters, the recording, the close-up conversation view and the character sheet. The evidence board and front pages use the colours and type but have no art of their own yet.
 
 **Production:** all art is drawn in code for this project. Art still to come reads `PLACEHOLDER: <what it will be>`. Reference images by other artists are not used or stored in the repository. Sound (director's addition): a low drone with distant bells, and short effects for clicks, typing, dice and new evidence, all made in code. It starts only after the player's first click, has an on/off switch on the cover and in the menu, and never carries information on its own. Lamps, figures and the title letters drift slowly; Steady signal and reduced motion still them.
 
@@ -284,9 +299,10 @@ src/
   content/   chapters, dialogue, evidence, claims, characters (typed data)
   state/     one reducer, versioned save and load
   ui/        screens and components
-  lenses/    presentation per lens
 docs/
 ```
+
+The look of each lens is in `src/ui/styles/`. The hearing and endings rules are not written yet.
 
 - Rules live in `engine/`, apart from React, so they can be tested directly.
 - Lens variants sit beside the base text in content, so a missing one falls back to Mixed.

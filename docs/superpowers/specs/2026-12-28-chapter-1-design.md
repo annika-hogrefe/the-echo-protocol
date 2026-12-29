@@ -1,4 +1,6 @@
-# Chapter 1 vertical slice: design (awaiting approval)
+# Chapter 1 vertical slice: design
+
+> **Historical record.** Approved and built. The publication styles, cut-paper art, placeholders and "No sound" described here have since been replaced; the screen flow and story beats still stand. For the current look see section 12 of `docs/GAME_DESIGN_DOCUMENT.md`.
 
 Builds on `docs/GAME_DESIGN_DOCUMENT.md`. **Contains spoilers.**
 

@@ -1,5 +1,7 @@
 # The Echo Protocol: Chapter 1 Vertical Slice Implementation Plan
 
+> **Historical record.** This is the plan as it stood on 28 December 2026. The colours, fonts and art described here have since been replaced. For the current look see section 12 of `docs/GAME_DESIGN_DOCUMENT.md`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** A playable Chapter 1 that shows the core loop, the evidence board, D20 checks, a first erratum and the first lens change.

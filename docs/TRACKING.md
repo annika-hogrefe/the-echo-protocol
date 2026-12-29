@@ -4,7 +4,7 @@
 
 | Milestone | Feature | Status |
 |---|---|---|
-| M1 | Project skeleton, browser test, deploy workflow | Approved (workflow not yet run) |
+| M1 | Project skeleton, browser test, deploy workflow | Approved (the workflow publishes the live site on each push to `main`) |
 | M2 | Dice, lens, evidence board and save rules | Approved |
 | M3 | Chapter 1 vertical slice | Built and tested; awaiting director review and playtest |
 | V1 | New visual direction: Atrium scene and chosen cast | Built and tested; awaiting director review |
@@ -44,7 +44,7 @@ The director sent the full list of work, with the rule that anything since done 
 
 | Area | Done | Missing |
 |---|---|---|
-| Screens | Menu, character creation, exploration, dialogue, evidence board | Character sheet; inventory view (items are saved but never shown); a separate new game introduction (the menu carries it now) |
+| Screens | Menu, character creation, exploration, dialogue, evidence board, character sheet with inventory (added after this check) | A separate new game introduction (the menu carries it now) |
 | Look and motion | Design system, responsive layout, lens layouts, atmosphere, transitions | Glitch transitions (only haze and scan lines now) |
 | Characters | Four classes, five attributes, modifiers | Class abilities (described, not usable); backgrounds (not in the design: to decide) |
 | Dice | d20, modifiers, difficulty, naturals, advantage, animation | Disadvantage (not in the design: to decide); dice ideas below |
@@ -57,7 +57,7 @@ The director sent the full list of work, with the rule that anything since done 
 | Needs people | | Director review of Chapter 1; playtests (no results may be written until they happen); deadline and assessment criteria |
 
 ### Proposed order
-1. Missing Chapter 1 systems: character sheet, inventory view, class abilities.
+1. Missing Chapter 1 systems: class abilities (the character sheet and inventory view are built).
 2. Chapter 2 (M4), Chapter 3 (M5), Chapter 4 with hearing and endings (M6). Each needs approval.
 3. Art, polish and playtests (M7, M8).
 4. README, documentation, presentation and checklist.
