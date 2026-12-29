@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { chooseAccount, loadDice, start, tap, toAccount } from './helpers';
 
@@ -89,4 +90,13 @@ test('the recording is lit and layered like the room, and copies don’t share p
       const id = /#([^")]+)/.exec(v)?.[1];
       return !id || (s.querySelector(`[id="${id}"]`) !== null && document.querySelectorAll(`[id="${id}"]`).length === 1);
     })))).toBe(true);
+});
+
+test('the still picture behind the eclipse and on the cover shows the recording’s own two people', async ({ page }) => {
+  await start(page);
+  await tap(page, 'The viewscreen');
+  const figures = await footage(page).locator('.body, .limb, .fingers').evaluateAll((els) => els.map((e) => e.getAttribute('d')).filter(Boolean) as string[]);
+  expect(figures.length).toBeGreaterThan(6);
+  const still = readFileSync('src/art/atrium-back.svg', 'utf8');
+  for (const d of figures) expect(still, d).toContain(`d="${d}"`);
 });
