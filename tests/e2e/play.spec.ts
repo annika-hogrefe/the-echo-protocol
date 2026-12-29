@@ -6,7 +6,7 @@ test('creating a character: empty name explains itself, abilities have no button
   await expect(page.getByText(/This story involves/)).toBeVisible();
   await tap(page, 'New game', 'Begin');
   await expect(page.getByText('Enter a name to begin.')).toBeVisible();
-  await expect(page.getByText(/Not usable yet/).first()).toBeVisible();
+  await expect(page.getByText(/from Chapter 2/).first()).toBeVisible();
 });
 
 test('continue restores the game', async ({ page }) => {

@@ -75,7 +75,7 @@ export function setSound(value: boolean) {
   listeners.forEach((fn) => fn());
 }
 
-/** A three-note chime, hiss, and a muffled voice with no words in it. The words are on screen. */
+/** A three-note chime, hiss, an alarm tone and a muffled voice with no words in it. The words are on screen. */
 function oldAudio(c: AudioContext) {
   [784, 659.3, 523.3].forEach((f, i) => note(f, { at: i * 0.35, length: 0.5, level: 0.06 }));
   const hiss = c.createBuffer(1, c.sampleRate * 3, c.sampleRate);
@@ -89,6 +89,7 @@ function oldAudio(c: AudioContext) {
   soft.gain.value = 0.015;
   source.connect(soft).connect(c.destination);
   source.start(c.currentTime + 0.9);
+  [880, 660, 880, 660].forEach((f, i) => note(f, { at: 3 + i * 0.25, length: 0.22, level: 0.05, type: 'square' }));
   [190, 230, 175, 250, 210, 160].forEach((f, i) => note(f, { at: 1.3 + i * 0.28, length: 0.24, level: 0.05, type: 'sawtooth' }));
 }
 

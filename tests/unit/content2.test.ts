@@ -1,3 +1,4 @@
+import { ABOUT } from '../../src/content/classes';
 import { describe, expect, it } from 'vitest';
 import { chapter2 as c } from '../../src/content/chapter2';
 
@@ -87,5 +88,19 @@ describe('chapter 2', () => {
   it('never ties KAI to the cut', () => {
     const kai = Object.values(c.nodes).filter((n) => n.id.startsWith('kai') || n.id.startsWith('deck'));
     expect(JSON.stringify(kai)).not.toMatch(/transmission|cut the/i);
+  });
+  it('gives each class one ability, named before use and spent once', () => {
+    const abilities = choices.filter((ch) => ch.forClass);
+    expect(abilities.map((ch) => ch.forClass).sort()).toEqual(['auditor', 'drifter', 'mediator', 'splicer']);
+    for (const ch of abilities) {
+      expect(ch.label.mixed.startsWith(ABOUT[ch.forClass!].ability), ch.id).toBe(true);
+      expect(ch.unless).toBe('ability-used');
+      expect(ch.effects).toContainEqual({ type: 'flag', flag: 'ability-used' });
+    }
+  });
+  it('lets Dessa notice Bram is missing from the list, whoever you are', () => {
+    const tell = c.nodes.dessa.choices.find((ch) => ch.label.mixed === 'Tell them about the list')!;
+    expect([tell.forClass, tell.check, tell.requires]).toEqual([undefined, undefined, ['got-list']]);
+    expect(c.nodes[tell.next!].says).toMatch(/Bram/);
   });
 });

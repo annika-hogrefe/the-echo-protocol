@@ -21,6 +21,8 @@ const asked = 'Two new questions are on your evidence board.';
 const keep = (id: string) => [{ type: 'collect' as const, evidenceId: id }, { type: 'examine' as const, evidenceId: id }];
 const lookAround = (id: string) => ({ id, label: { mixed: 'Look around' }, next: null, effects: [{ type: 'go' as const, place: 'map' }] });
 
+const spent = { type: 'flag' as const, flag: 'ability-used' };
+
 const nodes: Node[] = [
   {
     id: 'arrival', speaker: 'narrator',
@@ -94,6 +96,10 @@ const nodes: Node[] = [
         effects: [{ type: 'flag', flag: 'met-dessa' }] },
       { id: 'dessa.askShutter', label: { mixed: 'Ask about their own shutter' }, next: 'dessa.first', requires: ['showed-strip'], unless: 'heard-shutter',
         effects: [{ type: 'flag', flag: 'heard-shutter' }] },
+      { id: 'dessa.tellList', label: { mixed: 'Tell them about the list' }, next: 'dessa.list', requires: ['got-list'], unless: 'told-list',
+        effects: [{ type: 'flag', flag: 'told-list' }, { type: 'flag', flag: 'met-dessa' }] },
+      { id: 'ability.deck', label: { mixed: 'Word on the Deck: ask how it was first told (once)' }, next: 'dessa.deck', forClass: 'drifter', unless: 'ability-used',
+        effects: [spent, { type: 'flag', flag: 'met-dessa' }] },
       { id: 'dessa.leave', label: { mixed: 'Leave them to the stall' }, next: null },
     ],
   },
@@ -127,6 +133,19 @@ const nodes: Node[] = [
     narration: { mixed: 'It takes them a moment.' },
     says: 'Me. I had mine half down before I’d finished reading. Before anyone. Don’t write that down anywhere.',
     choices: [{ id: 'dessa.firstBack', label: { mixed: 'Say nothing' }, next: null }],
+  },
+
+  {
+    id: 'dessa.list', speaker: 'dessa',
+    narration: { mixed: 'Their hand goes to the tag before you have finished.' },
+    says: 'Is Bram on it? Teller. No? Then it isn’t everyone. Bram went in.',
+    choices: [{ id: 'dessa.listBack', label: { mixed: 'Say something else' }, next: 'dessa' }],
+  },
+  {
+    id: 'dessa.deck', speaker: 'dessa',
+    narration: { mixed: 'They lower their voice to the one the stalls use.' },
+    says: 'First I heard, it was “shut on its own”. Nothing about testing anybody. That came after.',
+    choices: [{ id: 'dessa.deckBack', label: { mixed: 'Say something else' }, next: 'dessa' }],
   },
 
   // ------------------------------------------------------------- the door recorder
@@ -183,6 +202,8 @@ const wallNodes: Node[] = [
         effects: [...keep('ev.list'), { type: 'flag', flag: 'got-list' }, { type: 'flag', flag: 'met-oru' }, { type: 'done', location: 'wall' }] },
       { id: 'oru.askWho', label: { mixed: 'Ask who they lost' }, next: 'oru.account', requires: ['got-list'], unless: 'got-oruAccount',
         effects: [...keep('ev.oruAccount'), { type: 'flag', flag: 'got-oruAccount' }] },
+      { id: 'ability.custody', label: { mixed: 'Chain of Custody: check the list’s history (once)' }, next: 'oru.custody', requires: ['got-list'], forClass: 'auditor', unless: 'ability-used',
+        effects: [spent, { type: 'flag', flag: 'knows-list-cut' }] },
       { id: 'oru.leave', label: { mixed: 'Leave them be' }, next: null },
     ],
   },
@@ -199,6 +220,7 @@ const wallNodes: Node[] = [
     choices: [
       { id: 'oru.listAsk', label: { mixed: 'Ask who they lost' }, next: 'oru.account', unless: 'got-oruAccount',
         effects: [...keep('ev.oruAccount'), { type: 'flag', flag: 'got-oruAccount' }] },
+      { id: 'oru.listOn', label: { mixed: 'Say something else' }, next: 'oru' },
       { id: 'oru.listLeave', label: { mixed: 'Leave them be' }, next: null },
     ],
   },
@@ -207,6 +229,12 @@ const wallNodes: Node[] = [
     narration: { mixed: 'They fold the sheet along its old crease.' },
     says: 'My partner. Ilen grew things, and went out on nights. If you say the name anywhere, say it carefully. I don’t want it shouted by one side or explained away by the other.',
     choices: [{ id: 'oru.accountLeave', label: { mixed: 'Leave them be' }, next: null }],
+  },
+  {
+    id: 'oru.custody', speaker: 'oru',
+    narration: { mixed: 'The account that posted the list took one line out first. Later, a different hand added a small mark beside one name. You can see that both were done, not what the line said.' },
+    says: 'Somebody has been at it, then. Show me where.',
+    choices: [{ id: 'oru.custodyBack', label: { mixed: 'Say something else' }, next: 'oru' }],
   },
   {
     id: 'slips', speaker: 'narrator',
@@ -243,13 +271,15 @@ const hideoutNodes: Node[] = [
     choices: [
       { id: 'deck.play', label: { mixed: 'Play it and listen behind the voice' }, next: 'deck.heard', unless: 'got-audio',
         effects: [...keep('ev.audio'), ...keep('ev.slip'), { type: 'flag', flag: 'got-audio' }, { type: 'done', location: 'hideout' }] },
+      { id: 'ability.strip', label: { mixed: 'Strip Filter: take the relay’s changes off the recording (once)' }, next: 'deck.filtered', requires: ['got-audio'], forClass: 'splicer', unless: 'ability-used',
+        effects: [spent] },
       { id: 'deck.again', label: { mixed: 'Play it again' }, next: 'deck.heard', requires: ['got-audio'] },
       back('deck.leave'),
     ],
   },
   {
     id: 'deck.heard', speaker: 'narrator',
-    narration: { mixed: '[three-note deck chime] A voice, close and frightened: “They’re closing it, get back.” [loud noise] You tilt the deck to hear behind the voice, and the lid comes up. Under it is a printed slip: “Door 12, seal test, 02:40, alarm muted. By order of administration.”' },
+    narration: { mixed: '[three-note deck chime] A voice, close and frightened: “They’re closing it, get back.” [alarm tone, very loud] You tilt the deck to hear behind the voice, and the lid comes up. Under it is a printed slip: “Door 12, seal test, 02:40, alarm muted. By order of administration.”' },
     choices: [
       { id: 'deck.print', label: { mixed: 'Read the slip’s print details' }, next: 'deck.printed', unless: 'read-closely',
         effects: [{ type: 'flag', flag: 'read-closely' }, { type: 'trust', faction: 'witnesses', amount: 1 }] },
@@ -260,6 +290,11 @@ const hideoutNodes: Node[] = [
     id: 'deck.printed', speaker: 'narrator',
     narration: { mixed: 'Printed 02:12, twenty-eight minutes before the door shut. The signature field holds a role and no name. This is a copy.' },
     choices: [back('deck.printedBack')],
+  },
+  {
+    id: 'deck.filtered', speaker: 'narrator',
+    narration: { mixed: 'The relay added the alarm tone and boosted the voice. Underneath, it is much quieter: the chime, the voice, somebody’s boots. Still no door, no speaker and no date.' },
+    choices: [back('deck.filteredBack')],
   },
   {
     id: 'notice', speaker: 'narrator',
@@ -296,6 +331,16 @@ const hideoutNodes: Node[] = [
         } },
       { id: 'kai.challenge', label: { mixed: 'Challenge him' }, next: 'kai.challenged', requires: ['got-audio'], unless: 'kai-answered',
         effects: [metKai, answered, { type: 'flag', flag: 'kai-failed' }] },
+      { id: 'ability.common', label: { mixed: 'Common Ground: find something you both want (once)' }, next: 'kai.common', requires: ['kai-failed'], forClass: 'mediator', unless: 'ability-used',
+        effects: [spent, { type: 'flag', flag: 'kai-reopened' }] },
+      { id: 'hideout.pullAgain', label: { mixed: 'Ask him once more to pull the audio' }, next: null, requires: ['kai-reopened'], unless: 'kai-pulled',
+        check: {
+          attribute: 'empathy', dc: 12,
+          onSuccess: { next: 'kai.pulled', effects: [{ type: 'flag', flag: 'kai-pulled' }, { type: 'intervene', location: 'hideout' }] },
+          onFailure: { next: 'kai.refused', effects: [] },
+          twenty: 'He takes it down from everywhere he posted it, while you watch.',
+          one: 'He turns a screen towards you so you can see it being shared again.',
+        } },
       back('kai.leave', 'Leave him to it'),
     ],
   },
@@ -310,6 +355,12 @@ const hideoutNodes: Node[] = [
     narration: { mixed: 'He takes a long time over it.' },
     says: 'Not from last night. I had it already.',
     choices: [{ id: 'kai.sourceBack', label: { mixed: 'Say something else' }, next: 'kai' }],
+  },
+  {
+    id: 'kai.common', speaker: 'kai',
+    narration: { mixed: 'It takes him a while to look at you.' },
+    says: 'All right. A post about a door gets read. A voice gets heard. I knew what it would do when I put them together.',
+    choices: [{ id: 'kai.commonBack', label: { mixed: 'Say something else' }, next: 'kai' }],
   },
   {
     id: 'kai.pulled', speaker: 'kai',

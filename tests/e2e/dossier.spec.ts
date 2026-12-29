@@ -12,7 +12,7 @@ test('the character sheet shows who you are and what your class can do', async (
   await expect(page.getByRole('region', { name: 'Attributes' }).getByRole('listitem'))
     .toHaveText(['Logic+3', 'Empathy0', 'Signal+1', 'Presence−1', 'Resolve+2']);
   await expect(page.getByRole('region', { name: 'Ability' })).toContainText('Chain of Custody');
-  await expect(page.getByRole('region', { name: 'Ability' })).toContainText('Not usable yet');
+  await expect(page.getByRole('region', { name: 'Ability' })).toContainText('From Chapter 2');
   await expect(page.getByRole('region', { name: 'Where you stand' }).getByRole('listitem'))
     .toHaveText(['Harmony: no opinion yet', 'Frequency: no opinion yet', 'Witnesses: no opinion yet']);
   await expect(carried(page).getByText('Empty')).toHaveCount(6);

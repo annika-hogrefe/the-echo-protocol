@@ -116,12 +116,12 @@ test('the map says in words what changed, with Dessa’s help and without it', a
   await expect(changed()).not.toContainText('grown');
 });
 
-test('Chapter 2 does not promise an ability that is not built', async ({ page }) => {
+test('the character sheet says the ability can be used here', async ({ page }) => {
   await toUndercurrent(page);
   await tap(page, 'Investigator');
   const ability = page.getByRole('region', { name: 'Ability' });
-  await expect(ability).toContainText('Not usable yet: still being made.');
-  await expect(ability).not.toContainText('Available from Chapter 2');
+  await expect(ability).toContainText('From Chapter 2.');
+  await expect(ability).not.toContainText('Used.');
 });
 
 test('the wall: stack by keyboard, read the list, pin the stacks', async ({ page }) => {
@@ -259,3 +259,68 @@ for (const [w, h] of [[1280, 720], [1600, 900]]) {
     for (const name of ['The audio deck', 'The station notice', 'KAI', 'Leave the hideout']) await btn(page, name).click({ trial: true });
   });
 }
+
+const visitAll = async (page: import('@playwright/test').Page) => {
+  await tap(page, 'Relay wall', 'The message slips');
+  await stackSlips(page);
+  await tap(page, 'Step back', 'Oru', 'Read the list Oru is holding', 'Leave them be', 'Leave the wall');
+  await tap(page, 'The market', 'The door recorder', 'Read the paper strip', 'Step back', 'Leave the market');
+  await tap(page, 'KAI’s hideout', 'The audio deck', 'Play it and listen behind the voice', 'Step back', 'Leave the hideout');
+};
+
+for (const cls of ['Auditor', 'Mediator', 'Splicer', 'Drifter']) {
+  test(`a ${cls} can finish all three places without the ability`, async ({ page }) => {
+    await toUndercurrent(page, cls);
+    await tap(page, 'Read the bulletin', 'Read the relay post', 'Look around');
+    await visitAll(page);
+    await expect(stage(page)).toHaveAttribute('data-stage', '4');
+    expect((await saved(page)).flags['ability-used']).toBeUndefined();
+  });
+}
+
+test('Chain of Custody works once, for the Auditor', async ({ page }) => {
+  await toWall(page);
+  await tap(page, 'The message slips');
+  await stackSlips(page);
+  await tap(page, 'Step back', 'Oru', 'Read the list Oru is holding', 'Say something else', /Chain of Custody/);
+  await expect(page.getByRole('region', { name: 'Conversation' })).toContainText('took one line out');
+  await tap(page, 'Go on');
+  await tap(page, 'Say something else');
+  await expect(btn(page, /Chain of Custody/)).toHaveCount(0);
+  await tap(page, 'Leave them be', 'Investigator');
+  await expect(page.getByRole('region', { name: 'Ability' })).toContainText('Used.');
+});
+
+test('Strip Filter is the Splicer’s, and Word on the Deck the Drifter’s', async ({ page }) => {
+  await toHideout(page, 'Splicer');
+  await listen(page);
+  await tap(page, 'The audio deck', /Strip Filter/);
+  await expect(page.getByRole('region', { name: 'Conversation' })).toContainText('added the alarm tone');
+  await page.evaluate(() => localStorage.clear());
+  await toMarket(page, 'Drifter');
+  await tap(page, 'Dessa', /Word on the Deck/);
+  await tap(page, 'Go on');
+  await expect(page.getByRole('region', { name: 'Conversation' })).toContainText('shut on its own');
+});
+
+test('Common Ground reopens a talk KAI has ended, for one more try', async ({ page }) => {
+  await loadDice(page, 2);
+  await toHideout(page, 'Mediator');
+  await listen(page);
+  await tap(page, 'KAI', 'Challenge him', 'Step back', 'KAI', /Common Ground/, 'Say something else');
+  await tap(page, /Ask him once more/, 'Roll');
+  await page.getByTestId('dice').getByRole('button', { name: 'Continue' }).click();
+  await tap(page, 'Step back', 'KAI');
+  await expect(btn(page, /Common Ground|Ask him once more/)).toHaveCount(0);
+  expect((await saved(page)).flags['kai-pulled']).toBeUndefined();
+});
+
+test('a Mediator who passes first time is never offered Common Ground', async ({ page }) => {
+  await loadDice(page, 18);
+  await toHideout(page, 'Mediator');
+  await listen(page);
+  await tap(page, 'KAI', /Ask him to pull the audio/, 'Roll');
+  await page.getByTestId('dice').getByRole('button', { name: 'Continue' }).click();
+  await tap(page, 'Step back', 'KAI');
+  await expect(btn(page, /Common Ground/)).toHaveCount(0);
+});

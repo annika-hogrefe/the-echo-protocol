@@ -50,7 +50,7 @@ export function Dossier() {
         <section className="hud ability" aria-labelledby="ability-title">
           <h2 id="ability-title">Ability</h2>
           <p><strong>{me.ability}</strong>, once a chapter. {me.does}</p>
-          <p className="muted">Not usable yet: still being made.</p>
+          <p className="muted">From Chapter 2.{state.flags['ability-used'] && ' Used.'}</p>
         </section>
         <section className="hud standing" aria-labelledby="standing-title">
           <h2 id="standing-title">Where you stand</h2>
