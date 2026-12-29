@@ -102,17 +102,6 @@ for (const height of [720, 800]) {
   });
 }
 
-test('the speaker stands in a round halo, not a square box', async ({ page }) => {
-  await start(page);
-  await tap(page, 'The ECHO terminal');
-  const style = await page.locator('.speaker .figure').evaluate((el) => {
-    const s = getComputedStyle(el);
-    return { fill: s.backgroundColor, image: s.backgroundImage };
-  });
-  expect(style.fill).toBe('rgba(0, 0, 0, 0)');
-  expect(style.image).toMatch(/radial-gradient\(closest-side.*rgba\(0, 0, 0, 0\) 100%\)/);
-});
-
 test('scene labels stay clear of each other and of the words', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await start(page);

@@ -4,7 +4,8 @@ import { view } from '../engine/lens';
 import { useGame } from '../state/GameProvider';
 import { Button } from './Button';
 import { CheckPanel, checkOf } from './CheckPanel';
-import { Figure } from './Figure';
+import { FACES, type Speaker } from '../art/art';
+import { Portrait } from './Figure';
 import { Letters } from './Letters';
 import { Typed } from './Typed';
 
@@ -49,12 +50,13 @@ export function Conversation() {
   };
 
   return (
-    <section className="talk" aria-label="Conversation" onKeyDown={byNumber}>
-      <div ref={top} tabIndex={-1}>
+    <section className={`talk${person ? ' spoken' : ''}`} aria-label="Conversation" onKeyDown={byNumber}>
+      {person && person.id in FACES && <Portrait who={person.id as Speaker} />}
+      <div className="speech" ref={top} tabIndex={-1}>
         {person && (
           <header className="speaker">
-            {(person.id === 'juno' || person.id === 'echo') && <Figure who={person.id} size={56} />}
-            <div><h2 aria-label={person.name}><Letters text={person.name} /></h2><p>{view(person.description, lens)}</p></div>
+            <h2 aria-label={person.name}><Letters text={person.name} /></h2>
+            <p>{view(person.description, lens)}</p>
           </header>
         )}
         {lens === 'frequency' && node.id === 'revisit.screen' && <p className="stamp">relay 03:12:04 / relay 03:12:04</p>}
