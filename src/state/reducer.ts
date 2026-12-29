@@ -3,9 +3,11 @@ import * as boardRules from '../engine/board';
 import type { Board, EvidenceFacts, PersonRole, Rating, Relation } from '../engine/board';
 import { better, type CheckResult } from '../engine/checks';
 import { clampReputation } from '../engine/lens';
-import { emptyRumour, intervene, leave, markDone, type LocationId, type Rumour } from '../engine/rumour';
+import * as noticeRules from '../engine/notice';
+import type { Draft, Heading, Names, NoticeState, StatementId } from '../engine/notice';
+import { emptyRumour, intervene, leave, markDone, stageOf, toDoor, type LocationId, type Rumour } from '../engine/rumour';
 import type { Stack } from '../engine/slips';
-import type { ClassId, Effect, Faction } from '../engine/types';
+import type { ClassId, Effect, Faction, Lens } from '../engine/types';
 
 export interface GameState {
   version: 3;
@@ -14,8 +16,8 @@ export interface GameState {
   rumour: Rumour | null;
   /** Which stack each message slip is in. */
   slips: Record<string, Stack>;
-  /** Nothing until the notice at Door 12 is started. */
-  notice: null;
+  /** Null until you reach Door 12. */
+  notice: NoticeState | null;
   name: string;
   classId: ClassId;
   nodeId: string | null;
@@ -49,6 +51,14 @@ export type Action =
   | { type: 'leave'; location: LocationId }
   | { type: 'slip'; id: string; stack: Stack | null; total: number }
   | { type: 'nextChapter' }
+  | { type: 'toDoor' }
+  | { type: 'notice/source'; id: string }
+  | { type: 'notice/sort'; statement: StatementId; heading: Heading }
+  | { type: 'notice/pin'; statement: StatementId; evidenceId: string }
+  | { type: 'notice/names'; names: Names }
+  | { type: 'notice/post-toggle'; statement: StatementId }
+  | { type: 'notice/look'; evidenceId: string; lens: Lens }
+  | { type: 'notice/post' }
   | { type: 'board/examine'; evidenceId: string }
   | { type: 'board/link'; evidenceId: string; claimId: string; relation: Relation }
   | { type: 'board/connect'; personId: string; evidenceId: string; role: PersonRole }
@@ -89,6 +99,26 @@ function applyEffect(s: GameState, e: Effect): GameState {
   }
 }
 
+/** Changes the draft. Once it is posted, nothing does. */
+function draft(state: GameState, change: (d: Draft) => Draft): GameState {
+  if (!state.notice || state.notice.result) return state;
+  const next = change(state.notice);
+  return next === state.notice ? state : { ...state, notice: { ...next, result: null } };
+}
+
+function post(state: GameState): GameState {
+  const { notice, rumour } = state;
+  if (!notice || notice.result || !rumour || !noticeRules.canPost(notice)) return state;
+  const posts = noticeRules.postsOf(notice);
+  const effects: Effect[] = [];
+  if (posts.some((p) => (p.statement === 'closed' || p.statement === 'noAlarm') && p.heading === 'contradicted')) {
+    effects.push({ type: 'reputation', faction: 'frequency', amount: -1 });
+  }
+  if (notice.names !== 'none') effects.push({ type: 'trust', faction: 'frequency', amount: 1 });
+  const result = noticeRules.resultOf(stageOf(rumour), posts, notice.names);
+  return { ...effects.reduce(applyEffect, state), notice: { ...notice, result } };
+}
+
 export function reducer(state: GameState, action: Action, facts: EvidenceFacts[]): GameState {
   switch (action.type) {
     case 'choose': {
@@ -127,6 +157,27 @@ export function reducer(state: GameState, action: Action, facts: EvidenceFacts[]
       const flags = Object.keys(slips).length === action.total ? { ...state.flags, 'slips-placed': true as const } : state.flags;
       return { ...state, slips, flags };
     }
+    case 'toDoor': {
+      if (!state.rumour || state.rumour.atDoor) return state;
+      const rumour = toDoor(state.rumour);
+      return rumour.atDoor
+        ? { ...state, rumour, place: 'door', nodeId: null, lastCheck: null, notice: { ...noticeRules.emptyDraft(), result: null } }
+        : state;
+    }
+    case 'notice/source':
+      return draft(state, (d) => noticeRules.chooseSource(d, action.id));
+    case 'notice/sort':
+      return draft(state, (d) => noticeRules.sort(d, action.statement, action.heading));
+    case 'notice/pin':
+      return draft(state, (d) => noticeRules.togglePin(d, action.statement, action.evidenceId));
+    case 'notice/names':
+      return draft(state, (d) => ({ ...d, names: action.names }));
+    case 'notice/post-toggle':
+      return draft(state, (d) => noticeRules.togglePost(d, action.statement));
+    case 'notice/look':
+      return draft(state, (d) => (d.look ? d : { ...d, look: { evidenceId: action.evidenceId, lens: action.lens } }));
+    case 'notice/post':
+      return post(state);
     case 'nextChapter':
       if (state.chapter !== 1 || !state.flags['chapter1-done']) return state;
       return { ...state, chapter: 2, rumour: emptyRumour(), place: 'arrival', nodeId: 'arrival', lastCheck: null };

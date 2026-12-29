@@ -1,6 +1,9 @@
 import { collect, emptyBoard, examine, rate, type Rating } from '../../src/engine/board';
 import { describe, expect, it } from 'vitest';
-import { reaction, resultOf, stands, type Heading, type Post, type StatementId } from '../../src/engine/notice';
+import {
+  canPost, chooseSource, emptyDraft, originsPinned, overreached, postsOf, reaction, ready, resultOf, sort, stands,
+  togglePin, togglePost, SORTED, type Draft, type Heading, type Post, type StatementId,
+} from '../../src/engine/notice';
 
 const p = (statement: StatementId, heading: Heading, ...pins: string[]): Post => ({ statement, heading, pins });
 
@@ -54,4 +57,53 @@ describe('the chime notice on the board', () => {
     }
   });
   it('earns none from an open question, which held no position', () => expect(after('open', 'unproven')[1].erratum).toBeNull());
+});
+
+const placed = () => SORTED.reduce((d: Draft, id) => sort(d, id, 'unknown'), emptyDraft());
+
+describe('the notice draft', () => {
+  it('is not ready until all six are placed and every definite one is pinned', () => {
+    const five = SORTED.slice(1).reduce((d: Draft, id) => sort(d, id, 'unknown'), emptyDraft());
+    expect(ready(five)).toBe(false);
+    expect(ready(placed())).toBe(true);
+    const bare = sort(placed(), 'closed', 'confirmed');
+    expect(ready(bare)).toBe(false);
+    expect(ready(togglePin(bare, 'closed', 'ev.relayPost'))).toBe(true);
+    expect(ready(sort(placed(), 'onlyAlarm', 'contradicted'))).toBe(false);
+  });
+  it('drops the old source’s pins when you change source', () => {
+    let d = chooseSource(placed(), 'ev.strip');
+    d = togglePin(togglePin(sort(d, 'closed', 'confirmed'), 'closed', 'ev.strip'), 'closed', 'ev.relayPost');
+    d = chooseSource(d, 'ev.slip');
+    expect([d.source, d.pins.closed]).toEqual(['ev.slip', ['ev.relayPost']]);
+  });
+  it('pins and unpins', () => {
+    const d = togglePin(emptyDraft(), 'closed', 'ev.strip');
+    expect(togglePin(d, 'closed', 'ev.strip').pins.closed).toEqual([]);
+  });
+  it('posts one to three statements and no more', () => {
+    expect(canPost(placed())).toBe(false);
+    const three = (['closed', 'noAlarm', 'tonight'] as const).reduce(togglePost, placed());
+    expect(togglePost(three, 'onUs').posted).toEqual(['closed', 'noAlarm', 'tonight']);
+    expect(togglePost(three, 'noAlarm').posted).toEqual(['closed', 'tonight']);
+    expect(canPost(three)).toBe(true);
+  });
+  it('takes saying the evidence is not enough as a statement in its own right', () => {
+    const d = togglePost(placed(), 'insufficient');
+    expect(canPost(d)).toBe(true);
+    expect(postsOf(d)).toEqual([{ statement: 'insufficient', heading: 'unknown', pins: [] }]);
+    for (const stage of [2, 3, 4] as const) expect(resultOf(stage, postsOf(d), 'none')).toBe(resultOf(stage, [], 'none'));
+    expect(overreached(postsOf(d))).toEqual([]);
+  });
+  it('names what was said with more certainty than the pins carry', () => {
+    expect(overreached([p('closed', 'confirmed', 'ev.relayPost'), p('noAlarm', 'confirmed', 'ev.slip'), p('tonight', 'assumed')]))
+      .toEqual(['closed']);
+  });
+  it('counts the post and its author’s account as one origin', () => {
+    const facts = [{ id: 'ev.relayPost', origin: 'tam', bearsOn: {} }, { id: 'ev.tamAccount', origin: 'tam', bearsOn: {} },
+      { id: 'ev.strip', origin: 'door-recorder', bearsOn: {} }];
+    expect(originsPinned(['ev.relayPost', 'ev.tamAccount'], facts)).toBe(1);
+    expect(originsPinned(['ev.relayPost', 'ev.strip'], facts)).toBe(2);
+    expect(originsPinned([], facts)).toBe(0);
+  });
 });

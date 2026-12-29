@@ -74,3 +74,47 @@ describe('going on to Chapter 2', () => {
     expect(run(later, { type: 'nextChapter' })).toEqual(later);
   });
 });
+
+describe('the notice at Door 12', () => {
+  const ready3 = { done: [], intervened: [], counted: ['wall', 'market', 'hideout'] as const, held: [], atDoor: false };
+  const under = (): GameState => ({ ...start(), chapter: 2, place: 'map', rumour: { ...ready3, counted: [...ready3.counted] } });
+  const sorted = (['closed', 'noAlarm', 'tonight', 'onUs', 'noFault', 'onlyAlarm'] as const)
+    .map((statement): Action => ({ type: 'notice/sort', statement, heading: 'unknown' }));
+  const drafted = (...more: Action[]) => run(under(), { type: 'toDoor' }, ...sorted, ...more);
+  const post: Action = { type: 'notice/post' };
+
+  it('opens only once all three places are counted', () => {
+    const early = { ...under(), rumour: { ...under().rumour!, counted: ['wall' as const] } };
+    expect(run(early, { type: 'toDoor' })).toBe(early);
+    const s = drafted();
+    expect([s.place, s.rumour?.atDoor, s.notice?.result]).toEqual(['door', true, null]);
+    expect(run(s, { type: 'toDoor' })).toBe(s);
+  });
+  it('gives one look through another view, once', () => {
+    const s = drafted({ type: 'notice/look', evidenceId: 'ev.bulletin', lens: 'witnesses' });
+    expect(run(s, { type: 'notice/look', evidenceId: 'ev.relayPost', lens: 'harmony' })).toBe(s);
+  });
+  it('refuses an empty notice', () => {
+    const s = drafted();
+    expect(run(s, post)).toBe(s);
+  });
+  it('settles the result once, and nothing changes after', () => {
+    const s = drafted({ type: 'notice/post-toggle', statement: 'insufficient' }, post);
+    expect(s.notice?.result).toBe('rush');
+    for (const a of [post, { type: 'notice/names', names: 'all' }, { type: 'notice/post-toggle', statement: 'closed' }] as Action[]) {
+      expect(run(s, a)).toBe(s);
+    }
+  });
+  it('costs Frequency’s regard to call the post’s account contradicted', () => {
+    const s = drafted({ type: 'notice/sort', statement: 'closed', heading: 'contradicted' },
+      { type: 'notice/pin', statement: 'closed', evidenceId: 'ev.bulletin' },
+      { type: 'notice/post-toggle', statement: 'closed' }, post);
+    expect([s.reputation.frequency, s.trust.frequency]).toEqual([-1, 0]);
+  });
+  it('earns Frequency’s trust for printing a name', () => {
+    for (const names of ['ilen', 'all'] as const) {
+      const s = drafted({ type: 'notice/names', names }, { type: 'notice/post-toggle', statement: 'insufficient' }, post);
+      expect(s.trust.frequency, names).toBe(1);
+    }
+  });
+});

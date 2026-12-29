@@ -64,3 +64,21 @@ describe('version 2 saves', () => {
     expect(loadGame(memory(JSON.stringify(bad))).status).toBe('corrupt');
   });
 });
+
+describe('a notice in progress', () => {
+  const at = (notice: unknown) => {
+    const state = { ...newGame('Rin', 'auditor'), chapter: 2, place: 'door',
+      rumour: { done: [], intervened: [], counted: ['wall', 'market', 'hideout'], held: [], atDoor: true }, notice };
+    return loadGame({ getItem: () => JSON.stringify(state), setItem: () => {} }).status;
+  };
+  const draft = { source: 'ev.strip', headings: { closed: 'confirmed' }, pins: { closed: ['ev.strip'] }, posted: ['insufficient'], names: 'ilen', look: null, result: null };
+  it('is kept', () => {
+    expect(at(draft)).toBe('ok');
+    expect(at({ ...draft, look: { evidenceId: 'ev.bulletin', lens: 'harmony' }, result: 'quiet' })).toBe('ok');
+  });
+  it('is called corrupt when its shape is wrong', () => {
+    for (const bad of [{ ...draft, posted: 'closed' }, { ...draft, names: 'some' }, { ...draft, headings: { closed: 'true' } }, { ...draft, result: 'riot' }]) {
+      expect(at(bad), JSON.stringify(bad)).toBe('corrupt');
+    }
+  });
+});
