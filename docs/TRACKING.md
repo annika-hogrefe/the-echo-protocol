@@ -28,6 +28,38 @@
 | 7 | Succeed at the frame-by-frame check | The time gap appears on the board | Only mentioned in the conversation | Open, minor |
 | 8 | Narrow or 200% zoomed screen | Bottom bar stays small | Takes up to 150px | Open, minor |
 
+## Director's full list, checked against the game (29 December 2026)
+
+The director sent the full list of work, with the rule that anything since done differently stays as it is now. Checked against the code; unit tests, build and browser tests passed (55 and 112).
+
+### Kept as changed (not to be reverted)
+- Look: dark, hand-drawn station (not brutalist collage or a dashboard). Lenses differ by arrangement and type, not the list's blue-white / vibrant colours.
+- Sound: approved as it is. The list's "radio interference" is not in it and is not added without a yes.
+- Chapter titles: Signal, Noise, Record, Protocol (list: The Transmission, Three Versions of Reality, The Archive, The Echo Protocol).
+- Characters: Juno Marr added alongside ARIA, KAI, SOL and ECHO.
+
+### Still to do
+
+| Area | Done | Missing |
+|---|---|---|
+| Screens | Menu, character creation, exploration, dialogue, evidence board | Character sheet; inventory view (items are saved but never shown); a separate new game introduction (the menu carries it now) |
+| Look and motion | Design system, responsive layout, lens layouts, atmosphere, transitions | Glitch transitions (only haze and scan lines now) |
+| Characters | Four classes, five attributes, modifiers | Class abilities (described, not usable); backgrounds (not in the design: to decide) |
+| Dice | d20, modifiers, difficulty, naturals, advantage, animation | Disadvantage (not in the design: to decide); dice ideas below |
+| State and consequences | Place, evidence, items, faction reputation, decision flags, options that lock and unlock | NPC relationships, quest progress, ending eligibility |
+| Saving | Save, resume, damaged-save message | Nothing |
+| Story | Chapter 1 (The Atrium, Juno, ECHO) | Chapters 2-4; Undercurrent, Archive, Observatory, Outpost; ARIA, KAI, SOL in play; side quests; hearing; three endings; walkthrough |
+| Perception | Trust, three lenses plus mixed, tests, design section 6 | Cross-check terminals; lens content for Chapters 2-4 |
+| Final review | Keyboard play, contrast, reduced motion, sound switch | Full pass over every class, branch and ending; console error check; unused code; missing-asset list |
+| Release | Public repository, live on GitHub Pages | Full README (objectives, gameplay, features, controls, screenshots, credits, limitations); architecture and visual identity write-ups; research and references; testing and evaluation; presentation outline; manual checklist |
+| Needs people | | Director review of Chapter 1; playtests (no results may be written until they happen); deadline and assessment criteria |
+
+### Proposed order
+1. Missing Chapter 1 systems: character sheet, inventory view, class abilities.
+2. Chapter 2 (M4), Chapter 3 (M5), Chapter 4 with hearing and endings (M6). Each needs approval.
+3. Art, polish and playtests (M7, M8).
+4. README, documentation, presentation and checklist.
+
 ## Later: more interesting dice (director's ideas, wanted "at some point"; not started)
 
 Brought by the director from a brainstorm with another assistant. All to be added. The reference pictures are described, not stored (no third-party images).
