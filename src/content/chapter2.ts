@@ -42,11 +42,126 @@ const nodes: Node[] = [
   },
   { id: 'arrival.bulletinToo', speaker: 'narrator', narration: then(bulletin, asked), choices: [lookAround('arrival.lookAfterBulletin')] },
   { id: 'arrival.postToo', speaker: 'narrator', narration: then(post, asked), choices: [lookAround('arrival.lookAfterPost')] },
+
+  // ------------------------------------------------------------- Tam
+  {
+    id: 'tam', speaker: 'tam',
+    narration: { mixed: 'A night porter stands with a yoke across their shoulders, four parcels swinging from it. They do not put it down to talk.' },
+    says: 'New off the lift? You’ll have seen it already, then. Everyone has. Door 12, shut by itself.',
+    atStage: {
+      2: { says: 'It’s going round with a recording on it now. A voice, shouting. I didn’t hear any voice.' },
+      3: { says: 'Third shift tonight, they’re saying. They seal us. I never wrote tonight. I never wrote anything about tonight.' },
+      4: { says: 'They want the door wedged. With what? With my frames? I never wrote tonight.' },
+    },
+    choices: [
+      { id: 'tam.askSaw', label: { mixed: 'Ask what they saw' }, next: 'tam.saw', unless: 'got-tamAccount',
+        effects: [...keep('ev.tamAccount'), { type: 'flag', flag: 'got-tamAccount' }, { type: 'flag', flag: 'met-tam' }] },
+      { id: 'tam.askWrote', label: { mixed: 'Ask who wrote the post' }, next: 'tam.wrote', requires: ['got-tamAccount'] },
+      { id: 'tam.leave', label: { mixed: 'Let them get on' }, next: null },
+    ],
+  },
+  {
+    id: 'tam.saw', speaker: 'tam',
+    narration: { mixed: 'The parcels stop swinging while they think.' },
+    says: 'I was crossing with a load. Two-forty, near enough. It came down. No horn, no lamps turning, nothing. I stood there holding four parcels, waiting to be told why. I know what I saw. I don’t know what it was for.',
+    choices: [
+      { id: 'tam.sawWrote', label: { mixed: 'Ask who wrote the post' }, next: 'tam.wrote' },
+      { id: 'tam.sawBack', label: { mixed: 'Say something else' }, next: 'tam' },
+    ],
+  },
+  {
+    id: 'tam.wrote', speaker: 'tam',
+    narration: { mixed: 'They look at the parcels instead of at you.' },
+    says: 'I did. The door, that I saw. “Testing the seals on us”, the “on us”, I put that there because I was frightened, and it has travelled further than the door did. Don’t make it about me. If they clear this deck there’s nothing left to carry.',
+    choices: [{ id: 'tam.wroteBack', label: { mixed: 'Say something else' }, next: 'tam' }],
+  },
+
+  // ------------------------------------------------------------- Dessa
+  {
+    id: 'dessa', speaker: 'dessa',
+    narration: { mixed: 'A trader sits inside a stall shutter, its slats drawn round them like a shell. A staff tag hangs from a cord at their neck.' },
+    says: 'Lamps are lit and the stall is open. Buy something or ask something, I don’t mind which.',
+    atStage: {
+      2: { says: 'There’s a queue at the filter stall since that recording went round. People buy filters when they can’t buy an answer.' },
+      3: { says: 'Shutters coming down. Someone says the Vesh on the end stall knew first. Knew what? Nobody can say what.' },
+      4: { says: 'They’ve pulled a stall frame off and they’re walking it to the door. That end stall is next, you watch.' },
+    },
+    choices: [
+      { id: 'dessa.askBram', label: { mixed: 'Ask about the tag' }, next: 'dessa.bram', effects: [{ type: 'flag', flag: 'met-dessa' }] },
+      { id: 'dessa.showStrip', label: { mixed: 'Show them the recorder strip' }, next: 'dessa.strip', requires: ['got-strip'], unless: 'showed-strip',
+        effects: [{ type: 'flag', flag: 'showed-strip' }, { type: 'flag', flag: 'met-dessa' }, { type: 'intervene', location: 'market' }] },
+      { id: 'dessa.showBulletin', label: { mixed: 'Show them the bulletin' }, next: 'dessa.bulletin', unless: 'showed-strip' },
+      { id: 'dessa.leave', label: { mixed: 'Leave them to the stall' }, next: null },
+    ],
+  },
+  {
+    id: 'dessa.bram', speaker: 'dessa',
+    narration: { mixed: 'Their hand closes over the tag.' },
+    says: 'Bram’s. Night medic. Off duty, and went into the Outpost to help. I said so, and I was called a liar for a month. So I know how fast this deck picks one.',
+    choices: [{ id: 'dessa.bramBack', label: { mixed: 'Say something else' }, next: 'dessa' }],
+  },
+  {
+    id: 'dessa.bulletin', speaker: 'dessa',
+    narration: { mixed: 'They do not take the handheld.' },
+    says: 'I’ve read it. Seals close only on alarm, it says. There was no alarm and the door shut all the same. Show me something that was there.',
+    choices: [{ id: 'dessa.bulletinBack', label: { mixed: 'Try something else' }, next: 'dessa' }],
+  },
+  {
+    id: 'dessa.strip', speaker: 'dessa',
+    narration: { mixed: 'Dessa runs a thumb along the flat line, then finds the single mark.' },
+    says: 'One shut. The pressure never moved. So it’s a door, not a breach. All right. I’ll say that to the ones shouting at the end stall, and mine stays up.',
+    choices: [
+      { id: 'dessa.askFirst', label: { mixed: 'Ask who shut first' }, next: 'dessa.first' },
+      { id: 'dessa.stripBack', label: { mixed: 'Leave them to it' }, next: null },
+    ],
+  },
+  {
+    id: 'dessa.first', speaker: 'dessa',
+    narration: { mixed: 'It takes them a moment.' },
+    says: 'Me. I had mine half down before I’d finished reading. Before anyone. Don’t put that on your notice.',
+    choices: [{ id: 'dessa.firstBack', label: { mixed: 'Say nothing' }, next: null }],
+  },
+
+  // ------------------------------------------------------------- the door recorder
+  {
+    id: 'recorder', speaker: 'narrator',
+    narration: { mixed: 'Beside Door 12 a sealed instrument ticks to itself: a paper drum behind glass, two pens resting on it, and a slot where the finished strip feeds out.' },
+    choices: [
+      { id: 'recorder.readStrip', label: { mixed: 'Read the paper strip' }, next: 'recorder.read', unless: 'got-strip',
+        effects: [...keep('ev.strip'), { type: 'flag', flag: 'got-strip' }, { type: 'done', location: 'market' }] },
+      { id: 'recorder.pens', label: { mixed: 'Look closely at the pen marks' }, next: 'recorder.marks', requires: ['got-strip'], unless: 'read-closely',
+        effects: [{ type: 'flag', flag: 'read-closely' }, { type: 'trust', faction: 'witnesses', amount: 1 }] },
+      { id: 'recorder.leave', label: { mixed: 'Step back' }, next: null },
+    ],
+  },
+  {
+    id: 'recorder.read', speaker: 'narrator',
+    narration: {
+      mixed: 'One shut mark near 02:40. The pressure line runs flat all night. It cannot say why the door shut, or whether anything should have sounded.',
+      harmony: 'Instrument log. Section pressure remained normal throughout. One closure is noted near 02:40.',
+      frequency: 'THE MACHINE THEY CAN’T EDIT: IT SHUT. One mark, near 02:40.',
+      witnesses: 'Pen 1: one mark, 02:40 ±4 min. Pen 2: no deflection. Cause: [no channel]',
+    },
+    choices: [
+      { id: 'recorder.readPens', label: { mixed: 'Look closely at the pen marks' }, next: 'recorder.marks', unless: 'read-closely',
+        effects: [{ type: 'flag', flag: 'read-closely' }, { type: 'trust', faction: 'witnesses', amount: 1 }] },
+      { id: 'recorder.readBack', label: { mixed: 'Step back' }, next: null },
+    ],
+  },
+  {
+    id: 'recorder.marks', speaker: 'narrator',
+    narration: { mixed: 'The shut mark is a single clean stroke: nothing opened and closed it again. The drum’s own clock is a few minutes out, by the card taped to the glass, so “02:40” means somewhere close to it.' },
+    choices: [{ id: 'recorder.marksBack', label: { mixed: 'Step back' }, next: null }],
+  },
 ];
 
 export const chapter2: Chapter = {
   nodes: Object.fromEntries(nodes.map((n) => [n.id, n])),
-  hotspots: [],
+  hotspots: [
+    { id: 'tam', label: 'Tam', node: 'tam', revisit: 'tam' },
+    { id: 'dessa', label: 'Dessa', node: 'dessa', revisit: 'dessa' },
+    { id: 'recorder', label: 'The door recorder', node: 'recorder', revisit: 'recorder' },
+  ],
   opening: 'arrival',
   map: {
     stages: {
@@ -57,12 +172,29 @@ export const chapter2: Chapter = {
     },
     places: {
       wall: { name: 'Relay wall', about: 'A service shaft covered in lit message slips.', seen: 'You have been to the wall.' },
-      market: { name: 'The market', about: 'Stalls under hanging lamps. Door 12 is at the far end.', seen: 'You have read the door recorder.' },
+      market: { name: 'The market', about: 'Stalls under hanging lamps. Door 12 is at the far end.', seen: 'You have read the door recorder.',
+        looks: {
+          1: 'Every lamp is lit. People buy, argue about prices, and glance at the door.',
+          2: 'A queue has formed at the filter stall, and it is not moving.',
+          3: 'Shutters are down. Bedding is being carried up the stairs, and somebody is shouting at the Vesh trader’s stall.',
+          4: 'Shutters are down, bedding is going up the stairs, and a stall frame is being walked to Door 12.',
+        } },
       hideout: { name: 'KAI’s hideout', about: 'A crawl space of salvaged screens.', seen: 'You have been to the hideout.' },
     },
   },
   items: [],
-  people: [],
+  people: [
+    { id: 'tam', name: 'Tam', knownWith: 'met-tam', description: {
+      mixed: 'A night porter. Saw the door shut.',
+      harmony: 'Source of a report.',
+      frequency: 'Eyewitness.',
+      witnesses: 'Account holder.' } },
+    { id: 'dessa', name: 'Dessa', knownWith: 'met-dessa', description: {
+      mixed: 'A trader with a stall near Door 12.',
+      harmony: 'Stallholder.',
+      frequency: 'Silenced friend.',
+      witnesses: 'Claimant.' } },
+  ],
   claims: [
     { id: 'claim.sealTonight', text: 'People will be sealed in tonight' },
     { id: 'claim.bulletin', text: 'The bulletin can be relied on' },

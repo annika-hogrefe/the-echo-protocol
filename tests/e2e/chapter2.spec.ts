@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { btn, tap, toUndercurrent } from './helpers';
+import { activate, btn, tap, toMarket, toUndercurrent, useKeyboard } from './helpers';
 
 test('the two front pages lead down to the Undercurrent', async ({ page }) => {
   await toUndercurrent(page);
@@ -35,3 +35,68 @@ test('the arrival and the map fit a phone', async ({ page }) => {
   await tap(page, 'Read the relay post', 'Read the bulletin', 'Look around');
   expect(await wide()).toBeLessThanOrEqual(0);
 });
+
+const saved = (page: import('@playwright/test').Page) => page.evaluate(() => JSON.parse(localStorage.getItem('echo-protocol/save')!));
+const stage = (page: import('@playwright/test').Page) => page.locator('[data-stage]');
+
+test('the rumour moves when you leave, not before, and only once', async ({ page }) => {
+  await toMarket(page);
+  await tap(page, 'The door recorder', 'Read the paper strip', 'Step back');
+  await expect(stage(page)).toHaveAttribute('data-stage', '1');
+  await page.reload();
+  await tap(page, 'Continue');
+  await expect(stage(page)).toHaveAttribute('data-stage', '1');
+  await tap(page, 'Leave the market');
+  await expect(stage(page)).toHaveAttribute('data-stage', '2');
+  await expect(page.getByRole('main')).toBeFocused();
+  await tap(page, 'The market');
+  await expect(page.locator('[data-layer="queue"]')).toHaveCount(1);
+  await tap(page, 'Leave the market');
+  await expect(stage(page)).toHaveAttribute('data-stage', '2');
+});
+
+test('only the strip persuades Dessa', async ({ page }) => {
+  await toMarket(page);
+  await tap(page, 'The door recorder', 'Read the paper strip', 'Step back', 'Dessa', 'Show them the bulletin');
+  await tap(page, 'Go on');
+  await expect(page.getByRole('region', { name: 'Conversation' })).toContainText('I’ve read it');
+  expect((await saved(page)).rumour.intervened).toEqual([]);
+  await tap(page, 'Try something else', 'Show them the recorder strip');
+  expect((await saved(page)).rumour.intervened).toEqual(['market']);
+  await tap(page, 'Ask who shut first');
+  await tap(page, 'Go on');
+  await expect(page.getByRole('region', { name: 'Conversation' })).toContainText('Me.');
+});
+
+test('Tam’s account is the post’s own author, and says so when asked', async ({ page }) => {
+  await toMarket(page);
+  await tap(page, 'Tam', 'Ask what they saw', 'Ask who wrote the post');
+  await tap(page, 'Go on');
+  await expect(page.getByRole('region', { name: 'Conversation' })).toContainText('I did.');
+  expect((await saved(page)).board.collected).toContain('ev.tamAccount');
+});
+
+test('the market can be played by keyboard on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  useKeyboard(page);
+  await toMarket(page);
+  await activate(page, btn(page, 'Tam'));
+  const talk = (await page.getByRole('region', { name: 'Conversation' }).boundingBox())!;
+  for (const name of ['Tam', 'Dessa', 'The door recorder', 'Leave the market']) {
+    const box = (await btn(page, name).boundingBox())!;
+    await expect(btn(page, name)).toBeVisible();
+    expect(box.y + box.height <= talk.y || box.y >= talk.y + talk.height, name).toBe(true);
+    expect(box.x + box.width).toBeLessThanOrEqual(390);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+for (const [w, h] of [[1280, 720], [1600, 900]]) {
+  test(`at ${w}x${h} the market’s three places can all be clicked`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await toMarket(page);
+    for (const name of ['Tam', 'Dessa', 'The door recorder']) {
+      await btn(page, name).click({ trial: true });
+    }
+  });
+}

@@ -137,6 +137,37 @@ summary { cursor: pointer; color: var(--muted); }
 .hotspot-juno { bottom: 3%; left: 8%; }
 .hotspot-terminal { bottom: 3%; right: 6%; }
 .band { width: min(100%, 900px); }
+.way-out { display: flex; justify-content: center; margin-top: var(--s4); }
+.hotspot-tam { bottom: 3%; left: 8%; }
+.hotspot-dessa { bottom: 3%; right: 6%; }
+.hotspot-recorder { top: 63%; left: 61%; transform: translateX(-50%); white-space: nowrap; }
+/* The market's surfaces, all from the palette. */
+.scene-art.market-art .back { fill: var(--deep-space); }
+.scene-art.market-art .ceiling { fill: var(--navy); }
+.deck-far { stop-color: var(--elevated); }
+.deck-near { stop-color: var(--deep-space); }
+.scene-art.market-art .joint { stroke: var(--border); stroke-width: 3; }
+.scene-art.market-art .door-frame { fill: var(--border); }
+.scene-art.market-art .door { fill: var(--panel); stroke: var(--muted-blue); stroke-width: 4; }
+.scene-art.market-art .sign { fill: var(--muted); font: 500 56px var(--font); }
+.scene-art.market-art .stall-mouth { fill: var(--elevated); }
+.scene-art.market-art .goods, .scene-art.market-art .far { fill: var(--deep-space); }
+.scene-art.market-art .shutter { fill: var(--panel); }
+.scene-art.market-art .slat { stroke: var(--muted-blue); stroke-width: 3; }
+.scene-art.market-art .awning { fill: var(--muted-blue); }
+.scene-art.market-art .cord, .scene-art.market-art .frame-carried { stroke: var(--muted-blue); stroke-width: 3; }
+.scene-art.market-art .frame-carried { stroke-width: 9; }
+.scene-art.market-art .lamp { fill: url(#mist-fill); }
+.scene-art.market-art .shade-on { fill: var(--accent-light); }
+.scene-art.market-art .shade-off { fill: var(--border); }
+.scene-art.market-art .post { fill: var(--muted-blue); }
+.scene-art.market-art .case { fill: var(--panel); stroke: var(--accent); stroke-width: 3; }
+.scene-art.market-art .paper { fill: var(--accent-light); }
+.scene-art.market-art .pen { stroke: var(--deep-space); stroke-width: 3; }
+.scene-art .swing { animation: swing 9s ease-in-out infinite alternate; }
+@keyframes swing { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+.visor[data-focus='tam'] .frame .scene-art { transform: scale(2); transform-origin: 8% 94%; }
+.visor[data-focus='dessa'] .frame .scene-art { transform: scale(2.1); transform-origin: 92% 90%; }
 .margin { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s4); text-align: center; }
 .margin p { max-width: 48ch; font-size: var(--h3); }
 
@@ -242,6 +273,10 @@ main { animation: enter 240ms ease-out; }
   .hotspot-juno { left: 20.8%; top: 58.5%; width: 19%; height: 30%; right: auto; bottom: auto; }
   .hotspot-terminal { left: 81.4%; top: 52%; width: 19%; height: 36.5%; right: auto; bottom: auto; }
   .hotspot-screen { left: 50%; top: 17.8%; width: 20.6%; height: 43.8%; }
+  .hotspot-tam { left: 20.6%; top: 66%; width: 21%; height: 22%; right: auto; bottom: auto; }
+  .hotspot-dessa { left: 80.6%; top: 60%; width: 15%; height: 28%; right: auto; bottom: auto; }
+  .hotspot-recorder { left: 60.6%; top: 56%; width: 7%; height: 24%; }
+  .hotspot-tam .name, .hotspot-dessa .name, .hotspot-recorder .name { bottom: calc(100% + 2px); }
   .hotspot-juno .name, .hotspot-terminal .name { bottom: calc(100% + 2px); }
   .hotspot-screen .name { top: calc(100% + 2px); }
 
@@ -273,6 +308,12 @@ main { animation: enter 240ms ease-out; }
   .stage { transform-origin: 0 0; transition: transform .9s ease-in-out; }
   .visor[data-focus='juno'] { --cx: .208; --cy: .74; --tx: 28vw; --ty: 54vh; }
   .visor[data-focus='echo'] { --cx: .81; --cy: .716; --tx: 72vw; --ty: 52vh; }
+  .visor[data-focus='tam'] { --cx: .206; --cy: .77; --tx: 27vw; --ty: 54vh; }
+  .visor[data-focus='dessa'] { --cx: .806; --cy: .74; --tx: 73vw; --ty: 52vh; }
+  .visor[data-focus='tam'] .band { left: calc(var(--tx) + .22 * var(--w)); right: auto; }
+  .visor[data-focus='dessa'] .band { left: auto; right: calc(100vw - var(--tx) + .16 * var(--w)); }
+  .way-out { pointer-events: none; margin-top: var(--s2); }
+  .visor[data-focus] .way-out { justify-content: flex-start; }
   .visor[data-focus] .stage { transform: translate(calc(var(--tx) - 50vw - 2 * var(--cx) * var(--w)), calc(var(--ty) + 10vh - 1.125 * var(--cy) * var(--w))) scale(2); }
   .visor[data-focus] .hotspot { visibility: hidden; }
   .visor[data-focus] .band { top: auto; bottom: 13vh; width: min(46vw, 620px); max-height: 72vh; padding: 0; background: none; }

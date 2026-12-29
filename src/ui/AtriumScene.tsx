@@ -1,11 +1,8 @@
-import { useState } from 'react';
-import { CHARACTERS, SHEET, type Who } from '../art/art';
 import back from '../art/atrium-back.svg';
 import front from '../art/atrium-front.svg';
 import type { ClassId } from '../engine/types';
 import { Lights } from './Lights';
-
-const GROUND = 786;
+import { Standing, useWalk, Walker } from './Standing';
 
 /** Low banks of mist: [x, y, width, height, seconds per drift]. They sit behind the characters so black shapes stay clear. */
 const MIST = [[360, 800, 520, 80, 26], [1080, 810, 600, 90, 34], [800, 770, 420, 60, 22]];
@@ -23,28 +20,11 @@ const WATCHERS = [[105, 250, 1.7, 11], [240, 468, 1.1, 14], [1500, 330, 1.9, 9],
 const MOTES = [[210, 640, 3, 17], [330, 420, 2, 23], [460, 700, 4, 19], [590, 520, 2, 29], [690, 660, 3, 15], [905, 610, 2, 21],
   [985, 380, 3, 27], [1105, 690, 2, 18], [1200, 470, 4, 24], [1340, 650, 2, 16], [1430, 360, 3, 31], [760, 180, 2, 25]];
 
-/** Feet at (x, ground), drawn at a fraction of the sheet. */
-function Standing({ who, x, scale, move }: { who: Who; x: number; scale: number; move: 'sway' | 'breathe' | 'hover' }) {
-  return (
-    <g className={`alive ${move}`} style={{ transformOrigin: `${x}px ${GROUND}px` }}>
-    <g data-who={who} filter="url(#rim)">
-      <image href={CHARACTERS[who].url} x={x + SHEET.x * scale} y={GROUND + SHEET.y * scale}
-        width={SHEET.width * scale} height={SHEET.height * scale} />
-    </g>
-    </g>
-  );
-}
-
 export function AtriumScene({ you, node }: { you: ClassId; node?: string | null }) {
   const at = node?.split('.') ?? [];
   const target = at.map((part) => SPOTS[part]).find(Boolean);
   // You stay where you last walked to until you turn to something else.
-  const [spot, setSpot] = useState(target ?? { x: HOME, faces: 0 });
-  const [walking, setWalking] = useState(false);
-  if (target && target !== spot) {
-    setSpot(target);
-    if (target.x !== spot.x) setWalking(true);
-  }
+  const { spot, walking, arrived } = useWalk(target, HOME);
   return (
     <svg className="scene-art" viewBox="0 0 1600 900" role="img"
       aria-label={`The Atrium. The viewscreen shows a door marked 7. A small antlered figure stands by a planter, ECHO’s many eyes watch from the right, and you, the ${you}, stand between them. Behind the screen hangs an eclipse, and pale eyes watch from the dark.`}>
@@ -68,16 +48,7 @@ export function AtriumScene({ you, node }: { you: ClassId; node?: string | null 
       {MIST.map(([cx, cy, rx, ry, s]) => <ellipse key={cx} className="mist" cx={cx} cy={cy} rx={rx} ry={ry} style={{ animationDuration: `${s}s` }} />)}
       {POOLS.map(([cx, cy, rx, ry]) => <ellipse key={cx} className="pool" cx={cx} cy={cy} rx={rx} ry={ry} />)}
       <Standing who="juno" x={320} scale={0.6} move="sway" />
-      {/* Your art faces left, so it is mirrored to face anything on the right. */}
-      <g className={`walker${walking ? ' walking' : ''}`} style={{ transform: `translateX(${spot.x - HOME}px)` }}
-        onTransitionEnd={(e) => { if (e.target === e.currentTarget) setWalking(false); }}>
-        <g className="steps">
-          <ellipse className="pool" cx={HOME} cy="690" rx="150" ry="160" />
-          <g style={{ transform: spot.faces > spot.x ? 'scaleX(-1)' : undefined, transformOrigin: `${HOME}px ${GROUND}px` }}>
-            <Standing who={you} x={HOME} scale={0.5} move="breathe" />
-          </g>
-        </g>
-      </g>
+      <Walker you={you} spot={spot} home={HOME} walking={walking} arrived={arrived} />
       <Standing who="echo" x={1300} scale={0.52} move="hover" />
       <image href={front} width="1600" height="900" />
       <rect className="shade" width="1600" height="900" />

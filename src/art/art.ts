@@ -8,8 +8,10 @@ import kai from './characters/kai.svg';
 import mediator from './characters/mediator.svg';
 import sol from './characters/sol.svg';
 import splicer from './characters/splicer.svg';
+import dessa from './characters/dessa.svg';
+import tam from './characters/tam.svg';
 
-export type Who = ClassId | 'juno' | 'echo' | 'kai' | 'sol' | 'aria';
+export type Who = ClassId | 'juno' | 'echo' | 'kai' | 'sol' | 'aria' | 'tam' | 'dessa';
 
 /** Every character file is drawn on the same sheet, feet at 0,0, so they keep their sizes side by side. */
 export const SHEET = { x: -300, y: -570, width: 600, height: 590 };
@@ -24,5 +26,7 @@ export const CHARACTERS: Record<Who, { url: string; box: string }> = {
   kai: { url: kai, box: '-126 -400 343 410' },
   sol: { url: sol, box: '-202 -479 396 489' },
   aria: { url: aria, box: '-136 -548 272 556' },
+  tam: { url: tam, box: '-282 -308 567 316' },
+  dessa: { url: dessa, box: '-229 -445 389 460' },
   echo: { url: echo, box: '-278 -560 552 573' },
 };

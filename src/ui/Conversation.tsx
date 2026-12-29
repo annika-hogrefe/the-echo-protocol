@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { view } from '../engine/lens';
+import { stageOf } from '../engine/rumour';
 import { useGame } from '../state/GameProvider';
 import { Button } from './Button';
 import { CheckPanel, checkOf } from './CheckPanel';
@@ -26,10 +27,12 @@ export function Conversation() {
     !(c.unless && state.flags[c.unless]) &&
     !(c.check && state.usedChoices[c.id]));
 
+  const now = state.rumour ? node.atStage?.[stageOf(state.rumour)] : undefined;
+  const says = now?.says ?? node.says;
   // One passage at a time, each written over the last: the scene first, then what is said.
   const passages = [
-    { text: view(node.narration, lens), said: false },
-    ...(node.says ? [{ text: node.says, said: true }] : []),
+    { text: view(now?.narration ?? node.narration, lens), said: false },
+    ...(says ? [{ text: says, said: true }] : []),
   ];
   const at = checking ? passages.length - 1 : Math.min(step, passages.length - 1);
   const more = at < passages.length - 1;

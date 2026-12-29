@@ -29,6 +29,8 @@ export interface Node {
   narration: Variant<string>;
   /** Spoken aloud, so it is the same in every lens. */
   says?: string;
+  /** What changes once the rumour has reached a stage. Spoken lines still never change with the lens. */
+  atStage?: Partial<Record<Stage, { narration?: Variant<string>; says?: string }>>;
   still?: boolean;
   choices: Choice[];
 }
@@ -46,7 +48,7 @@ export interface FrontPage { masthead: string; headline: string; standfirst: str
 /** Words on the Undercurrent map. */
 export interface MapText {
   stages: Record<Stage, { name: string; line: string }>;
-  places: Record<LocationId, { name: string; about: string; seen: string }>;
+  places: Record<LocationId, { name: string; about: string; seen: string; looks?: Record<Stage, string> }>;
 }
 export interface Chapter {
   nodes: Record<string, Node>;

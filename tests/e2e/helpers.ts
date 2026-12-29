@@ -84,3 +84,8 @@ export async function toUndercurrent(page: Page, cls = 'Auditor') {
   await finish(page);
   await tap(page, 'Go down to the Undercurrent');
 }
+
+export async function toMarket(page: Page, cls = 'Auditor') {
+  await toUndercurrent(page, cls);
+  await tap(page, 'Read the bulletin', 'Read the relay post', 'Look around', 'The market');
+}
