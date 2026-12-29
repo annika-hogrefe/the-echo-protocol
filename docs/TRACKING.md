@@ -14,7 +14,7 @@
 | V5 | Recording redrawn in the room's style: depth, rim-lit ink figures, built bulkhead, haze and scan lines | Published; director chose visor brackets for scene labels |
 | V6 | The view closes in on whoever is talking, with their words beside them in a see-through angled panel | Built and tested; awaiting director review |
 | V7 | Character sheet and inventory (director chose layout B) | Built and tested; awaiting director review. Class abilities still not usable |
-| M4 | Chapter 2 | Design approved; plan for part 1 awaiting review; no code |
+| M4 | Chapter 2 | Part 1 built (arrival, map, market with Tam and Dessa, rumour and notice rules) and tested; awaiting director review. Not on the live site. Relay wall, hideout, notice screen, abilities and Oru not built |
 | M5–M6 | Chapters 3–4, hearing, endings | Not started |
 | M7–M8 | Art, polish, playtesting | Not started |
 
