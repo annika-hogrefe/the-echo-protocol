@@ -1,5 +1,6 @@
 import { useGame } from '../state/GameProvider';
 import { Conversation } from './Conversation';
+import { Door } from './Door';
 import { EvidenceTray } from './EvidenceTray';
 import { Hideout } from './Hideout';
 import { Market } from './Market';
@@ -11,6 +12,7 @@ import { Wall } from './Wall';
 export function Undercurrent({ onBoard }: { onBoard: () => void }) {
   const { state } = useGame();
   if (!state) return null;
+  if (state.place === 'door') return <Door onBoard={onBoard} />;
   if (state.place === 'map') return <RumourMap onBoard={onBoard} />;
   if (state.place === 'wall') return <Wall onBoard={onBoard} />;
   if (state.place === 'hideout') return <Hideout onBoard={onBoard} />;

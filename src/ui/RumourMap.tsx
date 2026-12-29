@@ -25,6 +25,12 @@ export function RumourMap({ onBoard }: { onBoard: () => void }) {
         <p className="steps" aria-hidden="true">{[1, 2, 3, 4].map((i) => <i key={i} className={i <= stage ? 'on' : undefined} />)}</p>
         <p className="muted">Step {stage} of 4. It moves only when you leave a place.</p>
       </section>
+      {counted.length === LOCATIONS.length && (
+        <section className="to-door" aria-label="Door 12">
+          <p>A crowd is gathering at Door 12. Once you go, the other places are closed to you.</p>
+          <Button className="primary" onClick={() => dispatch({ type: 'toDoor' })}>Go to Door 12</Button>
+        </section>
+      )}
       <ul className="places">
         {LOCATIONS.map((id) => {
           const place = story.map!.places[id];

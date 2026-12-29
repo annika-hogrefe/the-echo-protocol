@@ -453,6 +453,24 @@ export const chapter2: Chapter = {
       frequency: 'The one who got it out.',
       witnesses: 'Source of two files.' } },
   ],
+  door: {
+    arrive: {
+      1: 'Door 12 is shut. A dozen people wait at it, not quietly. The posting deck beside it is open: what you put there, they will read first.',
+      2: 'Door 12 is shut. A dozen people wait at it, not quietly. The posting deck beside it is open: what you put there, they will read first.',
+      3: 'Door 12 is shut and the stalls behind you are closing. The crowd is three deep and still talking about seals. The posting deck beside the door is open.',
+      4: 'Door 12 is shut. The passage is full, somebody is carrying a stall frame, and the talk has stopped being talk. The posting deck beside the door is open.',
+    },
+    statements: {
+      closed: { text: 'Door 12 closed by itself', from: 'rumour' },
+      noAlarm: { text: 'No alarm sounded', from: 'rumour' },
+      tonight: { text: 'Tonight they will seal us in', from: 'rumour' },
+      onUs: { text: 'They mean to use it on us', from: 'rumour' },
+      noFault: { text: 'No pressure or air alarm is active', from: 'bulletin' },
+      onlyAlarm: { text: 'Seals close only on alarm', from: 'bulletin' },
+    },
+    insufficient: 'What we have does not show why the door shut, or what happens tonight.',
+    names: { none: 'Print no names', ilen: 'Print Ilen’s name only', all: 'Print the whole list' },
+  },
   claims: [
     { id: 'claim.sealTonight', text: 'People will be sealed in tonight' },
     { id: 'claim.bulletin', text: 'The bulletin can be relied on' },

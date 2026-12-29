@@ -1,3 +1,4 @@
+import { SORTED } from '../../src/engine/notice';
 import { ABOUT } from '../../src/content/classes';
 import { describe, expect, it } from 'vitest';
 import { chapter2 as c } from '../../src/content/chapter2';
@@ -102,5 +103,12 @@ describe('chapter 2', () => {
     const tell = c.nodes.dessa.choices.find((ch) => ch.label.mixed === 'Tell them about the list')!;
     expect([tell.forClass, tell.check, tell.requires]).toEqual([undefined, undefined, ['got-list']]);
     expect(c.nodes[tell.next!].says).toMatch(/Bram/);
+  });
+  it('words every statement at the door and every way of naming', () => {
+    const door = c.door!;
+    expect(Object.keys(door.statements)).toEqual([...SORTED]);
+    expect(Object.keys(door.names)).toEqual(['none', 'ilen', 'all']);
+    expect(Object.keys(door.arrive)).toEqual(['1', '2', '3', '4']);
+    expect(door.insufficient).toBe('What we have does not show why the door shut, or what happens tonight.');
   });
 });

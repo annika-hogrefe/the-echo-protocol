@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { activate, btn, stackSlips, tap, toMarket, toUndercurrent, toWall, useKeyboard, loadDice, toHideout } from './helpers';
+import { activate, btn, stackSlips, tap, toMarket, toUndercurrent, toWall, useKeyboard, loadDice, toHideout, loadDoor, sortAll, statement, unsure } from './helpers';
 
 test('the two front pages lead down to the Undercurrent', async ({ page }) => {
   await toUndercurrent(page);
@@ -323,4 +323,120 @@ test('a Mediator who passes first time is never offered Common Ground', async ({
   await page.getByTestId('dice').getByRole('button', { name: 'Continue' }).click();
   await tap(page, 'Step back', 'KAI');
   await expect(btn(page, /Common Ground/)).toHaveCount(0);
+});
+
+const post = (page: import('@playwright/test').Page) => btn(page, 'Post the notice');
+
+test('Door 12 opens only after all three places are left, and closes the others', async ({ page }) => {
+  await toUndercurrent(page);
+  await tap(page, 'Read the bulletin', 'Read the relay post', 'Look around');
+  await expect(btn(page, 'Go to Door 12')).toHaveCount(0);
+  await visitAll(page);
+  await expect(page.getByText('Once you go, the other places are closed to you.')).toBeVisible();
+  await tap(page, 'Go to Door 12');
+  await expect(page.getByRole('heading', { name: 'Door 12', level: 1 })).toBeVisible();
+  for (const name of ['The market', 'Relay wall', 'KAI’s hideout']) await expect(btn(page, name)).toHaveCount(0);
+  await tap(page, 'Evidence board', 'The Undercurrent');
+  await expect(page.getByRole('heading', { name: 'Door 12', level: 1 })).toBeVisible();
+});
+
+test('the notice can be posted only once it is sorted, pinned and written', async ({ page }) => {
+  await loadDoor(page);
+  await expect(post(page)).toHaveCount(0);
+  await expect(page.getByText('Choose at least one statement to post.')).toBeVisible();
+  await sortAll(page);
+  await statement(page, 'Door 12 closed by itself').getByRole('radio', { name: 'Confirmed' }).check();
+  await unsure(page).check();
+  await expect(post(page)).toHaveCount(0);
+  await statement(page, 'Door 12 closed by itself').getByRole('checkbox', { name: 'The relay post' }).check();
+  await expect(statement(page, 'Door 12 closed by itself')).toContainText('Origins pinned: 1');
+  await expect(page.getByRole('main')).not.toContainText(/correct|wrong|overreach|stands/i);
+  await expect(post(page)).toBeVisible();
+});
+
+test('saying the evidence is not enough can be posted on its own', async ({ page }) => {
+  await loadDoor(page);
+  await sortAll(page);
+  await unsure(page).check();
+  await post(page).click();
+  await expect(page.getByRole('region', { name: 'Your notice' })).toContainText('does not show why the door shut');
+  expect((await saved(page)).notice.result).not.toBeNull();
+});
+
+test('the third source can be any item held, and changing it drops its pins', async ({ page }) => {
+  await loadDoor(page);
+  const source = page.getByRole('group', { name: 'Choose a third source' });
+  await expect(source.getByRole('radio')).toHaveCount(4);
+  await source.getByRole('radio', { name: 'Recorder strip' }).check();
+  const first = statement(page, 'Door 12 closed by itself');
+  await first.getByRole('checkbox', { name: 'Recorder strip' }).check();
+  await first.getByRole('checkbox', { name: 'The relay post' }).check();
+  await expect(first).toContainText('Origins pinned: 2');
+  await source.getByRole('radio', { name: 'Tam’s account' }).check();
+  await expect(first).toContainText('Origins pinned: 1');
+  await first.getByRole('checkbox', { name: 'Tam’s account' }).check();
+  await expect(first).toContainText('Origins pinned: 1');
+});
+
+test('a reload keeps the notice as you left it', async ({ page }) => {
+  await loadDoor(page);
+  await page.getByRole('radio', { name: 'Maintenance slip' }).first().check();
+  await statement(page, 'No alarm sounded').getByRole('radio', { name: 'Confirmed' }).check();
+  await statement(page, 'No alarm sounded').getByRole('checkbox', { name: 'Maintenance slip' }).check();
+  await unsure(page).check();
+  await page.reload();
+  await tap(page, 'Continue');
+  await expect(statement(page, 'No alarm sounded').getByRole('radio', { name: 'Confirmed' })).toBeChecked();
+  await expect(statement(page, 'No alarm sounded').getByRole('checkbox', { name: 'Maintenance slip' })).toBeChecked();
+  await expect(unsure(page)).toBeChecked();
+  await expect(btn(page, 'The market')).toHaveCount(0);
+});
+
+test('the notice works by keyboard on a phone, without losing focus', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await loadDoor(page);
+  const radio = statement(page, 'Door 12 closed by itself').getByRole('radio', { name: 'Unknown' });
+  await radio.focus();
+  await page.keyboard.press('Space');
+  await expect(radio).toBeChecked();
+  await expect(radio).toBeFocused();
+  const box = unsure(page);
+  await box.focus();
+  await page.keyboard.press('Space');
+  await expect(box).toBeChecked();
+  await expect(box).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test('one document can be read through one other view, once', async ({ page }) => {
+  await loadDoor(page);
+  const look = page.getByRole('region', { name: 'Look again' });
+  await look.getByRole('radio', { name: 'Bulletin 2489-131' }).check();
+  await look.getByRole('radio', { name: 'Witnesses' }).check();
+  await look.getByRole('button', { name: 'Read it that way' }).click();
+  await expect(look).toContainText('2489-130: [not found]');
+  await expect(look).toContainText('No pressure or air alarm is active.');
+  await expect(look.getByRole('button')).toHaveCount(0);
+  await page.reload();
+  await tap(page, 'Continue');
+  await expect(look).toContainText('2489-130: [not found]');
+});
+
+test('the notice screen does not borrow the warning colour', async ({ page }) => {
+  await loadDoor(page);
+  const warn = await page.evaluate(() => {
+    const probe = document.body.appendChild(document.createElement('i'));
+    probe.style.color = 'var(--warn)';
+    return getComputedStyle(probe).color;
+  });
+  for (const el of [page.getByRole('radio').first().locator('..'), page.locator('legend').first()]) {
+    expect(await el.evaluate((n) => getComputedStyle(n).color)).not.toBe(warn);
+  }
+});
+
+test('a crowd stands at the door and can be seen', async ({ page }) => {
+  await loadDoor(page);
+  const heads = page.locator('[data-layer="crowd"] circle');
+  expect(await heads.count()).toBeGreaterThan(4);
+  expect(await heads.first().evaluate((n) => getComputedStyle(n).fill)).not.toBe('none');
 });

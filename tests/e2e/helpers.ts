@@ -1,3 +1,4 @@
+import { newGame } from '../../src/state/reducer';
 import { expect, type Locator, type Page } from '@playwright/test';
 
 export type Account = 'harmony' | 'frequency' | 'witnesses';
@@ -108,3 +109,25 @@ export async function toHideout(page: Page, cls = 'Auditor') {
   await toUndercurrent(page, cls);
   await tap(page, 'Read the bulletin', 'Read the relay post', 'Look around', 'KAI’s hideout');
 }
+
+/** A save already standing at the door, so a test need not walk all three places first. */
+export async function loadDoor(page: Page, { held = [] as string[], collected = ['ev.relayPost', 'ev.bulletin', 'ev.strip', 'ev.slip', 'ev.list', 'ev.tamAccount'], flags = {} as Record<string, true> } = {}) {
+  const state = {
+    ...newGame('Rin', 'auditor'), chapter: 2, place: 'door', flags: { 'chapter1-done': true, ...flags },
+    board: { ...newGame('Rin', 'auditor').board, collected },
+    rumour: { done: ['wall', 'market', 'hideout'], intervened: held, counted: ['wall', 'market', 'hideout'], held, atDoor: true },
+    notice: { source: null, headings: {}, pins: {}, posted: [], names: 'none', look: null, result: null },
+  };
+  await page.goto('./');
+  await page.evaluate((s) => localStorage.setItem('echo-protocol/save', s), JSON.stringify(state));
+  await page.reload();
+  await tap(page, 'Continue');
+}
+
+export const STATEMENTS = ['Door 12 closed by itself', 'No alarm sounded', 'Tonight they will seal us in',
+  'They mean to use it on us', 'No pressure or air alarm is active', 'Seals close only on alarm'];
+export const statement = (page: Page, text: string) => page.getByRole('group', { name: text, exact: true });
+export async function sortAll(page: Page, heading = 'Unknown') {
+  for (const text of STATEMENTS) await statement(page, text).getByRole('radio', { name: heading, exact: true }).check();
+}
+export const unsure = (page: Page) => page.getByRole('checkbox', { name: /does not show why/ });

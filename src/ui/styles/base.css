@@ -514,3 +514,28 @@ button.slot { animation: arrive .8s ease-out; }
   .places { grid-template-columns: minmax(0, 1fr); }
   .place-wall, .place-market, .place-hideout { min-height: 140px; }
 }
+
+/* Door 12. Plain paper-like blocks: the reading matters here, not the chrome. */
+.door-art { width: 100%; height: auto; }
+.door-art .post { fill: var(--muted-blue); }
+.door-art .case { fill: var(--elevated); stroke: var(--accent); stroke-width: 3; }
+.to-door { display: grid; gap: var(--s3); justify-items: center; text-align: center; padding: var(--s4); border: var(--line); border-radius: var(--radius); background: var(--panel); }
+.door-notice, .door-notice section, .posted { display: grid; gap: var(--s4); }
+.door-notice fieldset { display: grid; gap: var(--s3); min-width: 0; margin: 0; padding: var(--s4); background: var(--panel); border: var(--line); border-radius: var(--radius); }
+.door-notice legend { font-size: var(--h3, 1.25rem); padding: 0 var(--s2); }
+.door-notice label { display: flex; gap: var(--s2); align-items: baseline; flex-wrap: wrap; min-height: 32px; }
+.door-notice input { flex: none; accent-color: var(--accent); min-height: 0; }
+.choices-row { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); align-items: baseline; }
+.post-row { display: grid; justify-items: center; gap: var(--s2); text-align: center; }
+.look { padding: var(--s4); border: var(--line); border-radius: var(--radius); justify-items: start; }
+.readings { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s4); width: 100%; }
+.reading { display: grid; gap: var(--s2); align-content: start; padding: var(--s3); background: var(--elevated); counter-reset: record; }
+.reading h3 { font-size: var(--small); color: var(--muted); }
+.reading-harmony { text-align: center; }
+.reading-harmony p { counter-increment: record; }
+.reading-harmony p::before { content: counter(record) '. '; }
+.reading-frequency .reading-title, .reading-frequency h3 + p + p { margin-left: var(--s4); text-shadow: 5px 3px 0 var(--border); }
+.reading-witnesses { border-left: 4px double var(--accent); }
+.posted ul { display: grid; gap: var(--s3); padding-left: var(--s5); }
+.door-art .far { stroke: var(--deep-space); stroke-width: 3; }
+.door-art .frame-carried { stroke: var(--muted); stroke-width: 9; }

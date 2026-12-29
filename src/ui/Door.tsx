@@ -1,0 +1,48 @@
+import { stageOf } from '../engine/rumour';
+import { useGame } from '../state/GameProvider';
+import { DoorScene } from './DoorScene';
+import { EvidenceTray } from './EvidenceTray';
+import { Notice } from './Notice';
+
+/** The end of the chapter: the crowd, and what you choose to put in front of it. */
+export function Door({ onBoard }: { onBoard: () => void }) {
+  const { state, story } = useGame();
+  if (!state?.rumour || !state.notice || !story.door) return null;
+  const stage = stageOf(state.rumour);
+  return (
+    <div className="under door" data-stage={stage}>
+      <header className="page-head"><h1>Door 12</h1></header>
+      <DoorScene you={state.classId} stage={stage} />
+      {state.notice.result ? <Posted /> : (
+        <>
+          <p>{story.door.arrive[stage]}</p>
+          <Notice />
+        </>
+      )}
+      <EvidenceTray onOpen={onBoard} />
+    </div>
+  );
+}
+
+export const HEADINGS = { confirmed: 'Confirmed', contradicted: 'Contradicted', assumed: 'Assumed', unknown: 'Unknown' } as const;
+
+/** The notice as you posted it. */
+export function Posted() {
+  const { state, story } = useGame();
+  const notice = state!.notice!;
+  const door = story.door!;
+  return (
+    <section className="posted" aria-labelledby="posted-title">
+      <h2 id="posted-title">Your notice</h2>
+      <ul>
+        {notice.posted.map((id) => (
+          <li key={id}>
+            {id === 'insufficient' ? door.insufficient
+              : <><strong>{HEADINGS[notice.headings[id]!]}:</strong> {door.statements[id].text}</>}
+          </li>
+        ))}
+      </ul>
+      {notice.names !== 'none' && <p>{notice.names === 'ilen' ? 'Under it, one name: Ilen.' : 'Under it, the whole shift list.'}</p>}
+    </section>
+  );
+}

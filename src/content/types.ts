@@ -1,5 +1,6 @@
 import type { EvidenceFacts } from '../engine/board';
 import type { Variant } from '../engine/lens';
+import type { Names, StatementId } from '../engine/notice';
 import type { LocationId, Stage } from '../engine/rumour';
 import type { Attribute, ClassId, Effect } from '../engine/types';
 
@@ -55,6 +56,13 @@ export interface MapText {
   stages: Record<Stage, { name: string; line: string }>;
   places: Record<LocationId, { name: string; about: string; seen: string; helped?: string; looks?: Record<Stage, string> }>;
 }
+/** Words at Door 12. */
+export interface DoorText {
+  arrive: Record<Stage, string>;
+  statements: Record<Exclude<StatementId, 'insufficient'>, { text: string; from: 'rumour' | 'bulletin' }>;
+  insufficient: string;
+  names: Record<Names, string>;
+}
 export interface Chapter {
   nodes: Record<string, Node>;
   hotspots: Hotspot[];
@@ -62,6 +70,7 @@ export interface Chapter {
   /** The scene a chapter starts in, when no hotspot leads to it. */
   opening?: string;
   map?: MapText;
+  door?: DoorText;
   /** The message slips on the relay wall, and what is said when one is pinned in the wrong stack. */
   slips?: { id: string; origin: string; text: string }[];
   pinWrong?: string;

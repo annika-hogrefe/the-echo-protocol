@@ -15,7 +15,7 @@ const OUT = [1, 3, 5, 7];
 const STALLS = [[40, 430, 250, 300], [330, 480, 170, 190], [540, 505, 110, 130], [950, 505, 110, 130], [1105, 480, 170, 190], [1320, 430, 250, 300]];
 
 /** A small far-off person: feet at (x, y). */
-const Far = ({ x, y, k = 1 }: { x: number; y: number; k?: number }) => (
+export const Far = ({ x, y, k = 1 }: { x: number; y: number; k?: number }) => (
   <path className="far" transform={`translate(${x} ${y}) scale(${k})`} d="M-14 0L-18-48Q-16-70 0-70Q16-70 18-48L14 0H6L2-30H-2L-6 0ZM0-74a11 11 0 1 0 .1 0Z" />
 );
 
