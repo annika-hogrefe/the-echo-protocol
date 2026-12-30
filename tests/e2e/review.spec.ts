@@ -45,14 +45,15 @@ test('an unrolled check does not follow the player to another conversation', asy
   await expect(btn(page, 'Ask what happened in the Outpost')).toBeVisible();
 });
 
-test('threads are still drawn when the board is reopened', async ({ page }) => {
+test('a placed item is still in its column when the board is reopened', async ({ page }) => {
   await start(page);
   await gatherThree(page);
   await tap(page, 'Evidence board', 'The transmission');
-  await page.getByRole('group', { name: 'Link to: People were shut behind that door' }).getByRole('button', { name: 'supports' }).click();
-  await expect(page.locator('.threads path')).toHaveCount(1);
+  await page.getByRole('group', { name: 'Link to: People were shut behind that door' }).getByRole('button', { name: 'Supports it' }).click();
+  const column = page.getByRole('region', { name: 'Supports it' });
+  await expect(column.getByRole('button', { name: 'The transmission' })).toBeVisible();
   await tap(page, 'The Atrium', 'Evidence board');
-  await expect(page.locator('.threads path')).toHaveCount(1);
+  await expect(column.getByRole('button', { name: 'The transmission' })).toBeVisible();
 });
 
 test('hearing the tag read out is enough for a later retreat to count', async ({ page }) => {

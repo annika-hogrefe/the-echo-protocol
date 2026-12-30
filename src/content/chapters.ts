@@ -11,6 +11,7 @@ const story = (n: ChapterNo, earlier: Chapter[]): Chapter => {
   const all = [...earlier, parts[n]];
   return {
     ...parts[n],
+    openingClaim: parts[n].claims[0]?.id,
     evidence: all.flatMap((c) => c.evidence),
     claims: all.flatMap((c) => c.claims),
     people: all.flatMap((c) => c.people),

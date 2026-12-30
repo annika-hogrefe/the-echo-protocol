@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  collect, connect, emptyBoard, examine, hasAdvantage, link, rate, strainedClaims, supportingOrigins,
+  collect, connect, emptyBoard, examine, hasAdvantage, link, rate, strainedClaims, supportingOrigins, unlink,
 } from '../../src/engine/board';
 import type { Board, EvidenceFacts } from '../../src/engine/board';
 
@@ -36,6 +36,11 @@ describe('evidence board', () => {
     expect(link(b, 'clip', 'shut', 'supports')).toEqual(b);
     expect(connect(b, 'juno', 'tag', 'held')).toEqual(b);
     expect(examine(b, 'clip')).toEqual(b);
+  });
+  it('takes a placed item off one claim and leaves the others', () => {
+    const b = supports(supports(gather('tag'), 'shut', 'tag'), 'empty', 'tag');
+    expect(unlink(b, 'tag', 'shut').links).toEqual({ 'tag|empty': 'supports' });
+    expect(unlink(b, 'tag', 'nothing')).toBe(b);
   });
   it('records a person connection once', () => {
     const b = connect(connect(gather('tag'), 'juno', 'tag', 'held'), 'juno', 'tag', 'held');

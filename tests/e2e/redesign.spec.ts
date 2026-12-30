@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { loadDice, start, tap } from './helpers';
+import { activate, btn, gatherThree, loadDice, showClaim, start, tap, useKeyboard } from './helpers';
 
 const running = (page: Page, root: string) => page.evaluate((sel) => document.getAnimations()
   .map((a) => (a.effect as KeyframeEffect).target!)
@@ -79,3 +79,45 @@ for (const size of [{ width: 1280, height: 720 }, { width: 1440, height: 810 }])
     await expect(dice.getByRole('button', { name: 'Continue' })).toBeInViewport({ ratio: 1 });
   });
 }
+
+const openBoard = async (page: Page) => {
+  await start(page);
+  await gatherThree(page);
+  await tap(page, 'Evidence board');
+};
+const column = (page: Page, name: string) => page.getByRole('region', { name });
+const SHUT = 'People were shut behind that door';
+
+test('the board shows one claim at a time', async ({ page }) => {
+  await openBoard(page);
+  await expect(page.getByRole('group', { name: SHUT, exact: true })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'The Outpost was empty', exact: true })).toHaveCount(0);
+  await showClaim(page, 'The Outpost was empty');
+  await expect(page.getByRole('group', { name: 'The Outpost was empty', exact: true })).toBeVisible();
+  await expect(page.getByRole('group', { name: SHUT, exact: true })).toHaveCount(0);
+});
+
+test('an item is moved between the columns and taken off again, by keyboard', async ({ page }) => {
+  await openBoard(page);
+  useKeyboard(page);
+  const tray = column(page, 'Not placed against this claim');
+  await expect(tray.getByRole('button')).toHaveCount(3);
+  await expect(btn(page, 'Take it off')).toHaveCount(0);
+  await activate(page, btn(page, 'The transmission'));
+  const place = page.getByRole('group', { name: `Link to: ${SHUT}` });
+  await activate(page, place.getByRole('button', { name: 'Doesn’t settle it' }));
+  await expect(column(page, 'Doesn’t settle it').getByRole('button', { name: 'The transmission' })).toBeVisible();
+  await activate(page, place.getByRole('button', { name: 'Contradicts it' }));
+  await expect(column(page, 'Contradicts it').getByRole('button', { name: 'The transmission' })).toBeVisible();
+  await expect(btn(page, new RegExp(`^${SHUT}`))).toContainText('1 placed');
+  await activate(page, btn(page, 'Take it off'));
+  await expect(tray.getByRole('button', { name: 'The transmission' })).toBeVisible();
+  await expect(place.getByRole('button').first()).toBeFocused();
+});
+
+test('on a phone, choosing an item brings its details into view', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openBoard(page);
+  await tap(page, 'The transmission');
+  await expect(page.getByRole('complementary', { name: 'Selected evidence' }).getByRole('heading', { level: 2 })).toBeInViewport();
+});

@@ -44,8 +44,12 @@ export async function gatherThree(page: Page) {
     'The ECHO terminal', 'Ask what happened in the Outpost', 'Ask something else', 'Leave the terminal');
 }
 
-export const rate = (page: Page, claim: string, rating: string) =>
-  activate(page, page.getByRole('group', { name: claim, exact: true }).getByRole('button', { name: rating, exact: true }));
+/** The board shows one claim at a time. */
+export const showClaim = (page: Page, claim: string) => activate(page, btn(page, new RegExp(`^${claim}`)));
+export const rate = async (page: Page, claim: string, rating: string) => {
+  await showClaim(page, claim);
+  await activate(page, page.getByRole('group', { name: claim, exact: true }).getByRole('button', { name: rating, exact: true }));
+};
 
 export async function firstPass(page: Page, rating?: [string, string]) {
   await tap(page, 'Evidence board');

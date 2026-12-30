@@ -92,10 +92,12 @@ for (const account of ['harmony', 'frequency', 'witnesses'] as Account[]) {
   }
 }
 
-test('on a laptop, an open card stays wide', async ({ page }) => {
+test('on a laptop, the chosen item is read beside the columns', async ({ page }) => {
   await page.setViewportSize(sizes[0]);
   await start(page);
   await gatherThree(page);
   await tap(page, 'Evidence board', 'The transmission');
-  expect((await page.locator('.card.selected').boundingBox())!.width).toBeGreaterThan(420);
+  const panel = (await page.getByRole('complementary', { name: 'Selected evidence' }).boundingBox())!;
+  expect(panel.width).toBeGreaterThanOrEqual(300);
+  expect(panel.x).toBeGreaterThan(sizes[0].width / 2);
 });

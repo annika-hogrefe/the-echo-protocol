@@ -96,6 +96,8 @@ export interface Chapter {
   slips?: { id: string; origin: string; text: string }[];
   pinWrong?: string;
   evidence: EvidenceDef[];
+  /** The claim the board opens on: this chapter's own, not one carried over. */
+  openingClaim?: string;
   items: ItemDef[];
   claims: ClaimDef[];
   people: Person[];

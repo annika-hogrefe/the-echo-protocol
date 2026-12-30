@@ -61,6 +61,7 @@ export type Action =
   | { type: 'notice/post' }
   | { type: 'board/examine'; evidenceId: string }
   | { type: 'board/link'; evidenceId: string; claimId: string; relation: Relation }
+  | { type: 'board/unlink'; evidenceId: string; claimId: string }
   | { type: 'board/connect'; personId: string; evidenceId: string; role: PersonRole }
   | { type: 'board/rate'; claimId: string; rating: Rating }
   | { type: 'setSteady'; steady: boolean };
@@ -185,6 +186,8 @@ export function reducer(state: GameState, action: Action, facts: EvidenceFacts[]
       return { ...state, board: boardRules.examine(state.board, action.evidenceId) };
     case 'board/link':
       return { ...state, board: boardRules.link(state.board, action.evidenceId, action.claimId, action.relation) };
+    case 'board/unlink':
+      return { ...state, board: boardRules.unlink(state.board, action.evidenceId, action.claimId) };
     case 'board/connect':
       return { ...state, board: boardRules.connect(state.board, action.personId, action.evidenceId, action.role) };
     case 'board/rate': {

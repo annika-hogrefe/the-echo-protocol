@@ -49,6 +49,13 @@ export function link(b: Board, evidenceId: string, claimId: string, relation: Re
   return { ...b, links: { ...b.links, [`${evidenceId}|${claimId}`]: relation } };
 }
 
+export function unlink(b: Board, evidenceId: string, claimId: string): Board {
+  const key = `${evidenceId}|${claimId}`;
+  if (!(key in b.links)) return b;
+  const { [key]: _, ...links } = b.links;
+  return { ...b, links };
+}
+
 export function connect(b: Board, personId: string, evidenceId: string, role: PersonRole): Board {
   const known = b.people.some(
     (p) => p.personId === personId && p.evidenceId === evidenceId && p.role === role);

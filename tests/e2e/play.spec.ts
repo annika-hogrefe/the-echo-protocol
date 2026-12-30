@@ -85,7 +85,7 @@ test('linking, connecting a person and advantage from two origins', async ({ pag
   await newItems(page);
   const link = async (title: string) => {
     await tap(page, title);
-    await page.getByRole('group', { name: 'Link to: People were shut behind that door' }).getByRole('button', { name: 'supports', exact: true }).click();
+    await page.getByRole('group', { name: 'Link to: People were shut behind that door' }).getByRole('button', { name: 'Supports it', exact: true }).click();
   };
   await tap(page, 'Evidence board');
   await link('The transmission');
