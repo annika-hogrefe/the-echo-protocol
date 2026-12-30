@@ -154,6 +154,8 @@ The central investigative mechanic.
 3. **Connect** people to evidence as *made*, *altered*, *held* or *appears in*.
 4. **Rate** each claim: *unproven*, *likely*, *established* or *open question* (the evidence cannot settle it).
 
+The board shows one claim at a time (director's choice, 2026-12-30): what the player has placed stands in three columns, *supports it*, *doesn't settle it* and *contradicts it*, with everything else waiting underneath. A placed item can be taken off again. There are no lines drawn between cards.
+
 ### 7.3 Corroboration
 Every item records its **origin**. Two items from the same origin are not independent: three reposts of the cut clip count once. A claim with two independent supporting origins gives **advantage** on rolls that use it.
 
@@ -285,7 +287,9 @@ The debrief shows what the player's feed never showed them and which conclusions
 | `disabled` | `#5d7a7c` | Inactive |
 | `ok`, `warn`, `error` | `#8fd1a0`, `#e0b46a`, `#f2735b` | Status only |
 
-**Built so far:** the Atrium scene, the characters, the recording, the close-up conversation view and the character sheet. The evidence board and front pages use the colours and type but have no art of their own yet.
+**Built so far:** the cover, the Atrium scene, Chapter 2's lift, relay wall, market, hideout and Door 12, the characters, the recording, the close-up conversation view and the character sheet. The evidence board and front pages use the colours and type but have no art of their own yet.
+
+**Director's choices, 2026-12-30:** the cover is NOVA-9 seen from outside, with the station, its planet and moons and the echo rings turning slowly. Every place is drawn in the Atrium's layers: far dark, pooled light, figures, a black foreground, haze and scan lines. A roll is shown as a quantum core that reveals the number already rolled.
 
 **Production:** all art is drawn in code for this project. Art still to come reads `PLACEHOLDER: <what it will be>`. Reference images by other artists are not used or stored in the repository. Sound (director's addition): a low drone with distant bells, and short effects for clicks, typing, dice and new evidence, all made in code. It starts only after the player's first click, has an on/off switch on the cover and in the menu, and never carries information on its own. Lamps, figures and the title letters drift slowly; Steady signal and reduced motion still them.
 

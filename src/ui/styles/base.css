@@ -174,9 +174,44 @@ summary { cursor: pointer; color: var(--muted); }
 .hotspot-tam { bottom: 3%; left: 8%; }
 .hotspot-dessa { bottom: 3%; right: 6%; }
 .hotspot-recorder { top: 63%; left: 61%; transform: translateX(-50%); white-space: nowrap; }
+/* Depth shared with the Atrium: every colour from the palette. */
+.sky-top { stop-color: var(--deep-space); }
+.sky-mid { stop-color: var(--panel); }
+.sky-low { stop-color: var(--navy); }
+.glow-light { stop-color: var(--muted-blue); }
+.scene-art .sky { fill: url(#depth-sky); }
+.scene-art .far-glow { fill: url(#depth-glow); }
+.scene-art .halo { fill: url(#mist-fill); }
+.scene-art .side-wall { fill: var(--navy); }
+.scene-art .wall-edge { stroke: var(--muted-blue); stroke-width: 3; }
+.scene-art .pipe { stroke: var(--elevated); }
+.scene-art .pipe-edge { stroke: var(--muted-blue); stroke-width: 1.5; }
+.scene-art .collar { fill: var(--border); }
+.scene-art .red-lamp { fill: var(--error); }
+.scene-art .red-glow { fill: url(#depth-red); animation: glow 5s ease-in-out infinite alternate; }
+.scene-art .floor { fill: url(#deck-fill); }
+.scene-art .seam { stroke: var(--border); stroke-width: 2; opacity: .7; }
+.scene-art .hoop { stroke: var(--border); }
+.scene-art .girder { stroke: var(--elevated); }
+.scene-art .duct { stroke: var(--elevated); stroke-width: 34; }
+.scene-art .slack { stroke: var(--border); stroke-width: 6; }
+.scene-art .slung path { stroke: var(--deep-space); stroke-linecap: round; }
+.scene-art .tuft { fill: var(--deep-space); }
+.scene-art .hazard { fill: var(--error); opacity: .75; }
+.scene-art .rivet { fill: var(--muted-blue); }
+.scene-art .crate { fill: var(--elevated); stroke: var(--muted-blue); stroke-width: 2; }
+.scene-art .crate-line { stroke: var(--muted-blue); stroke-width: 2; }
+.scene-art .sack { fill: var(--border); }
+.scene-art .reel { fill: var(--panel); stroke: var(--muted-blue); stroke-width: 4; }
+.scene-art .bezel { fill: var(--deep-space); stroke: var(--border); stroke-width: 4; }
 /* The relay wall shares the market's surfaces and adds paper. */
-.scene-art.wall-art .slip { fill: var(--elevated); stroke: var(--accent); stroke-width: 2; }
-.scene-art.wall-art .written { stroke: var(--muted); stroke-width: 3; }
+.scene-art.wall-art .slip { fill: var(--elevated); stroke: var(--muted-blue); stroke-width: 2; }
+.scene-art.wall-art .written { stroke: var(--muted); stroke-width: 2.5; }
+.scene-art.wall-art .slip.pale { fill: var(--accent-light); }
+.scene-art.wall-art .slip.pale ~ .written { stroke: var(--deep-space); }
+.scene-art.wall-art .curl { fill: var(--muted-blue); }
+.scene-art.wall-art .pin { fill: var(--accent); }
+.scene-art.wall-art .wire { stroke: var(--muted-blue); stroke-width: 1.2; }
 .scene-art.wall-art .notice-head { fill: var(--deep-space); font: 600 26px var(--font); }
 .scene-art.wall-art .paint { fill: var(--muted-blue); }
 .hotspot-slips { bottom: 3%; left: 8%; }

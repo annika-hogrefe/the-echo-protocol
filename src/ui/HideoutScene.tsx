@@ -1,5 +1,6 @@
 import type { Stage } from '../engine/rumour';
 import type { ClassId } from '../engine/types';
+import { Backdrop, Finish, Floor, Front, Glow, Mist, scatter } from './Depth';
 import { Standing, useWalk, Walker } from './Standing';
 
 /** Where you stand, and where you walk to for each thing in the hideout. */
@@ -20,19 +21,27 @@ export function HideoutScene({ you, node, stage }: { you: ClassId; node: string 
       <filter id="rim" x="-20%" y="-20%" width="140%" height="140%">
         <feDropShadow dx="3" dy="-2.5" stdDeviation=".8" className="rim-light" />
       </filter>
-      <defs>
-        <radialGradient id="shade-fill" r=".7">
-          <stop offset=".5" className="shade-dark" stopOpacity="0" />
-          <stop offset="1" className="shade-dark" stopOpacity=".85" />
-        </radialGradient>
-      </defs>
-      <rect className="back" width="1600" height="900" />
-      <path className="ceiling" d="M0 0H1600V200L1180 90L760 170L380 60L0 210Z" />
-      <path className="joint" d="M0 210L380 60L760 170L1180 90L1600 200M0 720L420 660L1100 690L1600 640M380 60L420 660M1180 90L1100 690" />
+      <Backdrop>
+        <Glow x={800} y={330} rx={700} ry={400} />
+        {/* A crawl space: ribs overhead, ducting, cables taped wherever they reach. */}
+        {[0, 1, 2, 3].map((i) => <path key={i} className="hoop" strokeWidth={22 - i * 5} opacity={1 - i * 0.18}
+          d={`M${30 + i * 130} 900L${80 + i * 125} ${250 + i * 40}L${430 + i * 60} ${70 + i * 70}L${1180 - i * 60} ${100 + i * 70}L${1530 - i * 125} ${230 + i * 40}L${1570 - i * 130} 900`} />)}
+        <path className="ceiling" d="M0 0H1600V200L1180 90L760 170L380 60L0 210Z" />
+        <path className="joint" d="M0 210L380 60L760 170L1180 90L1600 200M380 60L420 660M1180 90L1100 690" />
+        <path className="duct" d="M-20 90C300 150 340 30 620 60S900 210 1220 40S1500 60 1620 20" />
+        <Floor y={680} inset={320} />
+        {Array.from({ length: 9 }, (_, i) => {
+          const from = 80 + i * 180;
+          return <path key={i} className="slack" d={`M${from} 0C${from - 120 + scatter(i + 1) * 240} 300 ${from + 160 - scatter(i + 2) * 320} 470 ${from - 60 + scatter(i + 3) * 120} ${660 + scatter(i + 4) * 60}`} />;
+        })}
+      </Backdrop>
 
       {SCREENS.map(([x, y, w, h, t], i) => (
         <g key={x + y} transform={`rotate(${t} ${x + w / 2} ${y + h / 2})`}>
+          <ellipse className="far-glow" cx={x + w / 2} cy={y + h / 2} rx={w * 0.8} ry={h * 0.9} />
+          <rect className="bezel" x={x - 12} y={y - 12} width={w + 24} height={h + 24} />
           <rect className="screen" x={x} y={y} width={w} height={h} />
+          <rect className="red-lamp" x={x + w - 14} y={y + h + 3} width="8" height="6" />
           {stage === 1
             ? <path className="written" d={`M${x + 16} ${y + h / 2}h${w * .3}l8-14 10 28 8-14h${w * .3}`} />
             : <path className="written" data-layer={i === 0 ? 'wall-on-screens' : undefined}
@@ -62,10 +71,21 @@ export function HideoutScene({ you, node, stage }: { you: ClassId; node: string 
         <path className="screen" d="M1370 600l60-12 12 52h-66ZM1440 610l56 4-6 30h-52Z" />
       </g>}
 
+      {/* Tape reels, spare boards and crates shoved against the walls. */}
+      {[[110, 740, 1.3], [380, 690, .8], [1120, 690, .8], [1490, 750, 1.2]].map(([x, y, k]) => (
+        <g key={x} transform={`translate(${x} ${y}) scale(${k})`}>
+          <path className="crate" d="M-64 0v-46h78V0ZM20 0v-30h44V0Z" />
+          <path className="crate-line" d="M-64-23h78M20-15h44" />
+          <circle className="reel" cx="-30" cy="-68" r="22" /><circle className="reel" cx="-30" cy="-68" r="6" />
+        </g>
+      ))}
+
       <ellipse className="pool" cx="1250" cy="640" rx="190" ry="210" />
       <Standing who="kai" x={1250} scale={0.62} move="breathe" />
       <Walker you={you} spot={spot} home={HOME} walking={walking} arrived={arrived} />
-      <rect className="shade" width="1600" height="900" />
+      <Mist at={[[380, 800, 420, 66], [1220, 800, 480, 76]]} />
+      <Front seed={4} />
+      <Finish />
     </svg>
   );
 }

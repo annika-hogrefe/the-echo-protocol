@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
-import { activate, btn, gatherThree, loadDice, showClaim, start, tap, useKeyboard } from './helpers';
+import { activate, btn, gatherThree, loadDice, showClaim, start, tap, useKeyboard, loadDoor, toHideout, toMarket, toWall } from './helpers';
+import { emptyRumour } from '../../src/engine/rumour';
+import { newGame } from '../../src/state/reducer';
 
 const running = (page: Page, root: string) => page.evaluate((sel) => document.getAnimations()
   .map((a) => (a.effect as KeyframeEffect).target!)
@@ -121,3 +123,29 @@ test('on a phone, choosing an item brings its details into view', async ({ page 
   await tap(page, 'The transmission');
   await expect(page.getByRole('complementary', { name: 'Selected evidence' }).getByRole('heading', { level: 2 })).toBeInViewport();
 });
+
+const scenes: [string, (page: Page) => Promise<unknown>][] = [
+  ['lift', async (page) => {
+    await page.goto('./');
+    await page.evaluate((s) => localStorage.setItem('echo-protocol/save', s), JSON.stringify({ ...newGame('Rin', 'auditor'), chapter: 2, place: 'arrival', nodeId: 'arrival', rumour: emptyRumour(), flags: { 'chapter1-done': true } }));
+    await page.reload();
+    await tap(page, 'Continue');
+  }],
+  ['wall', (page) => toWall(page)],
+  ['market', (page) => toMarket(page)],
+  ['hideout', (page) => toHideout(page)],
+  ['door', (page) => loadDoor(page)],
+];
+for (const [name, go] of scenes) {
+  test(`the ${name} is drawn in layers like the Atrium, and can be held still`, async ({ page }) => {
+    await go(page);
+    const art = page.locator(`svg.${name === 'market' ? 'stall-art' : `${name}-art`}`);
+    await expect(art.locator('[data-depth="back"]')).toHaveCount(1);
+    await expect(art.locator('[data-depth="front"]')).toHaveCount(1);
+    await expect(art.locator('.scan')).toHaveCount(1);
+    await expect(art.locator('.mote')).not.toHaveCount(0);
+    expect(await running(page, `svg.scene-art`)).toBeGreaterThan(0);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect.poll(() => running(page, 'svg.scene-art')).toBe(0);
+  });
+}

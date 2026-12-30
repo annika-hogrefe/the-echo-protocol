@@ -15,6 +15,7 @@
 | V6 | The view closes in on whoever is talking, with their words beside them in a see-through angled panel | Built and tested; awaiting director review |
 | V7 | Character sheet and inventory (director chose layout B) | Built and tested; awaiting director review. Class abilities still not usable |
 | M4 | Chapter 2 | Complete from the lift to SOL’s message; awaiting the director’s full review. Published 2026-12-29. One fresh review done and its important findings fixed. Length is an untimed estimate: about 2,300 words read in one playthrough, roughly 10 to 12 minutes, at or over the 8 to 10 minute target |
+| V8 | Director's round of 2026-12-30: turning station cover, quantum core dice, one-claim-at-a-time evidence board, Chapter 2 places redrawn in layers | Built and tested; awaiting director review. Not published |
 | M5–M6 | Chapters 3–4, hearing, endings | Not started |
 | M7–M8 | Art, polish, playtesting | Not started |
 
@@ -63,9 +64,9 @@ The director sent the full list of work, with the rule that anything since done 
 3. Art, polish and playtests (M7, M8).
 4. README, documentation, presentation and checklist.
 
-## Later: more interesting dice (director's ideas, wanted "at some point"; not started)
+## Later: more interesting dice (director's ideas, wanted "at some point"; A, the Quantum Core, is built)
 
-Brought by the director from a brainstorm with another assistant. All to be added. The reference pictures are described, not stored (no third-party images).
+Brought by the director from a brainstorm with another assistant. All to be added; B, C, E, F and the new wording are not started. The reference pictures are described, not stored (no third-party images).
 
 - **A. Quantum Core** (director's favourite): a small holographic energy core in the centre of the screen. The player activates it, it rotates and destabilises, and a glowing number from 1 to 20 emerges inside it.
 - **B. Signal Scan**: a radar-like display sweeps, picks up interference and locks onto a number. Suited to exploration and investigation.
