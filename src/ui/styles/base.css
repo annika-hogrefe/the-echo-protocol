@@ -231,7 +231,6 @@ summary { cursor: pointer; color: var(--muted); }
 /* The voice: centred under the art, with numbered replies */
 .talk { display: grid; gap: var(--s4); justify-items: center; text-align: center; }
 .talk .speech { display: grid; gap: var(--s3); justify-items: center; }
-.talk .dice { text-align: left; }
 .speaker p { color: var(--muted); font-size: var(--small); }
 /* Someone talking: the view closes in on them and their words stand beside them in a see-through panel */
 :is(.talk.spoken, .hud) { --cut: 18px; position: relative; isolation: isolate; display: grid; align-content: start; gap: var(--s3); padding: 0 var(--s5) var(--s6); }
@@ -273,7 +272,7 @@ button.slot { display: grid; align-content: center; justify-items: start; gap: v
 .slot.empty { display: grid; place-items: center; border: 1px dashed var(--border); border-radius: var(--radius); font: var(--small) var(--mono); color: var(--muted); }
 
 /* Check */
-.dice { background: var(--navy); border-color: var(--muted-blue); border-top: 2px solid var(--accent); display: grid; gap: var(--s3); font-variant-numeric: tabular-nums; }
+.dice { background: var(--navy); border-color: var(--muted-blue); border-top: 2px solid var(--accent); display: grid; justify-items: center; text-align: center; gap: var(--s3); font-variant-numeric: tabular-nums; }
 .dice h2 { font-family: var(--mono); font-weight: 400; letter-spacing: var(--track); text-transform: uppercase; }
 .dice .total { font-family: var(--mono); font-size: 2.2rem; color: var(--accent); }
 .dice .won { color: var(--ok); }
@@ -371,7 +370,7 @@ main { animation: enter 240ms ease-out; }
   .visor > .footage figcaption { bottom: 7%; }
   .visor > .footage { background: var(--deep-space); }
   .visor > .footage svg { transform: translateY(6%) scale(.86); }
-  .die { width: 56px; height: 56px; }
+  .die { width: 140px; height: 140px; }
   .talk, .talk .speech { gap: var(--s2); }
   /* Closing in: the whole stage moves so the speaker stands to one side, at twice the size. */
   .frame, .visor[data-focus] .frame { display: contents; }
@@ -467,12 +466,39 @@ main { animation: enter 240ms ease-out; }
 .sheet .footage { width: min(100%, 240px); }
 
 /* Dice, ECHO's attention, Juno's water, new evidence */
-.dice-row { display: flex; gap: var(--s3); }
-.die { width: 72px; height: 72px; animation: tumble .9s cubic-bezier(.2, .7, .3, 1); }
-.die path { fill: var(--elevated); stroke: var(--muted-blue); stroke-width: 1.5; }
-.die.kept path { stroke: var(--accent); stroke-width: 2.5; }
-.die text { fill: var(--white); font: 700 16px 'Space Grotesk'; text-anchor: middle; }
-@keyframes tumble { from { transform: rotate(-300deg) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.dice-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); }
+.die { width: 180px; height: 180px; fill: none; overflow: visible; }
+.die ~ .die, .die:has(~ .die) { width: 128px; height: 128px; }
+.die .ring { stroke: var(--accent); stroke-width: 2; }
+.die .outer { stroke-width: 1; stroke-dasharray: 140 40; }
+.die .beads { stroke: var(--muted-blue); stroke-width: 6; stroke-dasharray: 6 10; }
+.die .inner { stroke-dasharray: 60 18; }
+.die.kept .outer { stroke-width: 6; stroke-dasharray: none; }
+.die .shards path { fill: var(--elevated); stroke: var(--accent); stroke-width: 1.5; }
+.core-centre { stop-color: var(--white); }
+.core-body { stop-color: var(--accent); }
+.core-edge { stop-color: var(--muted-blue); }
+.die text { fill: var(--deep-space); font: 700 62px var(--font); text-anchor: middle; }
+/* Waiting: the inner ring turns slowly. Rolled: it spins, comes apart and the number forms inside. */
+.die.idle .inner { animation: orbit 24s linear infinite; }
+.die:not(.idle) .inner { animation: spin 2.2s cubic-bezier(.3, .1, .2, 1); }
+.die:not(.idle) .beads { animation: spin 2.2s cubic-bezier(.3, .1, .2, 1) reverse; }
+.die:not(.idle) .outer { animation: spin 2.2s cubic-bezier(.5, 0, .2, 1); }
+.die:not(.idle) .shards { animation: burst 2.2s ease-in-out; }
+.die:not(.idle) .core { animation: swell 2.2s ease-in-out; }
+.die text { animation: emerge 2.2s ease-out both; }
+.dice .outcome { animation: emerge 2.7s ease-out both; }
+/* On a laptop the panel is kept short, so the sum and the buttons stay in view. */
+@media (min-width: 901px) and (max-height: 900px) {
+  .die { width: 116px; height: 116px; }
+  .die ~ .die, .die:has(~ .die) { width: 96px; height: 96px; }
+  .dice { gap: var(--s2); padding-block: var(--s2); }
+  .dice .total { font-size: 1.6rem; }
+}
+@keyframes spin { from { transform: rotate(-900deg); } }
+@keyframes burst { 45% { transform: scale(1.55) rotate(70deg); } 70% { transform: scale(1.55) rotate(130deg); } }
+@keyframes swell { 0% { transform: scale(.55); } 55% { transform: scale(.8); } 85% { transform: scale(1.18); } }
+@keyframes emerge { 0%, 68% { opacity: 0; } 100% { opacity: 1; } }
 .scene-art .attending { fill: url(#mist-fill); animation: glow 3s ease-in-out infinite alternate; }
 .scene-art .drop { fill: var(--accent-light); animation: fall 1.6s ease-in infinite; }
 @keyframes fall { from { transform: translateY(-46px); opacity: 0; } 30% { opacity: .9; } to { transform: translateY(10px); opacity: 0; } }

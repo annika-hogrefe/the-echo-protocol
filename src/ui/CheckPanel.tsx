@@ -4,6 +4,7 @@ import { CLASSES, rollCheck, type CheckSpec } from '../engine/checks';
 import { useEffect, useRef } from 'react';
 import { useGame } from '../state/GameProvider';
 import { Button } from './Button';
+import { Core } from './Core';
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const signed = (n: number) => (n < 0 ? `−${-n}` : `+${n}`);
@@ -19,6 +20,10 @@ export function CheckPanel({ choiceId, onCancel }: { choiceId: string; onCancel:
   const found = checkOf(story, choiceId);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, [choiceId]);
+  const way = useRef<HTMLDivElement>(null);
+  const rolled = state?.lastCheck?.choiceId === choiceId ? state.lastCheck.result.total : null;
+  // The way on stays in view, however small the screen.
+  useEffect(() => { if (rolled !== null) way.current?.scrollIntoView({ block: 'nearest' }); }, [rolled]);
   if (!state || !found) return null;
   const { choice, check } = found;
   const attrs = CLASSES[state.classId];
@@ -39,20 +44,15 @@ export function CheckPanel({ choiceId, onCancel }: { choiceId: string; onCancel:
         {spec.evidenceBonus > 0 && <>, +{spec.evidenceBonus} from your board</>}
         {spec.advantage && <>. Advantage: two independent origins, roll twice and keep the higher.</>}
       </p>
-      {/* The die only shows what was already rolled; the words below say the same at once. */}
-      {result && (
-        <div className="dice-row" aria-hidden="true">
-          {result.dice.map((n, i) => (
-            <svg key={`${result.total}-${i}-${state.lastCheck!.rerolled}`} className={`die${n === result.kept ? ' kept' : ''}`} viewBox="-30 -30 60 60">
-              <path d="M0-28L24-14V14L0 28L-24 14V-14ZM0-28L-19 9H19ZM-19 9L0 28L19 9M-24-14L-19 9M24-14L19 9" />
-              <text y="4">{n}</text>
-            </svg>
-          ))}
-        </div>
-      )}
+      {/* The core only shows what was already rolled; the words below say the same at once. */}
+      <div className="dice-row" key={result ? `${result.total}-${state.lastCheck!.rerolled}` : 'waiting'} aria-hidden="true">
+        {result
+          ? result.dice.map((n, i) => <Core key={i} id={`core-${i}`} value={n} kept={result.dice.length > 1 && i === result.dice.indexOf(result.kept)} />)
+          : <Core id="core-0" />}
+      </div>
       <div role="status">
         {result && (
-          <>
+          <div className="outcome" key={`${result.total}-${state.lastCheck!.rerolled}`}>
             <p className="total">{result.kept} {result.modifier < 0 ? '−' : '+'} {Math.abs(result.modifier)} = {result.total}</p>
             <p><strong className={result.success ? 'won' : 'lost'}>{result.success ? 'Success' : 'Not enough'}</strong> against {spec.dc}.
               {result.dice.length > 1 && <> Dice: {result.dice.join(' and ')}.</>}</p>
@@ -63,7 +63,7 @@ export function CheckPanel({ choiceId, onCancel }: { choiceId: string; onCancel:
                   : `Your first roll, ${state.lastCheck!.first!.total}, stands.`}</p>
             )}
             {result.natural && <p>{result.natural === 'twenty' ? check.twenty : check.one}</p>}
-          </>
+          </div>
         )}
       </div>
       {!result ? (
@@ -72,7 +72,7 @@ export function CheckPanel({ choiceId, onCancel }: { choiceId: string; onCancel:
           <Button className="quiet" onClick={onCancel}>Not now</Button>
         </div>
       ) : (
-        <div className="row">
+        <div className="row" ref={way}>
           <Button className="primary" onClick={() => { onCancel(); dispatch({ type: 'choose', choiceId: `${choice.id}:outcome`, effects: outcome.effects, next: outcome.next ?? null }); }}>Continue</Button>
           {!state.lastCheck!.rerolled && state.secondLooks > 0 && (
             <Button className="quiet" data-sound="roll" onClick={() => dispatch({ type: 'secondLook', result: rollCheck(result.spec, attrs, Math.random) })}>Use a Second Look</Button>
