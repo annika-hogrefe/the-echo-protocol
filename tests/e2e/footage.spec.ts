@@ -92,7 +92,7 @@ test('the recording is lit and layered like the room, and copies don’t share p
     })))).toBe(true);
 });
 
-test('the still picture behind the eclipse and on the cover shows the recording’s own two people', async ({ page }) => {
+test('the still picture behind the eclipse shows the recording’s own two people', async ({ page }) => {
   await start(page);
   await tap(page, 'The viewscreen');
   const figures = await footage(page).locator('.body, .limb, .fingers').evaluateAll((els) => els.map((e) => e.getAttribute('d')).filter(Boolean) as string[]);

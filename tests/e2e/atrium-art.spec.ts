@@ -65,12 +65,6 @@ test('reduced motion keeps the Atrium still', async ({ page }) => {
   expect(await drifting(page)).toEqual([]);
 });
 
-test('the cover opens on the station', async ({ page }) => {
-  await page.goto('./');
-  await expect(page.locator('.cover-art image')).toHaveCount(2);
-  expect(await loads(page, '.cover-art image')).not.toContain(false);
-});
-
 test('eyes watch from the dark, and open and close slowly enough never to flash', async ({ page }) => {
   await start(page);
   const eyes = page.locator('.scene-art .watcher');

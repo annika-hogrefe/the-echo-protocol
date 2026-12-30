@@ -61,12 +61,45 @@ summary { cursor: pointer; color: var(--muted); }
 .spine > span b { color: var(--accent); font-weight: 400; }
 
 /* Cover and character record */
-.cover { min-height: 86vh; display: grid; gap: var(--s4); align-content: end; justify-items: center; text-align: center; }
-.cover > * { position: relative; }
-.cover > .cover-art { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; }
-/* dusk rising from the floor, so the words sit on solid dark */
-.cover::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(transparent 18%, var(--deep-space) 64%), repeating-linear-gradient(transparent 0 3px, var(--deep-space) 3px 4px); }
-.cover h1 { font-size: clamp(1.7rem, 6vw, 4.4rem); font-weight: 400; letter-spacing: .2em; text-transform: uppercase; }
+.cover { min-height: 86vh; display: grid; gap: var(--s4); align-content: end; justify-items: start; text-align: left; padding: 0 0 var(--s6) clamp(0px, 4vw, var(--s7)); }
+.cover > * { position: relative; max-width: min(100%, 36rem); }
+.cover > .cover-art { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; z-index: -2; }
+/* dark on the side the words are on */
+.cover::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--deep-space) 12%, transparent 58%); }
+.cover h1 { font-size: clamp(2.6rem, 6.4vw, 5.75rem); line-height: 1; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; }
+.cover h1 .letters > span { display: block; }
+.cover .content-note { font-size: var(--small); color: var(--muted); }
+/* On a tall screen Door 7 stays in the middle, above the words. */
+@media (max-aspect-ratio: 1/1) {
+  .cover > .cover-art { right: auto; top: -12vh; width: calc(100vh * 16 / 9); left: calc(50% - 100vh * 16 / 9 * 1010 / 1600); }
+  .cover::before { background: linear-gradient(transparent 30%, var(--deep-space) 68%); }
+}
+/* The station from outside: everything turns, slowly. Nothing flashes. */
+.cover-art .space { fill: var(--deep-space); }
+.nebula-light { stop-color: var(--muted-blue); }
+.atmosphere-light { stop-color: var(--white); }
+.atmosphere-edge { stop-color: var(--accent); }
+.cover-art .nebula { fill: url(#nebula); }
+.cover-art .star { fill: var(--accent-light); opacity: .7; }
+.cover-art .atmosphere { fill: url(#atmosphere); }
+.cover-art .globe { fill: var(--deep-space); opacity: .94; }
+.cover-art .land { fill: var(--border); opacity: .75; }
+.cover-art .moon-body { fill: var(--muted); }
+.cover-art .hull { stroke: var(--elevated); stroke-width: 66; }
+.cover-art .hull-edge { stroke: var(--muted-blue); stroke-width: 3; }
+.cover-art .rib { stroke: var(--muted-blue); stroke-width: 3; }
+.cover-art .window { fill: var(--accent); }
+.cover-art .window.alarm { fill: var(--error); }
+.cover-art .echo-ring { stroke: var(--accent); stroke-width: 1.6; transform-origin: 1010px 352px; animation: orbit 60s linear infinite; }
+.cover-art .badge { fill: var(--navy); stroke: var(--accent); stroke-width: 3; }
+.cover-art .door-seven text { fill: var(--white); font: 700 58px var(--font); }
+.cover-art .ring-turn { animation: orbit 150s linear infinite; }
+.cover-art .sky-turn { transform-origin: 1292px 158px; animation: orbit 900s linear infinite; }
+.cover-art .planet-turn { animation: turn 42s linear infinite; }
+.cover-art .moon { animation: orbit 40s linear infinite; }
+.cover-art .moon-face { animation: orbit 40s linear infinite reverse; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes turn { to { transform: translateX(-500px); } }
 .lede { font-size: var(--h2); }
 .create { display: grid; gap: var(--s5); justify-items: center; align-content: center; text-align: center; max-width: 1200px; min-height: calc(100vh - var(--s5) - var(--s7)); margin-inline: auto; }
 .create .attributes-key { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s1) var(--s5); margin-bottom: var(--s4); color: var(--muted); font-size: var(--small); }
